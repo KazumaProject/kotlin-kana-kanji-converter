@@ -42,15 +42,22 @@ class TokenArray {
         val c = if (endSeparator < 0) entryCount else succinct.rank1(endSeparator)
         val tempList2 = mutableListOf<TokenEntry>()
         for (i in b..<c) {
-            tempList2.add(
-                TokenEntry(
-                    posTableIndex = posTableIndexList[i],
-                    wordCost = wordCostList[i],
-                    nodeId = nodeIdList[i],
-                )
-            )
+            tempList2.add(tokenAt(i))
         }
         return tempList2
+    }
+
+    private fun tokenAt(index: Int) = TokenEntry(posTableIndexList[index], wordCostList[index], nodeIdList[index])
+
+    internal fun forEachTokenWithSurface(nodeIds: BitSet, match: (termId: Int, token: TokenEntry) -> Unit) {
+        val postings = postingsSuccinct()
+        nodeIdList.forEachIndexed { index, node ->
+            if (node >= 0 && nodeIds[node]) {
+                // A zero starts each one-based reading group, a one denotes each token.
+                val termId = postings.rank0(postings.select1(index + 1))
+                match(termId, tokenAt(index))
+            }
+        }
     }
 
     fun buildTokenArray(

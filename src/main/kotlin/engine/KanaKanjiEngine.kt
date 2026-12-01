@@ -71,6 +71,12 @@ class KanaKanjiEngine(
         return result
     }
 
+    /** Returns the best dictionary reading of a mixed Japanese sentence, preserving unknown text. */
+    fun reverseConvert(input: String): String = reverseReading(input, connectionMatrix) { lattice ->
+        lattice.addDictionary(yomiTrie, tangoTrie, tokenArray)
+        additionalDictionaries.forEach { lattice.addDictionary(it.yomi, it.tango, it.tokens) }
+    }
+
     fun convert(
         input: String
     ): ConversionResult {

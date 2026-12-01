@@ -113,6 +113,13 @@ class LOUDSWithTermId {
         return firstTermId
     }
 
+    internal fun forEachReading(termIds: BitSet, match: (Int, String) -> Unit) {
+        // Terminal order in the serialized trie can differ from token posting order.
+        termIdsSave.forEachIndexed { ordinal, termId ->
+            if (termIds[termId]) match(termId, getLetter(isLeafSuccinct().select1(ordinal + 1)))
+        }
+    }
+
     private fun isTerminalNodeIndex(nodeIndex: Int): Boolean =
         nodeIndex in 0 until LBS.size() && isLeaf[nodeIndex]
 
@@ -135,29 +142,18 @@ class LOUDSWithTermId {
         return -1
     }
 
-    fun commonPrefixSearch(str: String): List<String> {
-        val succinct = lbsSuccinct()
-        val resultTemp: MutableList<Char> = mutableListOf()
-        val result: MutableList<String> = mutableListOf()
-        var n = 0
-        str.forEachIndexed { _, c ->
-            n = traverse(n, c)
-            val index = succinct.rank1(n)
-            if (n == -1) return@forEachIndexed
-            if (index >= labels.size) return result
-            resultTemp.add(labels[index])
-            if (isLeaf[n]){
-                val tempStr = resultTemp.joinToString("")
-                if (result.size >= 1){
-                    val resultStr = result[0] + tempStr
-                    result.add(resultStr)
-                }else {
-                    result.add(tempStr)
-                    resultTemp.clear()
-                }
-            }
+    fun commonPrefixSearch(str: String): List<String> =
+        mutableListOf<String>().apply {
+            forEachTerminalPrefix(str, 0) { _, end -> add(str.substring(0, end)) }
         }
-        return result.toList()
+
+    internal fun forEachTerminalPrefix(input: String, start: Int, match: (node: Int, end: Int) -> Unit) {
+        var node = 0
+        for (offset in start until input.length) {
+            node = traverse(node, input[offset])
+            if (node == -1) break
+            if (isLeaf[node]) match(node, offset + 1)
+        }
     }
 
     private fun search(index: Int, chars: CharArray, wordOffset: Int): Int {
