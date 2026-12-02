@@ -42,6 +42,24 @@ class KanaKanjiEngineBasicConversionTest {
     }
 
     @Test
+    fun reverseConversionUsesLocalCuesForDatesCountersAndHomographs() {
+        mapOf(
+            "四月一日に入社した。" to "しがつついたちににゅうしゃした。",
+            "一日中、本を読んだ。" to "いちにちじゅう、ほんをよんだ。",
+            "鉛筆を三本買った。" to "えんぴつをさんぼんかった。",
+            "廊下には人気がない。" to "ろうかにはひとけがない。",
+            "この店は人気がない。" to "このみせはにんきがない。",
+            "ｷﾞﾀｰを弾く。" to "ぎたーをひく。",
+            "指で石を弾く。" to "ゆびでいしをはじく。",
+            "舞台の上手から登場した。" to "ぶたいのかみてからとうじょうした。",
+            "ピアノを弾くのが上手だ。" to "ぴあのをひくのがじょうずだ。",
+            "金を払う。" to "かねをはらう。",
+            "料金を払う。" to "りょうきんをはらう。",
+            "東京の日本橋と大阪の日本橋" to "とうきょうのにほんばしとおおさかのにっぽんばし",
+        ).forEach { (input, expected) -> assertEquals(expected, engine.reverseConvert(input), input) }
+    }
+
+    @Test
     fun conversionPreferenceRegressionCases() {
         assertEquals("目の前", engine.viterbiAlgorithm("めのまえ"))
 

@@ -80,29 +80,18 @@ class LOUDS {
         lbsSuccinct = SuccinctBitVector(LBS)
     }
 
-    fun commonPrefixSearch(str: String): MutableList<String> {
-        val succinct = lbsSuccinct()
-        val resultTemp: MutableList<Char> = mutableListOf()
-        val result: MutableList<String> = mutableListOf()
-        var n = 0
-        str.forEachIndexed { _, c ->
-            n = traverse(n, c)
-            val index = succinct.rank1(n)
-            if (n == -1) return@forEachIndexed
-            if (index >= labels.size) return result
-            resultTemp.add(labels[index])
-            if (isLeaf[n]){
-                val tempStr = resultTemp.joinToString("")
-                if (result.size >= 1){
-                    val resultStr = result[0] + tempStr
-                    result.add(resultStr)
-                }else {
-                    result.add(tempStr)
-                    resultTemp.clear()
-                }
-            }
+    fun commonPrefixSearch(str: String): MutableList<String> =
+        mutableListOf<String>().apply {
+            forEachTerminalPrefix(str, 0) { _, end -> add(str.substring(0, end)) }
         }
-        return result
+
+    internal fun forEachTerminalPrefix(input: String, start: Int, match: (node: Int, end: Int) -> Unit) {
+        var node = 0
+        for (offset in start until input.length) {
+            node = traverse(node, input[offset])
+            if (node == -1) break
+            if (isLeaf[node]) match(node, offset + 1)
+        }
     }
 
     fun convertListToBitSet(){

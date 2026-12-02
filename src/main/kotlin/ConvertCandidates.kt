@@ -18,6 +18,7 @@ private data class CandidateCliOptions(
     val category: String,
     val expectedConversions: Map<String, Set<String>>,
     val showHelp: Boolean,
+    val reverse: Boolean,
 )
 
 private data class CandidateCliRuntime(
@@ -46,7 +47,11 @@ fun main(args: Array<String>) {
     }
     try {
         options.inputs.forEach { input ->
-            val candidates = runtime.engine.nBestPath(input, options.count)
+            val candidates = if (options.reverse) {
+                listOf(runtime.engine.reverseConvert(input))
+            } else {
+                runtime.engine.nBestPath(input, options.count)
+            }
             val missing = options.expectedConversions[input].orEmpty() - candidates.toSet()
             check(missing.isEmpty()) {
                 "Expected candidates were not returned for input $input: ${missing.sorted().joinToString()}; " +
@@ -70,6 +75,7 @@ private fun parseCandidateCliOptions(args: Array<String>): CandidateCliOptions {
     var archive: File? = null
     var category = "system"
     var showHelp = false
+    var reverse = false
     val inputs = mutableListOf<String>()
     val expectedConversions = linkedMapOf<String, MutableSet<String>>()
     var index = 0
@@ -77,6 +83,7 @@ private fun parseCandidateCliOptions(args: Array<String>): CandidateCliOptions {
     while (index < args.size) {
         val argument = args[index]
         when {
+            argument == "--reverse" -> reverse = true
             argument == "--help" || argument == "-h" -> showHelp = true
             argument == "--count" -> {
                 val value = args.getOrNull(index + 1)
@@ -107,21 +114,21 @@ private fun parseCandidateCliOptions(args: Array<String>): CandidateCliOptions {
             }
             argument == "--expect-conversion" -> {
                 val value = args.getOrNull(index + 1)
-                    ?: throw IllegalArgumentException("--expect-conversion requires reading=surface")
+                    ?: throw IllegalArgumentException("--expect-conversion requires input=output")
                 addExpectedConversion(expectedConversions, value)
                 index++
             }
             argument.startsWith("--expect-conversion=") ->
                 addExpectedConversion(expectedConversions, argument.substringAfter('='))
             argument.startsWith("-") -> throw IllegalArgumentException("unknown option: $argument")
-            argument.isBlank() -> throw IllegalArgumentException("input readings must not be blank")
+            argument.isBlank() -> throw IllegalArgumentException("input text must not be blank")
             else -> inputs += argument
         }
         index++
     }
 
     if (!showHelp && inputs.isEmpty()) {
-        throw IllegalArgumentException("provide at least one hiragana reading")
+        throw IllegalArgumentException("provide at least one input")
     }
     if (archive == null && category != "system") {
         throw IllegalArgumentException("--category requires --archive")
@@ -130,7 +137,7 @@ private fun parseCandidateCliOptions(args: Array<String>): CandidateCliOptions {
         throw IllegalArgumentException("Dictionary ZIP does not exist: ${archive.path}")
     }
     if (!expectedConversions.keys.all { it in inputs }) {
-        throw IllegalArgumentException("each --expect-conversion reading must also be an input")
+        throw IllegalArgumentException("each --expect-conversion input must also be provided")
     }
     return CandidateCliOptions(
         inputs,
@@ -139,17 +146,18 @@ private fun parseCandidateCliOptions(args: Array<String>): CandidateCliOptions {
         category,
         expectedConversions.mapValues { it.value.toSet() },
         showHelp,
+        reverse,
     )
 }
 
 private fun addExpectedConversion(expected: MutableMap<String, MutableSet<String>>, value: String) {
     val separator = value.indexOf('=')
     if (separator <= 0 || separator == value.lastIndex) {
-        throw IllegalArgumentException("--expect-conversion requires nonempty reading=surface: $value")
+        throw IllegalArgumentException("--expect-conversion requires nonempty input=output: $value")
     }
-    val reading = value.substring(0, separator)
-    val surface = value.substring(separator + 1)
-    expected.getOrPut(reading) { linkedSetOf() }.add(surface)
+    val input = value.substring(0, separator)
+    val output = value.substring(separator + 1)
+    expected.getOrPut(input) { linkedSetOf() }.add(output)
 }
 
 private fun createCandidateCliEngineFromResources(): KanaKanjiEngine {
@@ -257,8 +265,9 @@ private fun extractSingleFile(zip: ZipFile, assetPath: String, expectedName: Str
 
 private fun candidateCliUsage(): String =
     "Usage: ./gradlew convertCandidates --args='[--archive ZIP] [--category system|all|<category-id>] " +
-        "[--count N] [--expect-conversion reading=surface] <reading> [<reading> ...]'\n" +
-        "Loads packaged assets from the release ZIP when --archive is set, then prints one JSON object per reading."
+        "[--reverse] [--count N] [--expect-conversion input=output] <input> [<input> ...]'\n" +
+        "Loads packaged assets from the release ZIP when --archive is set, then prints one JSON object per input. " +
+        "--reverse returns one hiragana reading for mixed Japanese text."
 
 private fun String.toJsonString(): String = buildString {
     append('"')
