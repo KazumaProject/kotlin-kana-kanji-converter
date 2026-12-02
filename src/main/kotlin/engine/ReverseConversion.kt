@@ -100,27 +100,44 @@ internal class ReverseReadingLattice(private val surface: String, private val fo
         words[start].add(Word(end, reading, tokens.leftIds[pos], tokens.rightIds[pos], token.wordCost.toInt()))
     }
 
-    private data class Path(val prev: Path?, val reading: String, val unreadKanji: Int, val cost: Long)
+    private data class Path(
+        val prev: Path?,
+        val reading: String,
+        val unreadKanji: Int,
+        val preferredWords: Int,
+        val cost: Long,
+    )
 
     fun bestReading(matrix: ConnectionMatrix): String {
         // Viterbi state is (surface offset, previous right POS). First minimize
-        // unread kanji, then word and connection costs, including BOS and EOS.
+        // unread kanji, then prefer context-matched readings. Word and connection
+        // costs (including BOS/EOS) decide between equally supported paths.
+        val preferences = preferredReverseReadings(folded)
         val paths = Array(surface.length + 2) { mutableMapOf<Short, Path>() }
-        paths[0][0] = Path(null, "", 0, 0)
-        fun extend(start: Int, word: Word, unreadKanji: Int) {
+        paths[0][0] = Path(null, "", 0, 0, 0)
+        fun extend(start: Int, word: Word, unreadKanji: Int, preferred: Boolean = false) {
             val next = paths[word.end]
             for ((right, path) in paths[start]) {
                 val missing = path.unreadKanji + unreadKanji
                 val cost = path.cost + matrix.getCost(right, word.left) + word.cost
+                val matches = path.preferredWords + if (preferred) 1 else 0
                 val best = next[word.right]
-                if (best == null || missing < best.unreadKanji || (missing == best.unreadKanji && cost < best.cost)) {
-                    next[word.right] = Path(path, word.reading, missing, cost)
+                val better = when {
+                    best == null -> true
+                    missing != best.unreadKanji -> missing < best.unreadKanji
+                    matches != best.preferredWords -> matches > best.preferredWords
+                    else -> cost < best.cost
+                }
+                if (better) {
+                    next[word.right] = Path(path, word.reading, missing, matches, cost)
                 }
             }
         }
         for (start in surface.indices) {
             if (paths[start].isEmpty()) continue
-            for (word in words[start]) extend(start, word, 0)
+            for (word in words[start]) {
+                extend(start, word, 0, preferences[word.end]?.matches(start, word.reading) == true)
+            }
             val codePoint = surface.codePointAt(start)
             val end = start + Character.charCount(codePoint)
             val literal = Word(end, folded.substring(start, end), 0, 0, Short.MAX_VALUE.toInt())

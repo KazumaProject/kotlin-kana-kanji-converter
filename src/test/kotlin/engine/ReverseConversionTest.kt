@@ -80,6 +80,32 @@ class ReverseConversionTest {
         assertEquals("海", engine.reverseConvert("海"))
     }
 
+    @Test
+    fun dateContextCanBeatALongerSurnameFromAnotherDictionary() {
+        val engine = buildEngine(
+            system = listOf(
+                Dictionary("しがつ", 0, 0, 0, "四月"),
+                Dictionary("いちにち", 0, 0, 0, "一日"),
+                Dictionary("ついたち", 0, 0, 100, "一日"),
+            ),
+            extra = listOf(Dictionary("わたぬき", 0, 0, -100, "四月一日")),
+        )
+        assertEquals("しがつついたちまで", engine.reverseConvert("四月一日まで"))
+        assertEquals("わたぬきさん", engine.reverseConvert("四月一日さん"))
+    }
+
+    @Test
+    fun contextCannotSupplyAnAbsentReadingOrLeaveMoreKanjiUnread() {
+        val engine = buildEngine(listOf(
+            Dictionary("じょうず", 0, 0, 0, "上手"),
+            Dictionary("にっぽんばし", 0, 0, 0, "日本橋"),
+            Dictionary("おおさかにほんばし", 0, 0, 0, "大阪日本橋"),
+        ))
+        assertEquals("すてーじのじょうずから", engine.reverseConvert("ステージの上手から"))
+        // Only the longer entry can read 大阪 here.
+        assertEquals("おおさかにほんばし", engine.reverseConvert("大阪日本橋"))
+    }
+
     private fun buildEngine(
         system: List<Dictionary>,
         extra: List<Dictionary> = emptyList(),
