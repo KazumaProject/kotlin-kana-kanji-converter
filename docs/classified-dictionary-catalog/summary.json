@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "inputSha256": "827ec3165c69f29e0f11c388398d95934a582fbb6ff42853ae492da85e5b908d",
-  "uniquePairs": 838780,
-  "records": 867937,
+  "inputSha256": "56c46d858d19a6d92667556ecf8da3502b4b40ce9b19c4be786747ee4e22f6e8",
+  "uniquePairs": 838795,
+  "records": 867952,
   "categories": [
     {
       "id": "character",
@@ -1078,40 +1078,40 @@
     {
       "id": "term/general/food_drink_cooking",
       "name": "食品・飲料・料理",
-      "pairs": 4076,
-      "readings": 3753,
-      "records": 4077,
+      "pairs": 4078,
+      "readings": 3755,
+      "records": 4079,
       "pages": 3,
       "recordsByOrigin": {
         "gemini": 2323,
-        "verified": 620,
+        "verified": 622,
         "manual": 1134
       }
     },
     {
       "id": "term/general/internet_slang_culture",
       "name": "ネットスラング・ネット文化",
-      "pairs": 578,
-      "readings": 557,
-      "records": 580,
+      "pairs": 579,
+      "readings": 558,
+      "records": 581,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 218,
         "gemini": 318,
-        "verified": 44
+        "verified": 45
       }
     },
     {
       "id": "term/general/neologisms_trends_youth_language",
       "name": "新語・流行語・若者言葉",
-      "pairs": 488,
-      "readings": 477,
-      "records": 488,
+      "pairs": 497,
+      "readings": 486,
+      "records": 497,
       "pages": 1,
       "recordsByOrigin": {
         "gemini": 266,
         "manual": 168,
-        "verified": 54
+        "verified": 63
       }
     },
     {
@@ -1208,14 +1208,14 @@
     {
       "id": "term/specialist/law_politics",
       "name": "法律・政治",
-      "pairs": 5727,
-      "readings": 5652,
-      "records": 5728,
+      "pairs": 5730,
+      "readings": 5655,
+      "records": 5731,
       "pages": 4,
       "recordsByOrigin": {
         "manual": 1399,
         "gemini": 3011,
-        "verified": 1318
+        "verified": 1321
       }
     },
     {

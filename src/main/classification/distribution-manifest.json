@@ -2,7 +2,7 @@
   "admittedPairsByOrigin": {
     "manual": 378775,
     "gemini": 188636,
-    "verified": 183012
+    "verified": 183027
   },
   "categoryGroups": [
     {
@@ -354,9 +354,9 @@
     "agreement": 426,
     "initiative": 1063,
     "term/general/products_daily_goods": 1157,
-    "term/general/food_drink_cooking": 4077,
-    "term/general/internet_slang_culture": 580,
-    "term/general/neologisms_trends_youth_language": 488,
+    "term/general/food_drink_cooking": 4079,
+    "term/general/internet_slang_culture": 581,
+    "term/general/neologisms_trends_youth_language": 497,
     "term/general/other_general": 20499,
     "term/specialist/information_communications": 6100,
     "term/specialist/mathematics_physics": 4177,
@@ -364,7 +364,7 @@
     "term/specialist/engineering_technology": 3525,
     "term/specialist/earth_environment_resources": 2120,
     "term/specialist/economics_management": 5918,
-    "term/specialist/law_politics": 5728,
+    "term/specialist/law_politics": 5731,
     "term/specialist/humanities_social_sciences": 17913,
     "term/specialist/culture_arts_sports": 5416,
     "term/specialist/transport_safety_defense": 4064,
@@ -393,13 +393,13 @@
     "verified_over_gemini": 30,
     "verified_over_manual": 8
   },
-  "dictionaryRows": 779657,
+  "dictionaryRows": 779672,
   "excludedCandidatePairs": 328697,
   "excludedClassifiedPairs": 322972,
   "files": {
     "categories.json": "92001c9850b589869528ccb97994ef4ec907f312a5b17f6710d4655b576c466c",
-    "distribution-candidates.tsv.gz": "827ec3165c69f29e0f11c388398d95934a582fbb6ff42853ae492da85e5b908d",
-    "distribution-decisions.tsv.gz": "c94c5432d976a45d1d2ed8e8dc0f8dfcdb691c2047460e602babb308e4e04001"
+    "distribution-candidates.tsv.gz": "56c46d858d19a6d92667556ecf8da3502b4b40ce9b19c4be786747ee4e22f6e8",
+    "distribution-decisions.tsv.gz": "d9687a6fd0595c9adfeb28fadf23bf3089523474eb85e4eecad53e1d8c3c610e"
   },
   "idDefSha256": "07a05a268c3783b7e02b36e4aa591555a2dd19a1f3c93891576740761c154f2d",
   "inputs": {
@@ -563,6 +563,7 @@
     "src/main/classification/reviews/2026-11-26-open-candidate-issues_demographics.jsonl": "87dcca0c0b72e279cea4ee864c4abadfa68ad1b01e40c332c1c5f62b18b679a1",
     "src/main/classification/reviews/2026-11-26-open-candidate-issues_media-followup.jsonl": "5238b686b2339ccd2a4ad2d7c294acbb45c3ccb578d34b02559f5d22ee656273",
     "src/main/classification/reviews/2026-11-26-open-candidate-issues_recheck.jsonl": "f805ae1cc4f282cef88afa778582fa4c071de6839aeedbc7bfbd1210376920a5",
+    "src/main/classification/reviews/2026-12-03-japanese-neologisms.jsonl": "300bd1d6519b86a34a028cb0faf1bb5fa5ebc1aaa1b9003ca86b661ab8ba286a",
     "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl": "0b871422af9c55e7d172b5b0bd9efcfcbae45bdcdebce43bfece67875732addb"
   },
   "limitations": [
@@ -74956,6 +74957,7 @@
       "src/main/classification/reviews/2026-11-26-open-candidate-issues_demographics.jsonl",
       "src/main/classification/reviews/2026-11-26-open-candidate-issues_media-followup.jsonl",
       "src/main/classification/reviews/2026-11-26-open-candidate-issues_recheck.jsonl",
+      "src/main/classification/reviews/2026-12-03-japanese-neologisms.jsonl",
       "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl"
     ],
     "termAdditions": [
@@ -75213,5 +75215,5 @@
     "wiki": 150132
   },
   "unclassifiedPairs": 0,
-  "uniqueAdmittedPairs": 750423
+  "uniqueAdmittedPairs": 750438
 }
