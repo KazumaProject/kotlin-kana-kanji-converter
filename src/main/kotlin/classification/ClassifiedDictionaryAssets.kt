@@ -5,8 +5,10 @@ import com.kazumaproject.Louds.with_term_id.LOUDSWithTermId
 import com.kazumaproject.buildAndWriteDictionaryArtifacts
 import com.kazumaproject.dictionary.TokenArray
 import com.kazumaproject.dictionary.models.Dictionary
-import com.kazumaproject.isHiraganaOnlyPure
-import com.kazumaproject.isKatakanaOnlyPure
+import com.kazumaproject.canUseHiraganaSentinel
+import com.kazumaproject.canUseKatakanaSentinel
+import com.kazumaproject.HIRAGANA_SENTINEL
+import com.kazumaproject.KATAKANA_SENTINEL
 import com.kazumaproject.mozc.MozcIdDefParser
 import com.kazumaproject.mozc.ConnectionMatrixIO
 import kotlinx.serialization.json.*
@@ -117,8 +119,8 @@ class ClassifiedDictionaryData(
                     }.groupingBy { it }.eachCount()
                     val wanted = values.map {
                         val spelling = when {
-                            it.yomi == it.tango || it.tango.isHiraganaOnlyPure() -> -2
-                            it.tango.isKatakanaOnlyPure() -> -1
+                            canUseHiraganaSentinel(it.yomi, it.tango) -> HIRAGANA_SENTINEL
+                            canUseKatakanaSentinel(it.yomi, it.tango) -> KATAKANA_SENTINEL
                             else -> tango.getNodeIndex(Normalizer.normalize(it.tango, Normalizer.Form.NFC)).also { n -> check(n >= 0) }
                         }
                         listOf(spelling, it.leftId.toInt(), it.rightId.toInt(), it.cost.toInt())

@@ -23,10 +23,10 @@ class SpecialistDictionaryTest {
         val root = Files.createTempDirectory("specialist-inventory").toFile()
         try {
             fun entry(reading: String, surface: String, cost: Short = 9000) = Dictionary(reading, 1, 1, cost, surface)
-            assertEquals("ろ", effectiveSurface(entry("ろ", "ひらがな")))
-            assertEquals("ロ", effectiveSurface(entry("ろ", "ローマ")))
+            assertEquals("ひらがな", effectiveSurface(entry("ろ", "ひらがな")))
+            assertEquals("ローマ", effectiveSurface(entry("ろ", "ローマ")))
             assertEquals("がん", effectiveSurface(entry("がん", "か\u3099ん")))
-            assertEquals("エー", effectiveSurface(entry("えー", "E\u0301"), setOf("E\u0301")))
+            assertEquals("É", effectiveSurface(entry("えー", "E\u0301"), setOf("É")))
             assertEquals("É", effectiveSurface(entry("えー", "E\u0301"), setOf("E\u0301", "É")))
             val entries = listOf(entry("がん", "癌"), entry("がん", "癌", 100), entry("ろ", "ローマ"), entry("か", "甲\t説明"))
             val a = File(root, "a.gz"); val b = File(root, "b.gz")
@@ -36,7 +36,7 @@ class SpecialistDictionaryTest {
             val text = GZIPInputStream(a.inputStream()).bufferedReader().use { it.readText() }
             assertEquals(3, text.lines().count { it.isNotBlank() })
             assertTrue("\\t説明" in text)
-            assertTrue("\"surface\":\"ロ\"" in text)
+            assertTrue("\"surface\":\"ローマ\"" in text)
         } finally { root.deleteRecursively() }
     }
 

@@ -37,10 +37,10 @@ class DictionaryFilterTest {
     fun matchesExactPairAcrossPosVariantsAndReconstructedKanaSurface() = fixture { _, filter ->
         val entries = listOf(
             word("かな", "仮名"), word("かな", "仮名", 200),
-            word("かな", "佳奈"), word("かめ", "仮名"), word("よみ", "かな"),
+            word("かな", "佳奈"), word("かめ", "仮名"), word("よみ", "よみ"), word("よみ", "かな"),
         )
         val retained = filter.filterRecords(entries)
-        assertEquals(listOf(word("かな", "佳奈"), word("かめ", "仮名")), retained)
+        assertEquals(listOf(word("かな", "佳奈"), word("かめ", "仮名"), word("よみ", "かな")), retained)
         assertFalse(filter.contains("かめ", "仮名"))
     }
 
@@ -85,7 +85,10 @@ class DictionaryFilterTest {
         assertFalse(filter.contains("かな", "仮名"))
         assertTrue(filter.isProtected("かな", "仮名"))
         assertFalse(filter.isProtected("かな", "佳奈"))
-        assertEquals(listOf(word("かな", "仮名")), filter.filterRecords(listOf(word("かな", "仮名"), word("よみ", "かな"))))
+        assertEquals(
+            listOf(word("かな", "仮名"), word("よみ", "かな")),
+            filter.filterRecords(listOf(word("かな", "仮名"), word("よみ", "よみ"), word("よみ", "かな"))),
+        )
 
         val key = MessageDigest.getInstance("SHA-256")
             .digest("かな\u0000仮名".toByteArray(Charsets.UTF_8))

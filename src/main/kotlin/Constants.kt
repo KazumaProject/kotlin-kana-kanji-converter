@@ -513,10 +513,10 @@ object Constants {
             yomi = "？", leftId = `名詞,一般,*,*,*,*,*`, rightId = `記号,句点,*,*,*,*,?`, cost = 8000, tango = "？"
         ),
         Dictionary(
-            yomi = "（", leftId = `名詞,一般,*,*,*,*,*`, rightId = `記号,括弧閉,*,*,*,*,*`, cost = 8000, tango = "（"
+            yomi = "（", leftId = `名詞,一般,*,*,*,*,*`, rightId = `記号,括弧開,*,*,*,*,*`, cost = 8000, tango = "（"
         ),
         Dictionary(
-            yomi = "）", leftId = `名詞,一般,*,*,*,*,*`, rightId = `記号,括弧開,*,*,*,*,*`, cost = 8000, tango = "）"
+            yomi = "）", leftId = `名詞,一般,*,*,*,*,*`, rightId = `記号,括弧閉,*,*,*,*,*`, cost = 8000, tango = "）"
         ),
     )
 
@@ -1991,8 +1991,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "てをふっ",
-            leftId = `動詞,自立,*,*,五段・ラ行,連用タ接続,ある`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `動詞,自立,*,*,五段・ラ行,連用タ接続,ある`,
             cost = 3000,
             tango = "手を振っ"
         ),
@@ -2437,7 +2437,7 @@ object Constants {
             yomi = "じぇみに",
             leftId = `名詞,固有名詞,一般,*,*,*,*`,
             rightId = `名詞,固有名詞,一般,*,*,*,*`,
-            cost = 5000,
+            cost = 3800,
             tango = "Gemini"
         ),
         Dictionary(
@@ -2456,22 +2456,22 @@ object Constants {
         ),
         Dictionary(
             yomi = "ききました",
-            leftId = IdDefConstants.`助動詞,*,*,*,特殊・マス,連用形,ます`,
-            rightId = `動詞,自立,*,*,五段・カ行イ音便,連用形,*`,
+            leftId = `動詞,自立,*,*,五段・カ行イ音便,連用形,*`,
+            rightId = IdDefConstants.`助動詞,*,*,*,特殊・マス,連用形,ます`,
             cost = 1000,
             tango = "聞きました"
         ),
         Dictionary(
             yomi = "ききました",
-            leftId = IdDefConstants.`助動詞,*,*,*,特殊・マス,連用形,ます`,
-            rightId = `動詞,自立,*,*,五段・カ行イ音便,連用形,*`,
+            leftId = `動詞,自立,*,*,五段・カ行イ音便,連用形,*`,
+            rightId = IdDefConstants.`助動詞,*,*,*,特殊・マス,連用形,ます`,
             cost = 1005,
             tango = "効きました"
         ),
         Dictionary(
             yomi = "ききました",
-            leftId = IdDefConstants.`助動詞,*,*,*,特殊・マス,連用形,ます`,
-            rightId = `動詞,自立,*,*,五段・カ行イ音便,連用形,*`,
+            leftId = `動詞,自立,*,*,五段・カ行イ音便,連用形,*`,
+            rightId = IdDefConstants.`助動詞,*,*,*,特殊・マス,連用形,ます`,
             cost = 1010,
             tango = "聴きました"
         ),
@@ -2718,8 +2718,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "ございますか",
-            leftId = IdDefConstants.`助詞,終助詞,*,*,*,*,かぁ`,
-            rightId = IdDefConstants.`動詞,自立,*,*,五段・カ行促音便ユク,連用形,*`,
+            leftId = IdDefConstants.`動詞,自立,*,*,五段・カ行促音便ユク,連用形,*`,
+            rightId = IdDefConstants.`助詞,終助詞,*,*,*,*,かぁ`,
             cost = 600,
             tango = "ございますか"
         ),
@@ -3179,8 +3179,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "はもの",
-            leftId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
             cost = 4500,
             tango = "鱧の"
         ),
@@ -3263,15 +3263,15 @@ object Constants {
         ),
         Dictionary(
             yomi = "がくるまで",
-            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,で`,
-            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,が`,
+            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,が`,
+            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,で`,
             cost = 4000,
             tango = "が来るまで"
         ),
         Dictionary(
             yomi = "がくるまで",
-            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,で`,
-            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,が`,
+            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,が`,
+            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,で`,
             cost = 4001,
             tango = "が車で"
         ),
@@ -3592,43 +3592,43 @@ object Constants {
         ),
         Dictionary(
             yomi = "あかずの",
-            leftId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
             cost = 3000,
             tango = "開かずの"
         ),
         Dictionary(
             yomi = "のいち",
-            leftId = `名詞,一般,*,*,*,*,*`,
-            rightId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
+            leftId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
+            rightId = `名詞,一般,*,*,*,*,*`,
             cost = 2500,
             tango = "の位置"
         ),
         Dictionary(
             yomi = "をふる",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,基本形,ある`,
-            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,を`,
+            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,を`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,基本形,ある`,
             cost = 3800,
             tango = "を振る"
         ),
         Dictionary(
             yomi = "をふっ",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,連用タ接続,ある`,
-            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,を`,
+            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,を`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,連用タ接続,ある`,
             cost = 3800,
             tango = "を振っ"
         ),
         Dictionary(
             yomi = "がふる",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,基本形,ある`,
-            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,が`,
+            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,が`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,基本形,ある`,
             cost = 3800,
             tango = "が降る"
         ),
         Dictionary(
             yomi = "がふっ",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,連用タ接続,ある`,
-            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,が`,
+            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,が`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,連用タ接続,ある`,
             cost = 3800,
             tango = "が降っ"
         ),
@@ -3661,15 +3661,15 @@ object Constants {
         ),
         Dictionary(
             yomi = "いぬはか",
-            leftId = IdDefConstants.`助詞,副助詞／並立助詞／終助詞,*,*,*,*,か`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,副助詞／並立助詞／終助詞,*,*,*,*,か`,
             cost = 4000,
             tango = "犬派か"
         ),
         Dictionary(
             yomi = "ねこはか",
-            leftId = IdDefConstants.`助詞,副助詞／並立助詞／終助詞,*,*,*,*,か`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,副助詞／並立助詞／終助詞,*,*,*,*,か`,
             cost = 4000,
             tango = "猫派か"
         ),
@@ -3724,8 +3724,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "けいこくはいた",
-            leftId = IdDefConstants.`助動詞,*,*,*,特殊・タ,基本形,た`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助動詞,*,*,*,特殊・タ,基本形,た`,
             cost = 4000,
             tango = "警告吐いた"
         ),
@@ -3829,15 +3829,15 @@ object Constants {
         ),
         Dictionary(
             yomi = "ばんせんかね",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,体言接続特殊,なる`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,体言接続特殊,なる`,
             cost = 6000,
             tango = "番宣兼ね"
         ),
         Dictionary(
             yomi = "ばんせんをかね",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,体言接続特殊,なる`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段・ラ行,体言接続特殊,なる`,
             cost = 6000,
             tango = "番宣を兼ね"
         ),
@@ -3871,8 +3871,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "まるちがい",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段・カ行イ音便,未然ウ接続,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段・カ行イ音便,未然ウ接続,*`,
             cost = 5000,
             tango = "マルチ買い"
         ),
@@ -3885,15 +3885,15 @@ object Constants {
         ),
         Dictionary(
             yomi = "りょうきょくたんにふれる",
-            leftId = IdDefConstants.`動詞,非自立,*,*,一段,仮定形,振れる`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,非自立,*,*,一段,仮定形,振れる`,
             cost = 6000,
             tango = "両極端に振れる"
         ),
         Dictionary(
             yomi = "きょくたんにふれる",
-            leftId = IdDefConstants.`動詞,非自立,*,*,一段,仮定形,振れる`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,非自立,*,*,一段,仮定形,振れる`,
             cost = 6000,
             tango = "極端に振れる"
         ),
@@ -3990,8 +3990,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "びょうきでたかい",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 5000,
             tango = "病気で他界"
         ),
@@ -4004,8 +4004,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "るぱんさんじょう",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 5000,
             tango = "ルパン参上"
         ),
@@ -4018,8 +4018,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "われをしゅうり",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 6000,
             tango = "割れを修理"
         ),
@@ -4032,29 +4032,29 @@ object Constants {
         ),
         Dictionary(
             yomi = "おやにこうこう",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 6000,
             tango = "親に孝行"
         ),
         Dictionary(
             yomi = "かくはんに",
-            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,に`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,に`,
             cost = 4000,
             tango = "各班に"
         ),
         Dictionary(
             yomi = "かざせばあく",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段・カ行イ音便,基本形,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段・カ行イ音便,基本形,*`,
             cost = 4000,
             tango = "かざせば開く"
         ),
         Dictionary(
             yomi = "かならずこい",
-            leftId = IdDefConstants.`動詞,自立,*,*,カ変・クル,命令ｉ,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,自立,*,*,カ変・クル,命令ｉ,*`,
             cost = 4000,
             tango = "必ず来い"
         ),
@@ -4081,57 +4081,57 @@ object Constants {
         ),
         Dictionary(
             yomi = "ぐたいてきにつめ",
-            leftId = `動詞,自立,*,*,一段,連用形,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `動詞,自立,*,*,一段,連用形,*`,
             cost = 5000,
             tango = "具体的に詰め"
         ),
         Dictionary(
             yomi = "こうかをはしる",
-            leftId = `動詞,自立,*,*,五段動詞,基本形,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `動詞,自立,*,*,五段動詞,基本形,*`,
             cost = 5000,
             tango = "高架を走る"
         ),
         Dictionary(
             yomi = "こうかをはしっ",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段動詞,連用タ接続,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段動詞,連用タ接続,*`,
             cost = 5000,
             tango = "高架を走っ"
         ),
         Dictionary(
             yomi = "こきょうの",
-            leftId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
             cost = 5000,
             tango = "故郷の"
         ),
         Dictionary(
             yomi = "こめといで",
-            leftId = IdDefConstants.`助詞,接続助詞,*,*,*,*,で`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,接続助詞,*,*,*,*,で`,
             cost = 5000,
             tango = "米研いで"
         ),
         Dictionary(
             yomi = "ごうはふかい",
-            leftId = IdDefConstants.`形容詞,自立,*,*,形容詞・アウオ段,基本形,ない`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`形容詞,自立,*,*,形容詞・アウオ段,基本形,ない`,
             cost = 5000,
             tango = "業は深い"
         ),
         Dictionary(
             yomi = "ごうがふかい",
-            leftId = IdDefConstants.`形容詞,自立,*,*,形容詞・アウオ段,基本形,ない`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`形容詞,自立,*,*,形容詞・アウオ段,基本形,ない`,
             cost = 5000,
             tango = "業が深い"
         ),
         Dictionary(
             yomi = "さいかいかいひ",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 5000,
             tango = "最下位回避"
         ),
@@ -4179,8 +4179,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "みずからにかす",
-            leftId = `動詞,自立,*,*,五段動詞,基本形,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `動詞,自立,*,*,五段動詞,基本形,*`,
             cost = 5000,
             tango = "自らに課す"
         ),
@@ -4214,8 +4214,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "れいせいをかい",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段・カ行イ音便,連用タ接続,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段・カ行イ音便,連用タ接続,*`,
             cost = 5000,
             tango = "冷静を欠い"
         ),
@@ -4263,22 +4263,22 @@ object Constants {
         ),
         Dictionary(
             yomi = "かんしょくをしない",
-            leftId = IdDefConstants.`助動詞,*,*,*,特殊・ナイ,基本形,ない`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助動詞,*,*,*,特殊・ナイ,基本形,ない`,
             cost = 6000,
             tango = "間食をしない"
         ),
         Dictionary(
             yomi = "きゅうようがはいる",
-            leftId = `動詞,自立,*,*,五段動詞,基本形,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `動詞,自立,*,*,五段動詞,基本形,*`,
             cost = 6000,
             tango = "急用が入る"
         ),
         Dictionary(
             yomi = "きゅうようがはいっ",
-            leftId = IdDefConstants.`動詞,自立,*,*,五段動詞,連用タ接続,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,自立,*,*,五段動詞,連用タ接続,*`,
             cost = 6000,
             tango = "急用が入っ"
         ),
@@ -4466,8 +4466,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "おやにかんどう",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 5000,
             tango = "親に勘当"
         ),
@@ -4487,29 +4487,29 @@ object Constants {
         ),
         Dictionary(
             yomi = "かんきのできない",
-            leftId = IdDefConstants.`助動詞,*,*,*,特殊・ナイ,基本形,ない`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助動詞,*,*,*,特殊・ナイ,基本形,ない`,
             cost = 5000,
             tango = "換気のできない"
         ),
         Dictionary(
             yomi = "かんしょくがおおい",
-            leftId = IdDefConstants.`形容詞,自立,*,*,形容詞・アウオ段,基本形,ない`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`形容詞,自立,*,*,形容詞・アウオ段,基本形,ない`,
             cost = 5000,
             tango = "間食が多い"
         ),
         Dictionary(
             yomi = "かんしょくのおおい",
-            leftId = IdDefConstants.`形容詞,自立,*,*,形容詞・アウオ段,基本形,ない`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`形容詞,自立,*,*,形容詞・アウオ段,基本形,ない`,
             cost = 5000,
             tango = "間食の多い"
         ),
         Dictionary(
             yomi = "かんせいねさげ",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 5000,
             tango = "官製値下げ"
         ),
@@ -4536,15 +4536,15 @@ object Constants {
         ),
         Dictionary(
             yomi = "けんげんのぶんしょう",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 5000,
             tango = "権限の分掌"
         ),
         Dictionary(
             yomi = "がいさ",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 4000,
             tango = "概査"
         ),
@@ -4557,29 +4557,29 @@ object Constants {
         ),
         Dictionary(
             yomi = "しゅっけつとうろく",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 4000,
             tango = "出欠登録"
         ),
         Dictionary(
             yomi = "しんの",
-            leftId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
             cost = 4000,
             tango = "芯の"
         ),
         Dictionary(
             yomi = "しんが",
-            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,が`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,が`,
             cost = 4000,
             tango = "芯が"
         ),
         Dictionary(
             yomi = "しんを",
-            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,を`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,を`,
             cost = 4000,
             tango = "芯を"
         ),
@@ -4655,8 +4655,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "きしゃできしゃ",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 4000,
             tango = "汽車で帰社"
         ),
@@ -4704,22 +4704,22 @@ object Constants {
         ),
         Dictionary(
             yomi = "きせいちゅうの",
-            leftId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
             cost = 5000,
             tango = "帰省中の"
         ),
         Dictionary(
             yomi = "きせいちゅうの",
-            leftId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
             cost = 5100,
             tango = "規制中の"
         ),
         Dictionary(
             yomi = "きせいちゅうの",
-            leftId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,連体化,*,*,*,*,の`,
             cost = 5200,
             tango = "寄生虫の"
         ),
@@ -4746,8 +4746,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "さいずをしょうに",
-            leftId = IdDefConstants.`助詞,格助詞,一般,*,*,*,に`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助詞,格助詞,一般,*,*,*,に`,
             cost = 4000,
             tango = "サイズを小に"
         ),
@@ -4816,8 +4816,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "ちるする",
-            leftId = IdDefConstants.`動詞,自立,*,*,サ変・スル,基本形,*`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`動詞,自立,*,*,サ変・スル,基本形,*`,
             cost = 4500,
             tango = "チルする"
         ),
@@ -4830,29 +4830,29 @@ object Constants {
         ),
         Dictionary(
             yomi = "でんわのちゃっこ",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 4500,
             tango = "電話の着呼"
         ),
         Dictionary(
             yomi = "とうじょうしょうめい",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 4500,
             tango = "搭乗証明"
         ),
         Dictionary(
             yomi = "ながくおさない",
-            leftId = IdDefConstants.`助動詞,*,*,*,特殊・ナイ,基本形,ない`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`助動詞,*,*,*,特殊・ナイ,基本形,ない`,
             cost = 4500,
             tango = "長く押さない"
         ),
         Dictionary(
             yomi = "ぱすわーどべっそう",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 4500,
             tango = "パスワード別送"
         ),
@@ -4886,8 +4886,8 @@ object Constants {
         ),
         Dictionary(
             yomi = "わちゅうてんそう",
-            leftId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
-            rightId = `名詞,一般,*,*,*,*,*`,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,サ変接続,*,*,*,*,上京`,
             cost = 4500,
             tango = "話中転送"
         ),
@@ -9845,6 +9845,55 @@ object Constants {
             rightId = `名詞,固有名詞,人名,名,*,*,*`,
             cost = 4000,
             tango = "侘び寂び"
+        ),
+        Dictionary(
+            yomi = "ごふん",
+            leftId = IdDefConstants.`名詞,数,漢数字,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,接尾,助数詞,*,*,*,*`,
+            cost = 4000,
+            tango = "五分"
+        ),
+        Dictionary(
+            yomi = "いっぷん",
+            leftId = IdDefConstants.`名詞,数,漢数字,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,接尾,助数詞,*,*,*,*`,
+            cost = 4000,
+            tango = "一分"
+        ),
+        Dictionary(
+            yomi = "じっぷん",
+            leftId = IdDefConstants.`名詞,数,漢数字,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,接尾,助数詞,*,*,*,*`,
+            cost = 4200,
+            tango = "十分"
+        ),
+        Dictionary(
+            yomi = "さんじゅっぷん",
+            leftId = IdDefConstants.`名詞,数,漢数字,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,接尾,助数詞,*,*,*,*`,
+            cost = 4000,
+            tango = "三十分"
+        ),
+        Dictionary(
+            yomi = "じゅうにじ",
+            leftId = IdDefConstants.`名詞,数,漢数字,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,接尾,助数詞,*,*,*,時`,
+            cost = 4000,
+            tango = "十二時"
+        ),
+        Dictionary(
+            yomi = "さんじかん",
+            leftId = IdDefConstants.`名詞,数,漢数字,*,*,*,*`,
+            rightId = IdDefConstants.`名詞,接尾,助数詞,*,*,*,*`,
+            cost = 3900,
+            tango = "三時間"
+        ),
+        Dictionary(
+            yomi = "えすえぬえす",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 3800,
+            tango = "SNS"
         )
     )
 

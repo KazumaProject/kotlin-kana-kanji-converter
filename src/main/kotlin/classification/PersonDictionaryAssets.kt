@@ -3,8 +3,10 @@ package com.kazumaproject.classification
 import com.kazumaproject.Louds.LOUDS
 import com.kazumaproject.Louds.with_term_id.LOUDSWithTermId
 import com.kazumaproject.buildAndWriteDictionaryArtifacts
-import com.kazumaproject.isHiraganaOnlyPure
-import com.kazumaproject.isKatakanaOnlyPure
+import com.kazumaproject.canUseHiraganaSentinel
+import com.kazumaproject.canUseKatakanaSentinel
+import com.kazumaproject.HIRAGANA_SENTINEL
+import com.kazumaproject.KATAKANA_SENTINEL
 import com.kazumaproject.dictionary.TokenArray
 import com.kazumaproject.dictionary.models.Dictionary
 import com.kazumaproject.mozc.MozcIdDefParser
@@ -397,8 +399,8 @@ $fileHashes
             }.groupingBy { it }.eachCount()
             val wanted = values.map { entry ->
                 val spelling = when {
-                    entry.yomi == entry.tango || entry.tango.isHiraganaOnlyPure() -> -2
-                    entry.tango.isKatakanaOnlyPure() -> -1
+                    canUseHiraganaSentinel(entry.yomi, entry.tango) -> HIRAGANA_SENTINEL
+                    canUseKatakanaSentinel(entry.yomi, entry.tango) -> KATAKANA_SENTINEL
                     else -> tango.getNodeIndex(Normalizer.normalize(entry.tango, Normalizer.Form.NFC))
                         .also { index -> check(index >= 0) { "$label: missing surface spelling" } }
                 }

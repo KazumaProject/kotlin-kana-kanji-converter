@@ -27,6 +27,28 @@ fun String.hiraToKata() =
         }
     }.joinToString("")
 
+internal const val HIRAGANA_SENTINEL = -2
+internal const val KATAKANA_SENTINEL = -1
+
+internal fun canUseHiraganaSentinel(yomi: String, tango: String): Boolean = yomi == tango
+
+/**
+ * Returns true only when the runtime `-1` katakana sentinel (`yomi.hiraToKata()`) reconstructs
+ * [tango] bit-for-bit identically across both Kotlin and C++ runtimes.
+ */
+internal fun canUseKatakanaSentinel(yomi: String, tango: String): Boolean {
+    if (yomi.length != tango.length) return false
+    for (i in yomi.indices) {
+        val yc = yomi[i]
+        val expected = if (yc.code in 0x3041..0x3093) (yc.code + 0x60).toChar() else yc
+        if (tango[i] != expected) return false
+    }
+    return true
+}
+
+internal fun isSentinelEncodedSurface(yomi: String, tango: String): Boolean =
+    canUseHiraganaSentinel(yomi, tango) || canUseKatakanaSentinel(yomi, tango)
+
 fun List<Char>.toByteArrayFromListChar(): ByteArray {
     return this.map { it.code }.toByteArray()
 }
