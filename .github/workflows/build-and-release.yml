@@ -10,10 +10,10 @@ on:
       mozc_ref:
         description: 'google/mozc ref to use for dictionary resources'
         required: false
-        default: 'master'
+        default: 'c4b2aef7c65e61be394bacadaec200eb5b97f91c'
 
 env:
-  MOZC_REF: ${{ github.event.inputs.mozc_ref || 'master' }}
+  MOZC_REF: ${{ github.event.inputs.mozc_ref || 'c4b2aef7c65e61be394bacadaec200eb5b97f91c' }}
 
   # JapaneseCorpus:
   # Do NOT pin a release tag or SHA256 here.
@@ -511,17 +511,19 @@ jobs:
           body: |
             ## 日本語
 
-            - 辞書追加候補 Issue #335〜#365 の60候補を照合し、58語を既存カテゴリへ追加しました。「豊岡だるま駅」「データレジデンシー」は既収録です。
-            - 通常辞書に「スワイプ」を追加し、全分類カテゴリを有効にしたCLI検証で「すわいぷ」の1位を「Swip」から「スワイプ」に改善しました。Swip・Swipeも候補として維持しています。
-            - 一般語と競合する新語と「しろ」の単体・複合入力を配布ZIPで検証しています。MASS MASSは低優先コストに設定しました。
-            - 検証は配布バイナリと簡易CLIによるものです。実アプリの学習・予測・表示順位は未確認です。AlphaGenome 2の読みは明示された二次資料に基づき、開発元の公式日本語読みは未確認です。
+            - かなセンチネル（`-1`/`-2`）および NFD/NFC 正規化のエンコード不具合を修正し、約 6.15 万語のカタカナ・ひらがな異表記（`ヴァイオリン`・`サーバ`・`ユーザ`・`コンピュータ`・`づつ` 等）が破損・重複していた問題を解消しました。
+            - システム辞書の完全重複 `(yomi, surface, leftId, rightId)` を最小コスト 1 件に統合しました。
+            - `Constants.kt` で `leftId`/`rightId` が左右逆に登録されていた 64 フレーズ（`あかずの`・`のいち`・`をふる`・`がふる`・`ききました`・`てをふっ` 等）および括弧の品詞 ID を修正しました。
+            - 時刻・数詞・現代語の欠落・コスト逆転（`ごふん→五分`・`いっぷん→一分`・`じっぷん→十分`・`さんじゅっぷん→三十分`・`じゅうにじ→十二時`・`さんじかん→三時間`・`じぇみに→Gemini`・`えすえぬえす→SNS`）を補強・較正しました。
+            - LOUDS トライの兄弟ノードを UTF-16 昇順にソートし、`yomi` トークンを BFS 葉出現順（`termIds = 1..N` 恒等写像）に整列しました。
 
             ## English
 
-            - Checked 60 candidates from Issues #335–#365 and added 58 terms to existing categories. 豊岡だるま駅 and データレジデンシー were already included.
-            - Added スワイプ to the system dictionary. With all classified categories loaded, packaged-asset CLI checks now rank スワイプ first for すわいぷ while retaining Swip and Swipe.
-            - Verified common-word collisions and standalone/compound しろ inputs against the packaged ZIP. MASS MASS uses a lower-priority word cost.
-            - Verification covers packaged binaries and the simplified CLI. App learning, predictions, and UI ranking remain unverified. AlphaGenome 2 uses an explicit secondary-source reading; an official Japanese reading from its developer remains unconfirmed.
+            - Fixed kana sentinel (`-1`/`-2`) and NFD/NFC normalization encoding bugs that collapsed ~61.5k distinct katakana/hiragana variants (e.g. `ヴァイオリン`, `サーバ`, `ユーザ`, `コンピュータ`, `づつ`) into duplicate base spellings.
+            - Deduplicated exact `(yomi, surface, leftId, rightId)` system dictionary records keeping the lowest word cost.
+            - Fixed 64 phrases and bracket entries in `Constants.kt` whose `leftId` and `rightId` were inverted.
+            - Added/recalibrated missing time, counter, and modern terms (`五分`, `一分`, `十分`, `三十分`, `十二時`, `三時間`, `Gemini`, `SNS`).
+            - Sorted LOUDS sibling nodes in ascending UTF-16 order and aligned token blocks to BFS leaf order (`termIds = 1..N` identity).
           prerelease: false
           makeLatest: true
           artifacts: ./release_zips/japanese_keyboard_dictionary_assets.zip,./release_zips/dictionary-distribution-manifest.json,./release_zips/DICTIONARY-SHA256SUMS,./release_zips/DICTIONARY-LICENSES.txt

@@ -21,7 +21,7 @@ class Converter {
         val node: PrefixNode = queue.poll()
 
         if (node.hasChild()) {
-            node.children.forEach { entry ->
+            node.children.entries.sortedBy { it.key }.forEach { entry ->
                 queue.add(entry.value.second)
                 louds.apply {
                     LBSTemp.add(true)

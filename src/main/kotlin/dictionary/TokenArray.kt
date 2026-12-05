@@ -76,24 +76,22 @@ class TokenArray {
         writeExternalNotCompress(out)
     }
 
-    private val HIRAGANA_SENTINEL = -2
-    private val KATAKANA_SENTINEL = -1
-
     private fun getNodeIdForDictionary(
         dictionary: Dictionary,
         tangoTrie: LOUDS,
-        key: String // 使わない（判定には不要）
+        key: String
     ): Int {
         val t = dictionary.tango
-
-        // まず「かなだけ」かどうかを判定（あなたの Pure 系ユーティリティを採用）
         return when {
-            key == t -> HIRAGANA_SENTINEL
-            t.isHiraganaOnlyPure() -> HIRAGANA_SENTINEL
-            t.isKatakanaOnlyPure() -> KATAKANA_SENTINEL
+            canUseHiraganaSentinel(key, t) -> HIRAGANA_SENTINEL
+            canUseKatakanaSentinel(key, t) -> KATAKANA_SENTINEL
             else -> {
                 val normalized = Normalizer.normalize(t, Normalizer.Form.NFC)
-                tangoTrie.getNodeIndex(normalized)
+                val nodeIndex = tangoTrie.getNodeIndex(normalized)
+                require(nodeIndex >= 0) {
+                    "Surface '$t' (normalized='$normalized') for reading '$key' was not indexed in tangoTrie"
+                }
+                nodeIndex
             }
         }
     }

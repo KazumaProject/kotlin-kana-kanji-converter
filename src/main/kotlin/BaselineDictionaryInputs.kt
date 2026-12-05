@@ -30,6 +30,7 @@ import com.kazumaproject.english.EnglishDictionarySource
 import com.kazumaproject.reading_correction.ReadingCorrectionBuilder
 import com.kazumaproject.symbol.SymbolDictionaryBuilder
 import java.io.File
+import java.text.Normalizer
 
 /** The exact inputs selected by Main, shared with the specialist duplicate inventory. */
 internal object BaselineDictionaryInputs {
@@ -64,12 +65,29 @@ internal object BaselineDictionaryInputs {
             .map { it.yomi to it.tango }
             .toHashSet()
         val atokUnigramMissing = atokUnigramDictionaryList.filter { (it.yomi to it.tango) !in existingPairs }
+        val combined = baseDictionaryList + atokUnigramMissing
+        // Deduplicate exact (yomi, NFC surface, leftId, rightId) records keeping the lowest cost.
+        // Viterbi/A* never benefits from a strictly higher-cost duplicate with identical POS ids.
+        data class ExactTokenKey(val yomi: String, val tango: String, val leftId: Short, val rightId: Short)
+        val deduped = LinkedHashMap<ExactTokenKey, Dictionary>(combined.size)
+        for (entry in combined) {
+            val key = ExactTokenKey(
+                yomi = entry.yomi,
+                tango = Normalizer.normalize(entry.tango, Normalizer.Form.NFC),
+                leftId = entry.leftId,
+                rightId = entry.rightId,
+            )
+            val prev = deduped[key]
+            if (prev == null || entry.cost < prev.cost) {
+                deduped[key] = entry
+            }
+        }
         val finalList =
-            (baseDictionaryList + atokUnigramMissing)
+            deduped.values
                 .groupBy { it.yomi }
                 .toSortedMap(compareBy({ it.length }, { it }))
 
-        println("finalList size: ${finalList.size}")
+        println("finalList size: ${finalList.size} (deduped ${combined.size - deduped.size} exact duplicate tokens)")
         println(
             "ATOK unigram dictionary: source=${atokUnigramDictionaryList.size}, " +
                     "alreadyPresent=${atokUnigramDictionaryList.size - atokUnigramMissing.size}, " +

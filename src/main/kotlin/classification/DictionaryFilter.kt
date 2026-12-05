@@ -1,11 +1,12 @@
 package com.kazumaproject.classification
 
 import com.kazumaproject.dictionary.models.Dictionary
-import com.kazumaproject.isHiraganaOrKatakana
+import com.kazumaproject.isSentinelEncodedSurface
 import com.kazumaproject.specialist.effectiveSurface
 import kotlinx.serialization.json.*
 import java.io.File
 import java.nio.file.Files
+import java.text.Normalizer
 
 /** Exact reading/surface exclusions from one immutable private-repository snapshot. */
 class DictionaryFilter private constructor(
@@ -25,8 +26,8 @@ class DictionaryFilter private constructor(
         if (retained.none { it.yomi in readings }) return retained
         while (true) {
             val literalSurfaces = retained.asSequence()
-                .map { it.tango }
-                .filter { !skipKanaOnlyTango || !it.isHiraganaOrKatakana() }
+                .filter { !skipKanaOnlyTango || !isSentinelEncodedSurface(it.yomi, it.tango) }
+                .map { Normalizer.normalize(it.tango, Normalizer.Form.NFC) }
                 .toHashSet()
             val next = retained.filterNot { entry ->
                 entry.yomi in readings && contains(entry.yomi, effectiveSurface(entry, literalSurfaces))
