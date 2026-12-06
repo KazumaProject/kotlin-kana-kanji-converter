@@ -2,7 +2,7 @@
 
 [全カテゴリ](../index.md) · [品詞名](../pos.md)
 
-読み・表記の組: **1,097**、読み: **1,081**、レコード: **1,097**。
+読み・表記の組: **1,098**、読み: **1,082**、レコード: **1,098**。
 
 ## 対象層別の収録語
 
@@ -15,7 +15,7 @@
 | [少女向け](audience/shojo/index.md) | 43 | 43 | [単語一覧](audience/shojo/index.md) |
 | [女性向け（Josei）](audience/josei/index.md) | 19 | 19 | [単語一覧](audience/josei/index.md) |
 | [子ども向け（Kids）](audience/kids/index.md) | 114 | 114 | [単語一覧](audience/kids/index.md) |
-| [対象層の指定なし・一般向け](audience/unspecified/index.md) | 624 | 624 | [単語一覧](audience/unspecified/index.md) |
+| [対象層の指定なし・一般向け](audience/unspecified/index.md) | 625 | 625 | [単語一覧](audience/unspecified/index.md) |
 
 ## 全レコード一覧
 

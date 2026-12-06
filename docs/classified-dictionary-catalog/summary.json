@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "inputSha256": "56c46d858d19a6d92667556ecf8da3502b4b40ce9b19c4be786747ee4e22f6e8",
-  "uniquePairs": 838795,
-  "records": 867952,
+  "inputSha256": "c2eb0f0f4c5dda0700fcfeb0311846bb1910000ecf157041d33802ef4bc1c248",
+  "uniquePairs": 838859,
+  "records": 868039,
   "categories": [
     {
       "id": "character",
@@ -46,26 +46,26 @@
     {
       "id": "address",
       "name": "住所",
-      "pairs": 148607,
-      "readings": 148128,
-      "records": 152875,
+      "pairs": 148612,
+      "readings": 148133,
+      "records": 152880,
       "pages": 116,
       "recordsByOrigin": {
         "gemini": 5478,
-        "verified": 112815,
+        "verified": 112820,
         "manual": 34582
       }
     },
     {
       "id": "station",
       "name": "駅・停留所",
-      "pairs": 12759,
-      "readings": 12399,
-      "records": 12761,
+      "pairs": 12761,
+      "readings": 12401,
+      "records": 12763,
       "pages": 9,
       "recordsByOrigin": {
         "manual": 6742,
-        "verified": 4903,
+        "verified": 4905,
         "gemini": 1116
       }
     },
@@ -280,14 +280,14 @@
     {
       "id": "facility/cultural/museum",
       "name": "博物館・資料館",
-      "pairs": 1193,
-      "readings": 1193,
-      "records": 1193,
+      "pairs": 1194,
+      "readings": 1194,
+      "records": 1194,
       "pages": 1,
       "recordsByOrigin": {
         "gemini": 701,
         "manual": 470,
-        "verified": 22
+        "verified": 23
       },
       "definition": "博物館、郷土資料館、科学館、展示資料を収集・保存・公開する施設。"
     },
@@ -336,14 +336,14 @@
     {
       "id": "facility/entertainment/theater",
       "name": "劇場・演芸場",
-      "pairs": 416,
-      "readings": 410,
-      "records": 416,
+      "pairs": 417,
+      "readings": 411,
+      "records": 417,
       "pages": 1,
       "recordsByOrigin": {
         "gemini": 215,
         "manual": 192,
-        "verified": 9
+        "verified": 10
       },
       "definition": "劇場、演芸場、寄席、コンサートホールなど舞台公演を主目的とする施設。"
     },
@@ -405,14 +405,14 @@
     {
       "id": "facility/sports/gymnasium",
       "name": "体育館・運動施設",
-      "pairs": 451,
-      "readings": 449,
-      "records": 451,
+      "pairs": 452,
+      "readings": 450,
+      "records": 452,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 220,
-        "gemini": 219,
-        "verified": 12
+        "verified": 13,
+        "gemini": 219
       },
       "definition": "体育館、武道場、運動場、トレーニング施設など屋内外の運動施設。"
     },
@@ -458,13 +458,13 @@
     {
       "id": "facility/commercial/shopping",
       "name": "商業施設・百貨店",
-      "pairs": 1305,
-      "readings": 1293,
-      "records": 1305,
+      "pairs": 1306,
+      "readings": 1294,
+      "records": 1306,
       "pages": 1,
       "recordsByOrigin": {
         "gemini": 911,
-        "verified": 29,
+        "verified": 30,
         "manual": 365
       },
       "definition": "ショッピングモール、百貨店、商店街、専門店ビルなど買物を主目的とする施設。"
@@ -719,14 +719,14 @@
     {
       "id": "facility/recreation/park_garden",
       "name": "公園・庭園",
-      "pairs": 1567,
-      "readings": 1563,
-      "records": 1568,
+      "pairs": 1570,
+      "readings": 1566,
+      "records": 1571,
       "pages": 2,
       "recordsByOrigin": {
         "gemini": 705,
         "manual": 827,
-        "verified": 36
+        "verified": 39
       },
       "definition": "公園、庭園、植物園、緑地、自然公園の整備施設。自然地形・地名自体は含めない。"
     },
@@ -746,14 +746,14 @@
     {
       "id": "facility/recreation/outdoor_nature",
       "name": "自然体験・レジャー施設",
-      "pairs": 237,
-      "readings": 237,
-      "records": 237,
+      "pairs": 238,
+      "readings": 238,
+      "records": 238,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 71,
         "gemini": 163,
-        "verified": 3
+        "verified": 4
       },
       "definition": "キャンプ場、自然体験施設、ハイキング拠点など屋外体験を主目的とする施設。スポーツ競技施設は含めない。"
     },
@@ -1156,13 +1156,13 @@
     {
       "id": "term/specialist/chemistry_life_sciences",
       "name": "化学・生命科学",
-      "pairs": 27580,
-      "readings": 26098,
-      "records": 27583,
+      "pairs": 27581,
+      "readings": 26099,
+      "records": 27584,
       "pages": 19,
       "recordsByOrigin": {
         "gemini": 18977,
-        "verified": 3504,
+        "verified": 3505,
         "manual": 5102
       }
     },
@@ -1182,14 +1182,14 @@
     {
       "id": "term/specialist/earth_environment_resources",
       "name": "地球・環境・資源",
-      "pairs": 2120,
-      "readings": 2085,
-      "records": 2120,
+      "pairs": 2121,
+      "readings": 2086,
+      "records": 2121,
       "pages": 2,
       "recordsByOrigin": {
         "manual": 493,
         "gemini": 1255,
-        "verified": 372
+        "verified": 373
       }
     },
     {
@@ -1221,14 +1221,14 @@
     {
       "id": "term/specialist/humanities_social_sciences",
       "name": "人文・社会科学",
-      "pairs": 17908,
-      "readings": 17531,
-      "records": 17913,
+      "pairs": 17909,
+      "readings": 17532,
+      "records": 17914,
       "pages": 12,
       "recordsByOrigin": {
         "gemini": 10879,
         "manual": 4302,
-        "verified": 2732
+        "verified": 2733
       }
     },
     {
@@ -1273,79 +1273,79 @@
     {
       "id": "work_manga",
       "name": "漫画作品",
-      "pairs": 5096,
-      "readings": 5058,
-      "records": 5097,
+      "pairs": 5118,
+      "readings": 5080,
+      "records": 5119,
       "pages": 5,
       "recordsByOrigin": {
         "manual": 2609,
         "gemini": 2410,
-        "verified": 78
+        "verified": 100
       }
     },
     {
       "id": "work_anime",
       "name": "アニメ作品",
-      "pairs": 1097,
-      "readings": 1081,
-      "records": 1097,
+      "pairs": 1098,
+      "readings": 1082,
+      "records": 1098,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 587,
         "gemini": 495,
-        "verified": 15
+        "verified": 16
       }
     },
     {
       "id": "media_demographic/audience/shonen",
       "name": "少年向け",
-      "pairs": 4118,
-      "readings": 4089,
-      "records": 4129,
+      "pairs": 4127,
+      "readings": 4098,
+      "records": 4138,
       "pages": 3,
       "recordsByOrigin": {
         "gemini": 3368,
         "manual": 738,
-        "verified": 23
+        "verified": 32
       }
     },
     {
       "id": "media_demographic/audience/seinen",
       "name": "青年向け",
-      "pairs": 1738,
-      "readings": 1726,
-      "records": 1739,
+      "pairs": 1746,
+      "readings": 1734,
+      "records": 1747,
       "pages": 2,
       "recordsByOrigin": {
         "gemini": 892,
         "manual": 813,
-        "verified": 34
+        "verified": 42
       }
     },
     {
       "id": "media_demographic/audience/shojo",
       "name": "少女向け",
-      "pairs": 823,
-      "readings": 818,
-      "records": 827,
+      "pairs": 825,
+      "readings": 820,
+      "records": 829,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 491,
         "gemini": 321,
-        "verified": 15
+        "verified": 17
       }
     },
     {
       "id": "media_demographic/audience/josei",
       "name": "女性向け（Josei）",
-      "pairs": 350,
-      "readings": 349,
-      "records": 356,
+      "pairs": 352,
+      "readings": 351,
+      "records": 358,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 197,
         "gemini": 158,
-        "verified": 1
+        "verified": 3
       }
     },
     {
@@ -1373,14 +1373,14 @@
     {
       "id": "media_demographic/audience/unspecified",
       "name": "対象層の指定なし・一般向け",
-      "pairs": 5064,
-      "readings": 5013,
-      "records": 5112,
+      "pairs": 5066,
+      "readings": 5015,
+      "records": 5114,
       "pages": 4,
       "recordsByOrigin": {
         "gemini": 3827,
         "manual": 1261,
-        "verified": 24
+        "verified": 26
       }
     },
     {
@@ -1545,22 +1545,22 @@
     {
       "id": "actor",
       "name": "俳優",
-      "records": 6597,
-      "pairs": 6542,
+      "records": 6598,
+      "pairs": 6543,
       "pages": 5
     },
     {
       "id": "voice_actor",
       "name": "声優",
-      "records": 663,
-      "pairs": 656,
+      "records": 664,
+      "pairs": 657,
       "pages": 1
     },
     {
       "id": "musician",
       "name": "歌手・音楽家",
-      "records": 1257,
-      "pairs": 1255,
+      "records": 1259,
+      "pairs": 1257,
       "pages": 1
     },
     {
@@ -1594,8 +1594,8 @@
     {
       "id": "sports",
       "name": "スポーツ関係者",
-      "records": 7802,
-      "pairs": 7789,
+      "records": 7804,
+      "pairs": 7791,
       "pages": 6
     },
     {
@@ -1608,8 +1608,8 @@
     {
       "id": "writer",
       "name": "作家・文筆家",
-      "records": 1159,
-      "pairs": 1158,
+      "records": 1162,
+      "pairs": 1161,
       "pages": 1
     },
     {
@@ -1636,29 +1636,29 @@
     {
       "id": "performing_arts",
       "name": "舞台・伝統芸能",
-      "records": 300,
-      "pairs": 299,
+      "records": 301,
+      "pairs": 300,
       "pages": 1
     },
     {
       "id": "science_education",
       "name": "研究・技術・教育",
-      "records": 7786,
-      "pairs": 7756,
+      "records": 7791,
+      "pairs": 7761,
       "pages": 6
     },
     {
       "id": "politics_public",
       "name": "政治・行政・外交・社会運動",
-      "records": 1596,
-      "pairs": 1596,
+      "records": 1598,
+      "pairs": 1598,
       "pages": 2
     },
     {
       "id": "business",
       "name": "実業・経営",
-      "records": 4033,
-      "pairs": 4014,
+      "records": 4039,
+      "pairs": 4020,
       "pages": 3
     },
     {
@@ -1726,8 +1726,8 @@
     }
   ],
   "excluded": {
-    "pairs": 322972,
-    "pages": 594
+    "pairs": 322969,
+    "pages": 601
   },
   "specialistInputSha256": "8734dda7bd19c3a1401600a751289a3062c9a2f15c7ea64a409faf40c656e5ec"
 }

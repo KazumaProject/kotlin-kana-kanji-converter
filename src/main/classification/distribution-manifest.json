@@ -2,7 +2,7 @@
   "admittedPairsByOrigin": {
     "manual": 378775,
     "gemini": 188636,
-    "verified": 183027
+    "verified": 183091
   },
   "categoryGroups": [
     {
@@ -274,12 +274,12 @@
     }
   ],
   "categoryRows": {
-    "person": 274375,
+    "person": 274398,
     "character": 6862,
     "mythological_figure": 3436,
     "place": 45095,
-    "address": 152875,
-    "station": 12761,
+    "address": 152880,
+    "station": 12763,
     "facility/religious/shrine": 3824,
     "facility/religious/temple": 4004,
     "facility/religious/church": 368,
@@ -295,20 +295,20 @@
     "facility/public/police_fire": 1299,
     "facility/public/judicial": 137,
     "facility/public/postal": 1626,
-    "facility/cultural/museum": 1193,
+    "facility/cultural/museum": 1194,
     "facility/cultural/art_museum": 382,
     "facility/cultural/library": 753,
     "facility/cultural/memorial": 1184,
-    "facility/entertainment/theater": 416,
+    "facility/entertainment/theater": 417,
     "facility/entertainment/cinema": 149,
     "facility/entertainment/live_venue": 149,
     "facility/entertainment/amusement": 142,
     "facility/sports/stadium": 626,
-    "facility/sports/gymnasium": 451,
+    "facility/sports/gymnasium": 452,
     "facility/sports/golf": 47,
     "facility/sports/ski": 192,
     "facility/sports/aquatic": 11,
-    "facility/commercial/shopping": 1305,
+    "facility/commercial/shopping": 1306,
     "facility/commercial/restaurant": 542,
     "facility/commercial/market": 158,
     "facility/hospitality/hotel": 803,
@@ -327,9 +327,9 @@
     "facility/industrial/power": 432,
     "facility/industrial/logistics": 97,
     "facility/industrial/communications": 517,
-    "facility/recreation/park_garden": 1568,
+    "facility/recreation/park_garden": 1571,
     "facility/recreation/zoo_aquarium": 155,
-    "facility/recreation/outdoor_nature": 237,
+    "facility/recreation/outdoor_nature": 238,
     "facility/heritage/castle": 1528,
     "facility/heritage/archaeological_site": 232,
     "facility/heritage/historic_residence": 504,
@@ -360,24 +360,24 @@
     "term/general/other_general": 20499,
     "term/specialist/information_communications": 6100,
     "term/specialist/mathematics_physics": 4177,
-    "term/specialist/chemistry_life_sciences": 27583,
+    "term/specialist/chemistry_life_sciences": 27584,
     "term/specialist/engineering_technology": 3525,
-    "term/specialist/earth_environment_resources": 2120,
+    "term/specialist/earth_environment_resources": 2121,
     "term/specialist/economics_management": 5918,
     "term/specialist/law_politics": 5731,
-    "term/specialist/humanities_social_sciences": 17913,
+    "term/specialist/humanities_social_sciences": 17914,
     "term/specialist/culture_arts_sports": 5416,
     "term/specialist/transport_safety_defense": 4064,
     "work_franchise": 851,
-    "work_manga": 5097,
-    "work_anime": 1097,
-    "media_demographic/audience/shonen": 4129,
-    "media_demographic/audience/seinen": 1739,
-    "media_demographic/audience/shojo": 827,
-    "media_demographic/audience/josei": 356,
+    "work_manga": 5119,
+    "work_anime": 1098,
+    "media_demographic/audience/shonen": 4138,
+    "media_demographic/audience/seinen": 1747,
+    "media_demographic/audience/shojo": 829,
+    "media_demographic/audience/josei": 358,
     "media_demographic/audience/kids": 551,
     "media_demographic/audience/mixed": 0,
-    "media_demographic/audience/unspecified": 5112,
+    "media_demographic/audience/unspecified": 5114,
     "media_demographic/resolution/source_unverified": 0,
     "work_film": 6509,
     "work_program": 9320,
@@ -393,17 +393,17 @@
     "verified_over_gemini": 30,
     "verified_over_manual": 8
   },
-  "dictionaryRows": 779672,
-  "excludedCandidatePairs": 328697,
-  "excludedClassifiedPairs": 322972,
+  "dictionaryRows": 779759,
+  "excludedCandidatePairs": 328694,
+  "excludedClassifiedPairs": 322969,
   "files": {
     "categories.json": "92001c9850b589869528ccb97994ef4ec907f312a5b17f6710d4655b576c466c",
-    "distribution-candidates.tsv.gz": "56c46d858d19a6d92667556ecf8da3502b4b40ce9b19c4be786747ee4e22f6e8",
-    "distribution-decisions.tsv.gz": "d9687a6fd0595c9adfeb28fadf23bf3089523474eb85e4eecad53e1d8c3c610e"
+    "distribution-candidates.tsv.gz": "c2eb0f0f4c5dda0700fcfeb0311846bb1910000ecf157041d33802ef4bc1c248",
+    "distribution-decisions.tsv.gz": "0a08b26d4de9fba9d8356c39393f19f67bcfccf16655978c80c411b523fe2d29"
   },
   "idDefSha256": "07a05a268c3783b7e02b36e4aa591555a2dd19a1f3c93891576740761c154f2d",
   "inputs": {
-    "src/main/bin/names.txt": "20562a407ab185c53ade0f3818a36ed310ff730f02718e99f200392b963ce58a",
+    "src/main/bin/names.txt": "1148670c030b5b8b07bedde51a458e6ebbb1c054aff21da1f44a6411cc8f2229",
     "src/main/bin/only_neologd.txt.zip": "64222fa806e424556b662619fb7cba9ac9683f89959afee909dadb112027458e",
     "src/main/bin/only_wiki.txt.zip": "2c3ca451484900edee55ae4ebe79284e1301b077572f64e9100889a5755bed10",
     "src/main/bin/place.txt.zip": "bae15eb6755a2e6aa30d1d9ece7970c7d97d761b6e430c59bc11222f8e2e6f01",
@@ -564,7 +564,10 @@
     "src/main/classification/reviews/2026-11-26-open-candidate-issues_media-followup.jsonl": "5238b686b2339ccd2a4ad2d7c294acbb45c3ccb578d34b02559f5d22ee656273",
     "src/main/classification/reviews/2026-11-26-open-candidate-issues_recheck.jsonl": "f805ae1cc4f282cef88afa778582fa4c071de6839aeedbc7bfbd1210376920a5",
     "src/main/classification/reviews/2026-12-03-japanese-neologisms.jsonl": "300bd1d6519b86a34a028cb0faf1bb5fa5ebc1aaa1b9003ca86b661ab8ba286a",
-    "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl": "0b871422af9c55e7d172b5b0bd9efcfcbae45bdcdebce43bfece67875732addb"
+    "src/main/classification/reviews/2026-12-06-open-candidate-issues.jsonl": "14a149d6909093b94b1bff850fa0bf10d1362c0c4cbe01ecbe0f4841910ed5a3",
+    "src/main/classification/reviews/2026-12-06-open-candidate-issues_demographics.jsonl": "b7ed3c8ed628bd0de9a3d8053c89cf8bb44bd2864ef5963a9435ed3f507906a0",
+    "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl": "0b871422af9c55e7d172b5b0bd9efcfcbae45bdcdebce43bfece67875732addb",
+    "src/main/classification/person-additions/2026-12-06-open-candidate-issues.jsonl": "29ff0e24dad2e795a6ec64cf033455c2210244e14b74bfd7e4093218074edb25"
   },
   "limitations": [
     "Gemini and manual classifications include provisional categories and unverified readings. IME runtime behavior is not verified.",
@@ -74044,6 +74047,295 @@
           ]
         ],
         "categoryRecords": 7
+      },
+      {
+        "path": "src/main/classification/person-additions/2026-12-06-open-candidate-issues.jsonl",
+        "sha256": "29ff0e24dad2e795a6ec64cf033455c2210244e14b74bfd7e4093218074edb25",
+        "reviewedPairs": 23,
+        "addedPairs": [
+          [
+            "あんどうひろと",
+            "安藤博音"
+          ],
+          [
+            "いしげりょうへい",
+            "石毛亮平"
+          ],
+          [
+            "きくのじゅんのすけ",
+            "菊野惇之介"
+          ],
+          [
+            "きしいなおたけ",
+            "岸井尚武"
+          ],
+          [
+            "ぐじぇれふりょうま",
+            "グジェレフ瞭舞"
+          ],
+          [
+            "こしかわしげゆき",
+            "越川滋行"
+          ],
+          [
+            "しばなつこ",
+            "芝夏子"
+          ],
+          [
+            "たけまるかずゆき",
+            "竹丸和幸"
+          ],
+          [
+            "たじまひろみつ",
+            "田島博光"
+          ],
+          [
+            "なかのたいせい",
+            "中野泰誠"
+          ],
+          [
+            "にしおかやすひこ",
+            "西岡安彦"
+          ],
+          [
+            "にしやまともき",
+            "西山智樹"
+          ],
+          [
+            "にしやまりく",
+            "西山琳久"
+          ],
+          [
+            "はやしやまと",
+            "林大和"
+          ],
+          [
+            "ふるかわよしひろ",
+            "古川善博"
+          ],
+          [
+            "ほそのゆうさく",
+            "細野勇策"
+          ],
+          [
+            "ますもとたけし",
+            "増本岳"
+          ],
+          [
+            "みやうちつよし",
+            "宮内強史"
+          ],
+          [
+            "やまおかおうじゅ",
+            "山岡桜寿"
+          ],
+          [
+            "わたなべけんた",
+            "渡邉謙太"
+          ]
+        ],
+        "addedRecords": 20,
+        "addedSourceRows": 20,
+        "appendedPairs": [
+          [
+            "あんどうひろと",
+            "安藤博音"
+          ],
+          [
+            "いしげりょうへい",
+            "石毛亮平"
+          ],
+          [
+            "きくのじゅんのすけ",
+            "菊野惇之介"
+          ],
+          [
+            "きしいなおたけ",
+            "岸井尚武"
+          ],
+          [
+            "ぐじぇれふりょうま",
+            "グジェレフ瞭舞"
+          ],
+          [
+            "こしかわしげゆき",
+            "越川滋行"
+          ],
+          [
+            "しばなつこ",
+            "芝夏子"
+          ],
+          [
+            "たけまるかずゆき",
+            "竹丸和幸"
+          ],
+          [
+            "たじまひろみつ",
+            "田島博光"
+          ],
+          [
+            "なかのたいせい",
+            "中野泰誠"
+          ],
+          [
+            "にしおかやすひこ",
+            "西岡安彦"
+          ],
+          [
+            "にしやまともき",
+            "西山智樹"
+          ],
+          [
+            "にしやまりく",
+            "西山琳久"
+          ],
+          [
+            "はやしやまと",
+            "林大和"
+          ],
+          [
+            "ふるかわよしひろ",
+            "古川善博"
+          ],
+          [
+            "ほそのゆうさく",
+            "細野勇策"
+          ],
+          [
+            "ますもとたけし",
+            "増本岳"
+          ],
+          [
+            "みやうちつよし",
+            "宮内強史"
+          ],
+          [
+            "やまおかおうじゅ",
+            "山岡桜寿"
+          ],
+          [
+            "わたなべけんた",
+            "渡邉謙太"
+          ]
+        ],
+        "categoryPairs": [
+          [
+            "voice_actor",
+            "あいやさき",
+            "藍谷早咲"
+          ],
+          [
+            "business",
+            "あんどうひろと",
+            "安藤博音"
+          ],
+          [
+            "science_education",
+            "いしげりょうへい",
+            "石毛亮平"
+          ],
+          [
+            "business",
+            "うちださとし",
+            "内田智"
+          ],
+          [
+            "musician",
+            "きくのじゅんのすけ",
+            "菊野惇之介"
+          ],
+          [
+            "writer",
+            "きしいなおたけ",
+            "岸井尚武"
+          ],
+          [
+            "performing_arts",
+            "ぐじぇれふりょうま",
+            "グジェレフ瞭舞"
+          ],
+          [
+            "science_education",
+            "こしかわしげゆき",
+            "越川滋行"
+          ],
+          [
+            "writer",
+            "しばなつこ",
+            "芝夏子"
+          ],
+          [
+            "business",
+            "しまのようぞう",
+            "島野容三"
+          ],
+          [
+            "sports",
+            "たけまるかずゆき",
+            "竹丸和幸"
+          ],
+          [
+            "politics_public",
+            "たじまひろみつ",
+            "田島博光"
+          ],
+          [
+            "politics_public",
+            "なかのたいせい",
+            "中野泰誠"
+          ],
+          [
+            "science_education",
+            "にしおかやすひこ",
+            "西岡安彦"
+          ],
+          [
+            "actor",
+            "にしやまともき",
+            "西山智樹"
+          ],
+          [
+            "musician",
+            "にしやまりく",
+            "西山琳久"
+          ],
+          [
+            "science_education",
+            "はやしやまと",
+            "林大和"
+          ],
+          [
+            "science_education",
+            "ふるかわよしひろ",
+            "古川善博"
+          ],
+          [
+            "sports",
+            "ほそのゆうさく",
+            "細野勇策"
+          ],
+          [
+            "business",
+            "ますもとたけし",
+            "増本岳"
+          ],
+          [
+            "business",
+            "みやうちつよし",
+            "宮内強史"
+          ],
+          [
+            "writer",
+            "やまおかおうじゅ",
+            "山岡桜寿"
+          ],
+          [
+            "business",
+            "わたなべけんた",
+            "渡邉謙太"
+          ]
+        ],
+        "categoryRecords": 23
       }
     ],
     "personDictionaryExclusions": {
@@ -74958,6 +75250,8 @@
       "src/main/classification/reviews/2026-11-26-open-candidate-issues_media-followup.jsonl",
       "src/main/classification/reviews/2026-11-26-open-candidate-issues_recheck.jsonl",
       "src/main/classification/reviews/2026-12-03-japanese-neologisms.jsonl",
+      "src/main/classification/reviews/2026-12-06-open-candidate-issues.jsonl",
+      "src/main/classification/reviews/2026-12-06-open-candidate-issues_demographics.jsonl",
       "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl"
     ],
     "termAdditions": [
@@ -75208,12 +75502,12 @@
   "schemaVersion": 4,
   "sourceRows": {
     "neologd": 404817,
-    "person": 77395,
+    "person": 77415,
     "place": 170145,
     "term_additions": 1,
     "web": 308185,
     "wiki": 150132
   },
   "unclassifiedPairs": 0,
-  "uniqueAdmittedPairs": 750438
+  "uniqueAdmittedPairs": 750502
 }
