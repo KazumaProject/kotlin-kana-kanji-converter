@@ -141,10 +141,10 @@
       "held_pairs": 0,
       "path": "src/main/classification/person-dictionary-candidates.tsv.gz",
       "previous_sha256": "83a4ad28bc5cf0d44d72f68486a3c452a3c2b2e0af672f091f92bfcb4b55e0cf",
-      "records": 269538,
+      "records": 269561,
       "records_before": 269540,
       "reviewed_pairs": 56,
-      "sha256": "f012781c9077679da2267dff02b440a310dc9d10875756d2caee9566b77f524a"
+      "sha256": "9dd72ee0e0c63d96956e7222927bcb43430abd6e86e6c56e8213b0d8a47830a4"
     },
     "hold_releases": 7,
     "review_candidate_keys_sha256": "3c640cfa099954af1ac8271e5aa540ef79ca64b32db11dac88783cd37684ee62",
