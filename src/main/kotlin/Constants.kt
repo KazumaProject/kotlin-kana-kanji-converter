@@ -1717,6 +1717,13 @@ object Constants {
 
     val NAME_IT_LIST = listOf(
         Dictionary(
+            yomi = "みこみっと",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 3800,
+            tango = "未コミット"
+        ),
+        Dictionary(
             yomi = "きーた",
             leftId = `名詞,固有名詞,一般,*,*,*,*`,
             rightId = `名詞,固有名詞,一般,*,*,*,*`,

@@ -115,6 +115,14 @@ class KanaKanjiEngineBasicConversionTest {
     }
 
     @Test
+    fun mikomittoRanksUncommittedFirstAsOneWord() {
+        assertEquals("未コミット", engine.nBestPath("みこみっと", 8).first())
+        val word = engine.convert("みこみっと").bestPath.single()
+        assertEquals("みこみっと", word.key)
+        assertEquals("未コミット", word.value)
+    }
+
+    @Test
     fun shitaIsFirstAndShitaDownIsSecond() {
         assertEquals(listOf("した", "下"), engine.nBestPath("した", 2))
     }
