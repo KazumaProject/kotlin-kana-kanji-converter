@@ -110,4 +110,18 @@ class DictionarySentinelAndOrderTest {
             tempDir.toFile().deleteRecursively()
         }
     }
+
+    @Test
+    fun truncatedRegionNoFragmentsAreExcludedWhileValidPlaceNamesAndParticlesRemain() {
+        val pos1924 = com.kazumaproject.IdDefConstants.`名詞,固有名詞,地域,一般,*,*,*`
+        assertTrue(com.kazumaproject.BaselineDictionaryInputs.isTruncatedRegionNoFragment(pos1924, pos1924, "仲の"))
+        assertTrue(com.kazumaproject.BaselineDictionaryInputs.isTruncatedRegionNoFragment(pos1924, pos1924, "上の"))
+        assertTrue(com.kazumaproject.BaselineDictionaryInputs.isTruncatedRegionNoFragment(pos1924, pos1924, "春の"))
+        kotlin.test.assertFalse(com.kazumaproject.BaselineDictionaryInputs.isTruncatedRegionNoFragment(pos1924, pos1924, "中野"))
+        kotlin.test.assertFalse(com.kazumaproject.BaselineDictionaryInputs.isTruncatedRegionNoFragment(pos1924, pos1924, "上野"))
+        kotlin.test.assertFalse(com.kazumaproject.BaselineDictionaryInputs.isTruncatedRegionNoFragment(pos1924, pos1924, "仲の町"))
+        kotlin.test.assertFalse(com.kazumaproject.BaselineDictionaryInputs.isTruncatedRegionNoFragment(pos1924, pos1924, "みの"))
+        kotlin.test.assertFalse(com.kazumaproject.BaselineDictionaryInputs.isTruncatedRegionNoFragment(pos1924, pos1924, "すすきの"))
+        kotlin.test.assertFalse(com.kazumaproject.BaselineDictionaryInputs.isTruncatedRegionNoFragment(1851, 1851, "仲の"))
+    }
 }
