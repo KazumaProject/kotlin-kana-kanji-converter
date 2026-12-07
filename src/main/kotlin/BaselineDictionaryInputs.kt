@@ -66,14 +66,26 @@ internal object BaselineDictionaryInputs {
             .toHashSet()
         val atokUnigramMissing = atokUnigramDictionaryList.filter { (it.yomi to it.tango) !in existingPairs }
         val combined = baseDictionaryList + atokUnigramMissing
+        val regionGeneralPosId = IdDefConstants.`名詞,固有名詞,地域,一般,*,*,*`
+        // Exclude truncated 2-char `<Kanji>の` place-name fragments from upstream Mozc (e.g.
+        // `仲の` from `仲の町`, `上の` from `上の台`, `春の` from `春の沢`). Their regional noun POS
+        // (1924) allows direct attachment to copulas (`です`/`だ`), causing `わたしはなかのです ->
+        // 私は仲のです` and `わたしはうえのです -> 私は上のです`, while real noun+particle phrases
+        // (`上の人`, `春の風`) and full place names (`仲の町`) remain intact via separate paths.
+        var excludedTruncatedRegionNo = 0
         // Deduplicate exact (yomi, NFC surface, leftId, rightId) records keeping the lowest cost.
         // Viterbi/A* never benefits from a strictly higher-cost duplicate with identical POS ids.
         data class ExactTokenKey(val yomi: String, val tango: String, val leftId: Short, val rightId: Short)
         val deduped = LinkedHashMap<ExactTokenKey, Dictionary>(combined.size)
         for (entry in combined) {
+            val normalizedSurface = Normalizer.normalize(entry.tango, Normalizer.Form.NFC)
+            if (isTruncatedRegionNoFragment(entry.leftId, entry.rightId, normalizedSurface, regionGeneralPosId)) {
+                excludedTruncatedRegionNo++
+                continue
+            }
             val key = ExactTokenKey(
                 yomi = entry.yomi,
-                tango = Normalizer.normalize(entry.tango, Normalizer.Form.NFC),
+                tango = normalizedSurface,
                 leftId = entry.leftId,
                 rightId = entry.rightId,
             )
@@ -87,7 +99,7 @@ internal object BaselineDictionaryInputs {
                 .groupBy { it.yomi }
                 .toSortedMap(compareBy({ it.length }, { it }))
 
-        println("finalList size: ${finalList.size} (deduped ${combined.size - deduped.size} exact duplicate tokens)")
+        println("finalList size: ${finalList.size} (deduped ${combined.size - excludedTruncatedRegionNo - deduped.size} exact duplicate tokens, excluded $excludedTruncatedRegionNo truncated region-の fragments)")
         println(
             "ATOK unigram dictionary: source=${atokUnigramDictionaryList.size}, " +
                     "alreadyPresent=${atokUnigramDictionaryList.size - atokUnigramMissing.size}, " +
@@ -108,6 +120,18 @@ internal object BaselineDictionaryInputs {
         put("kotowaza", ReadingCorrectionBuilder().parseKotowazaTSV("src/main/bin/kotowaza.tsv"))
         ClassifiedDictionaryData(classifiedDirectory, dictionaryFilter = DictionaryFilter.empty()).records.forEach { (id, entries) -> put("categories/$id", entries.toList()) }
     }
+
+    internal fun isTruncatedRegionNoFragment(
+        leftId: Short,
+        rightId: Short,
+        surface: String,
+        regionGeneralPosId: Short = IdDefConstants.`名詞,固有名詞,地域,一般,*,*,*`,
+    ): Boolean =
+        leftId == regionGeneralPosId &&
+            rightId == regionGeneralPosId &&
+            surface.length == 2 &&
+            surface[1] == 'の' &&
+            Character.UnicodeScript.of(surface[0].code) == Character.UnicodeScript.HAN
 
     fun filtered(filter: DictionaryFilter, classifiedDirectory: File = File("src/main/classification")): Map<String, List<Dictionary>> =
         load(classifiedDirectory).mapValues { (source, entries) ->
