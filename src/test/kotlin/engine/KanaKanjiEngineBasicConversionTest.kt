@@ -123,6 +123,14 @@ class KanaKanjiEngineBasicConversionTest {
     }
 
     @Test
+    fun okottaAndOkotteIncludeBothCommonVerbs() {
+        for (ending in listOf("た", "て")) {
+            val candidates = engine.nBestPath("おこっ$ending", 2)
+            assertEquals(setOf("起こっ$ending", "怒っ$ending"), candidates.toSet())
+        }
+    }
+
+    @Test
     fun shitaIsFirstAndShitaDownIsSecond() {
         assertEquals(listOf("した", "下"), engine.nBestPath("した", 2))
     }
