@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "inputSha256": "c2eb0f0f4c5dda0700fcfeb0311846bb1910000ecf157041d33802ef4bc1c248",
-  "uniquePairs": 838859,
-  "records": 868039,
+  "inputSha256": "bd9f1dc91f828038d6b042c5cede88a5d558ae6ef790ce65200d96919fb1d6de",
+  "uniquePairs": 838863,
+  "records": 868043,
   "categories": [
     {
       "id": "character",
@@ -1065,12 +1065,12 @@
     {
       "id": "term/general/products_daily_goods",
       "name": "商品・日用品（一般名称）",
-      "pairs": 1157,
-      "readings": 1120,
-      "records": 1157,
+      "pairs": 1158,
+      "readings": 1121,
+      "records": 1158,
       "pages": 1,
       "recordsByOrigin": {
-        "verified": 184,
+        "verified": 185,
         "gemini": 585,
         "manual": 388
       }
@@ -1078,13 +1078,13 @@
     {
       "id": "term/general/food_drink_cooking",
       "name": "食品・飲料・料理",
-      "pairs": 4078,
-      "readings": 3755,
-      "records": 4079,
+      "pairs": 4079,
+      "readings": 3756,
+      "records": 4080,
       "pages": 3,
       "recordsByOrigin": {
         "gemini": 2323,
-        "verified": 622,
+        "verified": 623,
         "manual": 1134
       }
     },
@@ -1208,14 +1208,14 @@
     {
       "id": "term/specialist/law_politics",
       "name": "法律・政治",
-      "pairs": 5730,
-      "readings": 5655,
-      "records": 5731,
+      "pairs": 5732,
+      "readings": 5657,
+      "records": 5733,
       "pages": 4,
       "recordsByOrigin": {
         "manual": 1399,
         "gemini": 3011,
-        "verified": 1321
+        "verified": 1323
       }
     },
     {
@@ -1727,7 +1727,7 @@
   ],
   "excluded": {
     "pairs": 322969,
-    "pages": 601
+    "pages": 594
   },
   "specialistInputSha256": "8734dda7bd19c3a1401600a751289a3062c9a2f15c7ea64a409faf40c656e5ec"
 }

@@ -2,7 +2,7 @@
 
 通常版GitHub Releaseの辞書ZIPに含まれる全143カテゴリを掲載します。通常配布カテゴリから汎用 `person` を除き、標準配布対象の人物細分類29カテゴリに置き換えています。この一覧と件数はフィルター適用前の分類元データです。実際の配布では非公開フィルターに一致する項目を除外します。
 
-カテゴリ別レコード数の合計は **868,039**、読み・表記の組数の合計は **859,906**です。同じ組が別カテゴリにもある場合、合計では重複して数えます。各リンクからカテゴリの全収録語を確認できます。
+カテゴリ別レコード数の合計は **868,043**、読み・表記の組数の合計は **859,910**です。同じ組が別カテゴリにもある場合、合計では重複して数えます。各リンクからカテゴリの全収録語を確認できます。
 
 [生成・配布手順](../classified-dictionary-distribution.md#人物細分類への置換配布) · [人物分類定義](../../src/main/classification/person-taxonomy.json)
 
@@ -113,8 +113,8 @@
 | [賞](award/index.md) | `award` | 1,163 | 1,163 | [全件](award/index.md) |
 | [条約・協定](agreement/index.md) | `agreement` | 426 | 426 | [全件](agreement/index.md) |
 | [事業・キャンペーン](initiative/index.md) | `initiative` | 1,063 | 1,063 | [全件](initiative/index.md) |
-| [商品・日用品（一般名称）](term/general/products_daily_goods/index.md) | `term/general/products_daily_goods` | 1,157 | 1,157 | [全件](term/general/products_daily_goods/index.md) |
-| [食品・飲料・料理](term/general/food_drink_cooking/index.md) | `term/general/food_drink_cooking` | 4,078 | 4,079 | [全件](term/general/food_drink_cooking/index.md) |
+| [商品・日用品（一般名称）](term/general/products_daily_goods/index.md) | `term/general/products_daily_goods` | 1,158 | 1,158 | [全件](term/general/products_daily_goods/index.md) |
+| [食品・飲料・料理](term/general/food_drink_cooking/index.md) | `term/general/food_drink_cooking` | 4,079 | 4,080 | [全件](term/general/food_drink_cooking/index.md) |
 | [ネットスラング・ネット文化](term/general/internet_slang_culture/index.md) | `term/general/internet_slang_culture` | 579 | 581 | [全件](term/general/internet_slang_culture/index.md) |
 | [新語・流行語・若者言葉](term/general/neologisms_trends_youth_language/index.md) | `term/general/neologisms_trends_youth_language` | 497 | 497 | [全件](term/general/neologisms_trends_youth_language/index.md) |
 | [その他の一般語](term/general/other_general/index.md) | `term/general/other_general` | 20,488 | 20,499 | [全件](term/general/other_general/index.md) |
@@ -124,7 +124,7 @@
 | [工学・技術](term/specialist/engineering_technology/index.md) | `term/specialist/engineering_technology` | 3,524 | 3,525 | [全件](term/specialist/engineering_technology/index.md) |
 | [地球・環境・資源](term/specialist/earth_environment_resources/index.md) | `term/specialist/earth_environment_resources` | 2,121 | 2,121 | [全件](term/specialist/earth_environment_resources/index.md) |
 | [経済・経営](term/specialist/economics_management/index.md) | `term/specialist/economics_management` | 5,918 | 5,918 | [全件](term/specialist/economics_management/index.md) |
-| [法律・政治](term/specialist/law_politics/index.md) | `term/specialist/law_politics` | 5,730 | 5,731 | [全件](term/specialist/law_politics/index.md) |
+| [法律・政治](term/specialist/law_politics/index.md) | `term/specialist/law_politics` | 5,732 | 5,733 | [全件](term/specialist/law_politics/index.md) |
 | [人文・社会科学](term/specialist/humanities_social_sciences/index.md) | `term/specialist/humanities_social_sciences` | 17,909 | 17,914 | [全件](term/specialist/humanities_social_sciences/index.md) |
 | [文化・芸術・スポーツ](term/specialist/culture_arts_sports/index.md) | `term/specialist/culture_arts_sports` | 5,416 | 5,416 | [全件](term/specialist/culture_arts_sports/index.md) |
 | [交通・安全・防衛](term/specialist/transport_safety_defense/index.md) | `term/specialist/transport_safety_defense` | 4,062 | 4,064 | [全件](term/specialist/transport_safety_defense/index.md) |
