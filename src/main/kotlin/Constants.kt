@@ -3585,6 +3585,14 @@ object Constants {
     )
 
     val ADDS_NEW_WORDS = listOf(
+        // Prefer the plant noun over split homophones in phrases such as なずなの花.
+        Dictionary(
+            yomi = "なずな",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 4700,
+            tango = "なずな"
+        ),
         // Treat Kansai-dialect "ねん" as an explanatory sentence-ending particle.
         // Its incoming context follows terminal "の", while its outgoing context
         // stays compatible with the existing "ねん" entry based on terminal "ね".
