@@ -139,6 +139,28 @@ class KanaKanjiEngineBasicConversionTest {
     }
 
     @Test
+    fun nazunaConvertsAsACommonNoun() {
+        val word = engine.convert("なずな").bestPath.single()
+        assertEquals("なずな", word.key)
+        assertEquals("なずな", word.value)
+        assertEquals(1851, word.lid)
+        assertEquals(1851, word.rid)
+
+        val candidates = engine.nBestPath("なずな", 10)
+        assertEquals("なずな", candidates.first())
+        assertTrue(candidates.containsAll(listOf("ナズナ", "薺")))
+    }
+
+    @Test
+    fun nazunaNoHanaRanksFirst() {
+        assertEquals("なずなの花", engine.nBestPath("なずなのはな", 10).first())
+        val path = engine.convert("なずなのはな").bestPath
+        assertEquals(listOf("なずな", "の", "花"), path.map { it.value })
+        assertEquals(1851, path.first().lid)
+        assertEquals(1851, path.first().rid)
+    }
+
+    @Test
     fun shitaIsFirstAndShitaDownIsSecond() {
         assertEquals(listOf("した", "下"), engine.nBestPath("した", 2))
     }
