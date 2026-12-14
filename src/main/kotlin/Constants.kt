@@ -1717,6 +1717,13 @@ object Constants {
 
     val NAME_IT_LIST = listOf(
         Dictionary(
+            yomi = "せいてきかたづけ",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 3800,
+            tango = "静的型付け"
+        ),
+        Dictionary(
             yomi = "みこみっと",
             leftId = `名詞,一般,*,*,*,*,*`,
             rightId = `名詞,一般,*,*,*,*,*`,
@@ -3361,6 +3368,13 @@ object Constants {
     )
 
     val RESCORE_WORDS = listOf(
+        Dictionary(
+            yomi = "せいてき",
+            leftId = `名詞,形容動詞語幹,*,*,*,*,*`,
+            rightId = `名詞,形容動詞語幹,*,*,*,*,*`,
+            cost = 3700,
+            tango = "静的"
+        ),
         // Keep the common touch gesture ahead of optional names such as Swip/Swipe.
         Dictionary(
             yomi = "すわいぷ",

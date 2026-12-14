@@ -115,6 +115,14 @@ class KanaKanjiEngineBasicConversionTest {
     }
 
     @Test
+    fun seitekiAndStaticTypingRankFirst() {
+        val candidates = engine.nBestPath("せいてき", 8)
+        assertEquals("静的", candidates.first())
+        assertTrue("性的" in candidates)
+        assertEquals("静的型付け", engine.nBestPath("せいてきかたづけ", 8).first())
+    }
+
+    @Test
     fun mikomittoRanksUncommittedFirstAsOneWord() {
         assertEquals("未コミット", engine.nBestPath("みこみっと", 8).first())
         val word = engine.convert("みこみっと").bestPath.single()
