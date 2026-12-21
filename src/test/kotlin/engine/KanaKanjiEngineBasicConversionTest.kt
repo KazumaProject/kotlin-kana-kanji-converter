@@ -146,9 +146,7 @@ class KanaKanjiEngineBasicConversionTest {
         assertEquals(1851, word.lid)
         assertEquals(1851, word.rid)
 
-        val candidates = engine.nBestPath("なずな", 10)
-        assertEquals("なずな", candidates.first())
-        assertTrue(candidates.containsAll(listOf("ナズナ", "薺")))
+        assertEquals(listOf("なずな", "ナズナ", "薺"), engine.nBestPath("なずな", 3))
     }
 
     @Test

@@ -3593,6 +3593,20 @@ object Constants {
             cost = 4700,
             tango = "なずな"
         ),
+        Dictionary(
+            yomi = "なずな",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 4800,
+            tango = "ナズナ"
+        ),
+        Dictionary(
+            yomi = "なずな",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 4900,
+            tango = "薺"
+        ),
         // Treat Kansai-dialect "ねん" as an explanatory sentence-ending particle.
         // Its incoming context follows terminal "の", while its outgoing context
         // stays compatible with the existing "ねん" entry based on terminal "ね".
