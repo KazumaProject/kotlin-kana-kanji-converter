@@ -39,7 +39,7 @@
   },
   "classificationExclusionsSha256": "4dddc11178c355d0289681136bfb4ae3e5007621a9714f15dfbd5d61a8d2749c",
   "idDefSha256": "07a05a268c3783b7e02b36e4aa591555a2dd19a1f3c93891576740761c154f2d",
-  "existingInventorySha256": "f867046a119159542b8d265bf0c3a55b7f43825ad09afbb110152585291339cd",
+  "existingInventorySha256": "5af81caf03676d4a3687dd14218393848f7fde8ce5d746ce30124d671816cd9d",
   "existingDictionaryIds": [
     "categories/address",
     "categories/agreement",
@@ -161,7 +161,7 @@
     "symbol",
     "system"
   ],
-  "existingUniquePairs": 1867277,
+  "existingUniquePairs": 1867273,
   "sourceRows": {
     "collected/collected-terms/cf7e87c20f1b1c28.jsonl": {
       "rows": 2,
