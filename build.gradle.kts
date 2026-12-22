@@ -283,6 +283,7 @@ val japaneseKeyboardAssetSpecs = listOf(
     JapaneseKeyboardAssetSpec("zero_query_string.data", "mozc/zero_query/zero_query_string.data"),
     JapaneseKeyboardAssetSpec("zero_query_number_token.data", "mozc/zero_query/zero_query_number_token.data"),
     JapaneseKeyboardAssetSpec("zero_query_number_string.data", "mozc/zero_query/zero_query_number_string.data"),
+    JapaneseKeyboardAssetSpec("zero_query_ngram.dat", "mozc/zero_query/zero_query_ngram.dat"),
     JapaneseKeyboardAssetSpec("yomi_english_reading.dat", "english_reading/yomi.dat.zip", zipped = true, innerEntryName = "yomi.dat"),
     JapaneseKeyboardAssetSpec("tango_english_reading.dat", "english_reading/tango.dat.zip", zipped = true, innerEntryName = "tango.dat"),
     JapaneseKeyboardAssetSpec("token_english_reading.dat", "english_reading/token.dat.zip", zipped = true, innerEntryName = "token.dat"),
@@ -1029,12 +1030,32 @@ val verifyMozcZeroQueryParity = tasks.register("verifyMozcZeroQueryParity") {
     }
 }
 
+val zeroQueryNgramSourceFileProvider = providers.gradleProperty("zeroQueryNgramSource")
+    .map { layout.projectDirectory.file(it) }
+    .orElse(dictionaryResourcesDir.file("zero_query_ngram_full.tsv.zst"))
+val zeroQueryNgramBinaryFile = dictionaryResourcesDir.file("zero_query_ngram.dat")
+
+val buildZeroQueryNgramDictionary = tasks.register<JavaExec>("buildZeroQueryNgramDictionary") {
+    group = "distribution"
+    description = "Compiles filtered Japanese zero-query Bigram & Trigram continuations into ZQNG v1 binary."
+    mainClass.set("com.kazumaproject.mozc.zeroquery.ngram.BuildZeroQueryNgramDictionary")
+    classpath = sourceSets["main"].runtimeClasspath
+    dependsOn("compileKotlin")
+    inputs.file(zeroQueryNgramSourceFileProvider)
+    outputs.file(zeroQueryNgramBinaryFile)
+    args(
+        "--input", zeroQueryNgramSourceFileProvider.get().asFile.path,
+        "--output", zeroQueryNgramBinaryFile.asFile.path,
+    )
+}
+
 val generateJapaneseKeyboardDictionaries = tasks.register("generateJapaneseKeyboardDictionaries") {
     group = "distribution"
     description = "Generates all dictionary .dat files used by the JapaneseKeyboard assets package."
     dependsOn(
         "run",
         generateMozcZeroQueryData,
+        buildZeroQueryNgramDictionary,
         buildSystemNgramDictionary,
         buildSystemUnigramDictionary,
         buildStandaloneUnigramDictionary,
@@ -1255,7 +1276,7 @@ tasks.named("run") { dependsOn(verifySpecialistDistribution) }
 tasks.named("check") { dependsOn(verifySpecialistDistribution) }
 
 val dictionaryFilterConsumers = setOf(
-    "run", "buildPersonDictionaryDistribution", "buildPersonDictionaryReplacementDistribution",
+    "run", "buildZeroQueryNgramDictionary", "buildPersonDictionaryDistribution", "buildPersonDictionaryReplacementDistribution",
     "verifyPersonDictionaryArchive", "convertPersonCandidates", "verifyEnglishDictionaryBinary",
     "verifyClassifiedDictionaryAssets", "verifySpecialistDictionaryAssets", "verifyBaseDictionaryFilters", "verifyReplacementDictionaryFilters",
 )

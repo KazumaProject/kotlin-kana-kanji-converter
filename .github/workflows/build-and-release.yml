@@ -24,6 +24,11 @@ env:
   JAPANESE_CORPUS_ENGLISH_MANIFEST: 'english-dictionary-manifest.json'
   JAPANESE_CORPUS_ENGLISH_SHA256SUMS: 'ENGLISH-DICTIONARY-SHA256SUMS'
 
+  ZERO_QUERY_NGRAM_REPOSITORY: 'KazumaProject/japanese-zero-query-ngram'
+  ZERO_QUERY_NGRAM_ASSET: 'zero_query_ngram_full.tsv.zst'
+  ZERO_QUERY_NGRAM_MANIFEST: 'manifest.json'
+  ZERO_QUERY_NGRAM_SHA256SUMS: 'SHA256SUMS'
+
 permissions:
   contents: write
 
@@ -284,6 +289,51 @@ jobs:
           echo "JapaneseCorpus English dictionary successfully installed."
           echo "Source release: ${JAPANESE_CORPUS_TAG}"
 
+      - name: Download and verify latest Japanese Zero-Query N-gram dataset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          ZQ_TAG="$(
+            gh api \
+              "repos/${ZERO_QUERY_NGRAM_REPOSITORY}/releases/latest" \
+              --jq '.tag_name'
+          )"
+          if [[ -z "${ZQ_TAG}" || "${ZQ_TAG}" == "null" ]]; then
+            echo "Failed to resolve latest ${ZERO_QUERY_NGRAM_REPOSITORY} release tag." >&2
+            exit 1
+          fi
+
+          ZQ_DIR="${RUNNER_TEMP}/japanese-zero-query-ngram"
+          mkdir -p "${ZQ_DIR}"
+
+          gh release download "${ZQ_TAG}" \
+            --repo "${ZERO_QUERY_NGRAM_REPOSITORY}" \
+            --pattern "${ZERO_QUERY_NGRAM_ASSET}" \
+            --pattern "${ZERO_QUERY_NGRAM_MANIFEST}" \
+            --pattern "${ZERO_QUERY_NGRAM_SHA256SUMS}" \
+            --dir "${ZQ_DIR}"
+
+          EXPECTED_ZQ_SHA="$(
+            awk \
+              -v asset="exports/${ZERO_QUERY_NGRAM_ASSET}" \
+              -v bare="${ZERO_QUERY_NGRAM_ASSET}" \
+              '$2 == asset || $2 == bare || $2 == ("*" bare) { print $1; exit }' \
+              "${ZQ_DIR}/${ZERO_QUERY_NGRAM_SHA256SUMS}"
+          )"
+          ACTUAL_ZQ_SHA="$(sha256sum "${ZQ_DIR}/${ZERO_QUERY_NGRAM_ASSET}" | awk '{print $1}')"
+          if [[ -z "${EXPECTED_ZQ_SHA}" || "${ACTUAL_ZQ_SHA}" != "${EXPECTED_ZQ_SHA}" ]]; then
+            echo "Zero-query n-gram SHA256 mismatch: expected=${EXPECTED_ZQ_SHA}, actual=${ACTUAL_ZQ_SHA}" >&2
+            exit 1
+          fi
+
+          zstd --test "${ZQ_DIR}/${ZERO_QUERY_NGRAM_ASSET}"
+          cp "${ZQ_DIR}/${ZERO_QUERY_NGRAM_ASSET}" ./src/main/resources/zero_query_ngram_full.tsv.zst
+          test -s ./src/main/resources/zero_query_ngram_full.tsv.zst
+          echo "Installed zero_query_ngram_full.tsv.zst from ${ZERO_QUERY_NGRAM_REPOSITORY}@${ZQ_TAG}"
+
       # ----------------------------------------------------------------------
       # Source validation
       # ----------------------------------------------------------------------
@@ -360,7 +410,8 @@ jobs:
         run: |
           ./gradlew \
             generateMozcZeroQueryData \
-            verifyMozcZeroQueryData
+            verifyMozcZeroQueryData \
+            buildZeroQueryNgramDictionary
 
       # ----------------------------------------------------------------------
       # Package dictionary assets
