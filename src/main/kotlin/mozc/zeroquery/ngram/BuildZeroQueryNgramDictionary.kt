@@ -28,12 +28,15 @@ object BuildZeroQueryNgramDictionary {
 
         val bytes = ZeroQueryNgramBinaryWriter.write(filteredRows, opts.output)
         val dict = ZeroQueryNgramDict(bytes)
-        // Verify required canonical lookups
+        // Verify required canonical lookups (including v0.2.0+ particle_punct kind)
         require(dict.lookup("お疲れ様").any { it.target == "です" }) {
             "ZQNG verification lookup failed for key='お疲れ様'"
         }
         require(dict.lookup("ご確認のほど").any { it.target == "よろしくお願いいたします" }) {
             "ZQNG verification lookup failed for key='ご確認のほど'"
+        }
+        require(dict.lookup("お疲れ様です").any { it.target == "。" && it.kind == ZeroQueryNgramKind.PARTICLE_OR_PUNCT }) {
+            "ZQNG verification lookup failed for particle_punct key='お疲れ様です'"
         }
 
         println(
@@ -57,7 +60,9 @@ object BuildZeroQueryNgramDictionary {
         require(Files.isRegularFile(path)) { "Missing zero-query n-gram source file: $path" }
         val fileName = path.fileName.toString()
         val process: Process? = if (fileName.endsWith(".zst")) {
-            ProcessBuilder("zstd", "-dc", path.toString()).start()
+            ProcessBuilder("zstd", "-dc", path.toString())
+                .redirectError(ProcessBuilder.Redirect.INHERIT)
+                .start()
         } else {
             null
         }

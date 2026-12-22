@@ -54,5 +54,17 @@ class ZeroQueryNgramBinaryTest {
         assertFailsWith<IllegalArgumentException> {
             ZeroQueryNgramDict(corrupted)
         }
+
+        // Crafted valid-CRC binary with non-monotonic string offsets must also fail validation
+        val badOffsets = bytes.copyOf()
+        val buf = java.nio.ByteBuffer.wrap(badOffsets).order(java.nio.ByteOrder.LITTLE_ENDIAN)
+        buf.putInt(32 + 4, badOffsets.size) // out-of-range interior string offset
+        val recomputedCrc = java.util.zip.CRC32().apply {
+            update(badOffsets, 32, badOffsets.size - 32)
+        }.value.toInt()
+        buf.putInt(24, recomputedCrc)
+        assertFailsWith<IllegalArgumentException> {
+            ZeroQueryNgramDict(badOffsets)
+        }
     }
 }

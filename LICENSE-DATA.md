@@ -121,8 +121,8 @@ KNApSAcK Family © 金谷 重彦 (奈良先端科学技術大学院大学)。
 `mozc/zero_query/zero_query_ngram.dat` は、公開統計データセット
 [KazumaProject/japanese-zero-query-ngram](https://github.com/KazumaProject/japanese-zero-query-ngram)
 （Hugging Face Datasets: [`KazumaNaka/japanese-zero-query-ngram`](https://huggingface.co/datasets/KazumaNaka/japanese-zero-query-ngram)、
-`full` トラック、初期公開コミット `3d8dc17ca04492e7e6365b90ad054d091a07de23` / `v0.1.0`）の
-Bigram・Trigram 統計表から除外語フィルタと量子化バイナリ変換（`ZQNG` v1）を行って生成しています。
+`full` トラック、`v0.2.0` / HF commit `d438d25be818fdd60c2ab8fa000b2eec347e228b`）の
+Bigram・Trigram・文脈助詞/句読点統計表から除外語フィルタと量子化バイナリ変換（`ZQNG` v1）を行って生成しています。
 生本文は含まれず、各上流データの原条件を保持した上で編集統計表は
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) で提供されます：
 
