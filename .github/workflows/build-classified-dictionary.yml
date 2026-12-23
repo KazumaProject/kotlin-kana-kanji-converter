@@ -140,6 +140,39 @@ jobs:
             > ./src/main/resources/english-dictionary.txt
           test -s ./src/main/resources/english-dictionary.txt
 
+      - name: Download and verify the latest Japanese Zero-Query N-gram dataset
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repository='KazumaProject/japanese-zero-query-ngram'
+          asset='zero_query_ngram_full.tsv.zst'
+          manifest='manifest.json'
+          checksums='SHA256SUMS'
+
+          version="$(gh api "repos/${repository}/releases/latest" --jq '.tag_name')"
+          if [[ -z "${version}" || "${version}" == "null" ]]; then
+            echo "Failed to resolve the latest ${repository} release tag." >&2
+            exit 1
+          fi
+          echo "Zero-query n-gram source release: ${version}"
+
+          download_dir="${RUNNER_TEMP}/japanese-zero-query-ngram"
+          mkdir -p "${download_dir}"
+          gh release download "${version}" --repo "${repository}" \
+            --pattern "${asset}" --pattern "${manifest}" --pattern "${checksums}" \
+            --dir "${download_dir}"
+
+          expected="$(awk -v asset="exports/${asset}" -v bare="${asset}" '$2 == asset || $2 == bare || $2 == ("*" bare) { print $1; exit }' "${download_dir}/${checksums}")"
+          [[ "${expected}" =~ ^[0-9a-fA-F]{64}$ ]]
+          actual="$(sha256sum "${download_dir}/${asset}" | awk '{print $1}')"
+          test "${actual}" = "${expected}"
+
+          zstd --test "${download_dir}/${asset}"
+          cp "${download_dir}/${asset}" ./src/main/resources/zero_query_ngram_full.tsv.zst
+          test -s ./src/main/resources/zero_query_ngram_full.tsv.zst
+
       - name: Verify the frozen classification and word catalog
         run: python3 scripts/write_classified_dictionary_catalog.py --check
 

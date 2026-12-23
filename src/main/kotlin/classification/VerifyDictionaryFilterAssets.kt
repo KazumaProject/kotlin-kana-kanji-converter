@@ -1,5 +1,7 @@
 package com.kazumaproject.classification
 
+import com.kazumaproject.mozc.zeroquery.ZeroQueryDict
+import com.kazumaproject.mozc.zeroquery.ngram.ZeroQueryNgramDict
 import com.kazumaproject.specialist.readDictionary
 import kotlinx.serialization.json.*
 import java.io.File
@@ -36,6 +38,25 @@ fun main(args: Array<String>) {
             val words = readDictionary(zip, source)
             check(words.none { filter.contains(it.yomi, it.tango) }) { "Filtered dictionary entry found in $source" }
             entries += words.size
+        }
+        val zqTokenEntry = zip.getEntry("app/src/main/assets/mozc/zero_query/zero_query_token.data")
+        val zqStringEntry = zip.getEntry("app/src/main/assets/mozc/zero_query/zero_query_string.data")
+        if (zqTokenEntry != null && zqStringEntry != null) {
+            val zqDict = ZeroQueryDict(
+                zip.getInputStream(zqTokenEntry).use { it.readBytes() },
+                zip.getInputStream(zqStringEntry).use { it.readBytes() },
+            )
+            entries += zqDict.entryCount
+        }
+        val zqNgramEntry = zip.getEntry("app/src/main/assets/mozc/zero_query/zero_query_ngram.dat")
+        if (zqNgramEntry != null) {
+            val zqNgram = ZeroQueryNgramDict(zip.getInputStream(zqNgramEntry).use { it.readBytes() })
+            zqNgram.forEachEntry { key, hit ->
+                check(!filter.contains(key, key) && !filter.contains(hit.target, hit.target)) {
+                    "Filtered entry found in zero_query_ngram.dat"
+                }
+            }
+            entries += zqNgram.edgeCount
         }
     }
     println("Verified dictionary filters: revision=${filter.revision}, dictionaries=${sources.size}, records=$entries")

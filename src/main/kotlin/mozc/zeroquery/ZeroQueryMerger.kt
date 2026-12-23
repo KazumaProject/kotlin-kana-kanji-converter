@@ -6,32 +6,20 @@ object ZeroQueryMerger {
         emojiDict: Map<String, List<ZeroQueryEntry>>,
         emoticonDict: Map<String, List<ZeroQueryEntry>>,
         symbolDict: Map<String, List<ZeroQueryEntry>>,
-    ): ZeroQueryEntryMap {
-        val merged = ZeroQueryEntryMap()
+    ): ZeroQueryEntryMap =
+        mergeWithCustom(
+            ruleDict = ruleDict,
+            emojiDict = emojiDict,
+            emoticonDict = emoticonDict,
+            symbolDict = symbolDict,
+            customRuleDict = emptyMap(),
+        )
 
-        appendAll(merged, ruleDict)
-
-        emojiDict.forEach { (key, entries) ->
-            if (!isAsciiKey(key) && entries.size <= 3) {
-                appendAll(merged, key, entries)
-            }
-        }
-
-        emoticonDict.forEach { (key, entries) ->
-            if (!isAsciiKey(key)) {
-                appendAll(merged, key, entries.take(3))
-            }
-        }
-
-        symbolDict.forEach { (key, entries) ->
-            if (!isAsciiKey(key) && entries.size <= 3) {
-                appendAll(merged, key, entries)
-            }
-        }
-
-        return merged
-    }
-
+    /**
+     * Places word/phrase entries (`ruleDict` + `customRuleDict`) ahead of emoji, emoticon,
+     * and symbol entries for the same trigger key while keeping byte-for-byte official Mozc
+     * parity whenever `customRuleDict` is empty.
+     */
     fun mergeWithCustom(
         ruleDict: Map<String, List<ZeroQueryEntry>>,
         emojiDict: Map<String, List<ZeroQueryEntry>>,
@@ -39,8 +27,46 @@ object ZeroQueryMerger {
         symbolDict: Map<String, List<ZeroQueryEntry>>,
         customRuleDict: Map<String, List<ZeroQueryEntry>>,
     ): ZeroQueryEntryMap {
-        val merged = mergeOfficial(ruleDict, emojiDict, emoticonDict, symbolDict)
-        appendCustom(merged, customRuleDict)
+        val merged = ZeroQueryEntryMap()
+
+        appendAll(merged, ruleDict)
+        if (customRuleDict.isNotEmpty()) {
+            appendDeduplicated(merged, customRuleDict)
+        }
+
+        val deduplicateLaterLayers = customRuleDict.isNotEmpty()
+
+        emojiDict.forEach { (key, entries) ->
+            if (!isAsciiKey(key) && entries.size <= 3) {
+                if (deduplicateLaterLayers) {
+                    appendDeduplicated(merged, key, entries)
+                } else {
+                    appendAll(merged, key, entries)
+                }
+            }
+        }
+
+        emoticonDict.forEach { (key, entries) ->
+            if (!isAsciiKey(key)) {
+                val limited = entries.take(3)
+                if (deduplicateLaterLayers) {
+                    appendDeduplicated(merged, key, limited)
+                } else {
+                    appendAll(merged, key, limited)
+                }
+            }
+        }
+
+        symbolDict.forEach { (key, entries) ->
+            if (!isAsciiKey(key) && entries.size <= 3) {
+                if (deduplicateLaterLayers) {
+                    appendDeduplicated(merged, key, entries)
+                } else {
+                    appendAll(merged, key, entries)
+                }
+            }
+        }
+
         return merged
     }
 
@@ -50,14 +76,38 @@ object ZeroQueryMerger {
     ) {
         customRuleDict.forEach { (key, customEntries) ->
             val entries = merged.getOrPut(key) { mutableListOf() }
+            // Insert custom word entries before the first emoji/emoticon entry for this key
+            val firstNonWordIndex = entries.indexOfFirst {
+                it.type == ZeroQueryType.ZERO_QUERY_EMOJI || it.type == ZeroQueryType.ZERO_QUERY_EMOTICON
+            }
+            var insertIndex = if (firstNonWordIndex >= 0) firstNonWordIndex else entries.size
             val seenValues = entries.mapTo(linkedSetOf()) { it.value }
             customEntries.forEach { entry ->
                 require(entry.key == key) {
                     "Custom zero query entry key does not match map key: map key='$key', entry key='${entry.key}'"
                 }
                 if (seenValues.add(entry.value)) {
-                    entries += entry
+                    entries.add(insertIndex, entry)
+                    insertIndex += 1
                 }
+            }
+        }
+    }
+
+    private fun appendDeduplicated(target: ZeroQueryEntryMap, source: Map<String, List<ZeroQueryEntry>>) {
+        source.forEach { (key, entries) -> appendDeduplicated(target, key, entries) }
+    }
+
+    private fun appendDeduplicated(target: ZeroQueryEntryMap, key: String, entries: List<ZeroQueryEntry>) {
+        if (entries.isEmpty()) return
+        val targetEntries = target.getOrPut(key) { mutableListOf() }
+        val seenValues = targetEntries.mapTo(linkedSetOf()) { it.value }
+        entries.forEach { entry ->
+            require(entry.key == key) {
+                "Zero query entry key does not match map key: map key='$key', entry key='${entry.key}'"
+            }
+            if (seenValues.add(entry.value)) {
+                targetEntries += entry
             }
         }
     }
