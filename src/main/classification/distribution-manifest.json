@@ -2,7 +2,7 @@
   "admittedPairsByOrigin": {
     "manual": 378775,
     "gemini": 188636,
-    "verified": 183225
+    "verified": 183184
   },
   "categoryGroups": [
     {
@@ -274,12 +274,12 @@
     }
   ],
   "categoryRows": {
-    "person": 274435,
+    "person": 274432,
     "character": 6862,
     "mythological_figure": 3436,
     "place": 45095,
-    "address": 152888,
-    "station": 12764,
+    "address": 152883,
+    "station": 12763,
     "facility/religious/shrine": 3824,
     "facility/religious/temple": 4004,
     "facility/religious/church": 368,
@@ -290,13 +290,13 @@
     "facility/education/research": 80,
     "facility/healthcare/hospital": 1013,
     "facility/healthcare/clinic": 59,
-    "facility/healthcare/care": 96,
+    "facility/healthcare/care": 95,
     "facility/public/government": 542,
     "facility/public/police_fire": 1299,
     "facility/public/judicial": 137,
     "facility/public/postal": 1626,
-    "facility/cultural/museum": 1196,
-    "facility/cultural/art_museum": 383,
+    "facility/cultural/museum": 1195,
+    "facility/cultural/art_museum": 382,
     "facility/cultural/library": 753,
     "facility/cultural/memorial": 1184,
     "facility/entertainment/theater": 417,
@@ -307,8 +307,8 @@
     "facility/sports/gymnasium": 455,
     "facility/sports/golf": 47,
     "facility/sports/ski": 192,
-    "facility/sports/aquatic": 12,
-    "facility/commercial/shopping": 1309,
+    "facility/sports/aquatic": 11,
+    "facility/commercial/shopping": 1306,
     "facility/commercial/restaurant": 542,
     "facility/commercial/market": 158,
     "facility/hospitality/hotel": 803,
@@ -354,30 +354,30 @@
     "agreement": 426,
     "initiative": 1063,
     "term/general/products_daily_goods": 1158,
-    "term/general/food_drink_cooking": 4086,
+    "term/general/food_drink_cooking": 4083,
     "term/general/internet_slang_culture": 582,
-    "term/general/neologisms_trends_youth_language": 503,
+    "term/general/neologisms_trends_youth_language": 501,
     "term/general/other_general": 20499,
     "term/specialist/information_communications": 6100,
     "term/specialist/mathematics_physics": 4178,
-    "term/specialist/chemistry_life_sciences": 27585,
+    "term/specialist/chemistry_life_sciences": 27584,
     "term/specialist/engineering_technology": 3525,
     "term/specialist/earth_environment_resources": 2121,
-    "term/specialist/economics_management": 5919,
-    "term/specialist/law_politics": 5737,
+    "term/specialist/economics_management": 5918,
+    "term/specialist/law_politics": 5735,
     "term/specialist/humanities_social_sciences": 17914,
     "term/specialist/culture_arts_sports": 5416,
     "term/specialist/transport_safety_defense": 4064,
     "work_franchise": 851,
-    "work_manga": 5163,
+    "work_manga": 5147,
     "work_anime": 1100,
-    "media_demographic/audience/shonen": 4151,
-    "media_demographic/audience/seinen": 1760,
-    "media_demographic/audience/shojo": 833,
-    "media_demographic/audience/josei": 360,
+    "media_demographic/audience/shonen": 4149,
+    "media_demographic/audience/seinen": 1752,
+    "media_demographic/audience/shojo": 831,
+    "media_demographic/audience/josei": 359,
     "media_demographic/audience/kids": 552,
     "media_demographic/audience/mixed": 0,
-    "media_demographic/audience/unspecified": 5127,
+    "media_demographic/audience/unspecified": 5124,
     "media_demographic/resolution/source_unverified": 0,
     "work_film": 6509,
     "work_program": 9320,
@@ -393,17 +393,17 @@
     "verified_over_gemini": 30,
     "verified_over_manual": 8
   },
-  "dictionaryRows": 779939,
+  "dictionaryRows": 779882,
   "excludedCandidatePairs": 328692,
   "excludedClassifiedPairs": 322967,
   "files": {
     "categories.json": "92001c9850b589869528ccb97994ef4ec907f312a5b17f6710d4655b576c466c",
-    "distribution-candidates.tsv.gz": "effd42118e62fe416b20b39df7f7f602827eeb5913df38bfa194b6f01d70956d",
-    "distribution-decisions.tsv.gz": "0a1fcf4ab47ceca592f0f5fc9347a73b87f0c4a0c68eae2a5ff4fbe6ef913da5"
+    "distribution-candidates.tsv.gz": "dea0f9794623c226ae03abd117e0af9591a9bb0deb7f0d7ff3bf58bc8a5a7b07",
+    "distribution-decisions.tsv.gz": "434a65f9b90d2837f8e8f204f14cff0ef58354b509aabeff733e704307822909"
   },
   "idDefSha256": "07a05a268c3783b7e02b36e4aa591555a2dd19a1f3c93891576740761c154f2d",
   "inputs": {
-    "src/main/bin/names.txt": "e2f24a668149e1dd1369677df8bc418cedc70484ee5cbc369ebc4cd30fcfbc9a",
+    "src/main/bin/names.txt": "158045709eed7eb6d55013ef0df224b6f88af6aac51bdc9317f5b743cfe0f4b8",
     "src/main/bin/only_neologd.txt.zip": "64222fa806e424556b662619fb7cba9ac9683f89959afee909dadb112027458e",
     "src/main/bin/only_wiki.txt.zip": "2c3ca451484900edee55ae4ebe79284e1301b077572f64e9100889a5755bed10",
     "src/main/bin/place.txt.zip": "bae15eb6755a2e6aa30d1d9ece7970c7d97d761b6e430c59bc11222f8e2e6f01",
@@ -568,10 +568,10 @@
     "src/main/classification/reviews/2026-12-06-open-candidate-issues.jsonl": "14a149d6909093b94b1bff850fa0bf10d1362c0c4cbe01ecbe0f4841910ed5a3",
     "src/main/classification/reviews/2026-12-06-open-candidate-issues_demographics.jsonl": "b7ed3c8ed628bd0de9a3d8053c89cf8bb44bd2864ef5963a9435ed3f507906a0",
     "src/main/classification/reviews/2026-12-13-japanese-neologisms.jsonl": "8838d0619b553a526e765eee6bec9c2c10f4ed47c8048ba83db8bbeb2a8e97fc",
-    "src/main/classification/reviews/2026-12-26-open-candidate-issues.jsonl": "3ddd54136ecff53af52634ad05e29212e308f095129ceb7d1ab9ba293afd5475",
-    "src/main/classification/reviews/2026-12-26-open-candidate-issues_demographics.jsonl": "2b694b2a56f6bab43020b2ead71126f6303631bb93842fd998da46a6c02e2928",
+    "src/main/classification/reviews/2026-12-26-open-candidate-issues.jsonl": "cb780b8bff314a47cb0ad2d968b2a57e5ec4b7b3b1fd91cf9f36c1dcc926414f",
+    "src/main/classification/reviews/2026-12-26-open-candidate-issues_demographics.jsonl": "755a49d943e4f255e29b8d0ee071579a09e243496132dc3986052dd74ca92dea",
     "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl": "0b871422af9c55e7d172b5b0bd9efcfcbae45bdcdebce43bfece67875732addb",
-    "src/main/classification/person-additions/2026-12-26-open-candidate-issues.jsonl": "41ae5c5bc3f12dff7ced0dae994ac43bcd9d9a672c21246b15b2a8a88c854d4e"
+    "src/main/classification/person-additions/2026-12-26-open-candidate-issues.jsonl": "d459cbb125671d32c09ba1b627fcd9f6e7aeee0a293b92dc603c5671a1386fea"
   },
   "limitations": [
     "Gemini and manual classifications include provisional categories and unverified readings. IME runtime behavior is not verified.",
@@ -74343,8 +74343,8 @@
       },
       {
         "path": "src/main/classification/person-additions/2026-12-26-open-candidate-issues.jsonl",
-        "sha256": "41ae5c5bc3f12dff7ced0dae994ac43bcd9d9a672c21246b15b2a8a88c854d4e",
-        "reviewedPairs": 37,
+        "sha256": "d459cbb125671d32c09ba1b627fcd9f6e7aeee0a293b92dc603c5671a1386fea",
+        "reviewedPairs": 34,
         "addedPairs": [
           [
             "あまぎしゅん",
@@ -74355,10 +74355,6 @@
             "有賀未来"
           ],
           [
-            "いたみまさはる",
-            "伊丹雅治"
-          ],
-          [
             "いちかわこうへい",
             "市川幸平"
           ],
@@ -74405,10 +74401,6 @@
           [
             "さいとうゆうじ",
             "齋藤勇士"
-          ],
-          [
-            "さかたたつや",
-            "坂田達也"
           ],
           [
             "さのまさき",
@@ -74473,10 +74465,6 @@
           [
             "まつやままさひこ",
             "松山仁彦"
-          ],
-          [
-            "みぞばたあおい",
-            "溝端葵"
           ],
           [
             "やまねわたる",
@@ -74487,8 +74475,8 @@
             "遊佐宏介"
           ]
         ],
-        "addedRecords": 35,
-        "addedSourceRows": 35,
+        "addedRecords": 32,
+        "addedSourceRows": 32,
         "appendedPairs": [
           [
             "あまぎしゅん",
@@ -74497,10 +74485,6 @@
           [
             "ありがみく",
             "有賀未来"
-          ],
-          [
-            "いたみまさはる",
-            "伊丹雅治"
           ],
           [
             "いちかわこうへい",
@@ -74549,10 +74533,6 @@
           [
             "さいとうゆうじ",
             "齋藤勇士"
-          ],
-          [
-            "さかたたつや",
-            "坂田達也"
           ],
           [
             "さのまさき",
@@ -74617,10 +74597,6 @@
           [
             "まつやままさひこ",
             "松山仁彦"
-          ],
-          [
-            "みぞばたあおい",
-            "溝端葵"
           ],
           [
             "やまねわたる",
@@ -74641,11 +74617,6 @@
             "writer",
             "ありがみく",
             "有賀未来"
-          ],
-          [
-            "politics_public",
-            "いたみまさはる",
-            "伊丹雅治"
           ],
           [
             "science_education",
@@ -74716,11 +74687,6 @@
             "science_education",
             "さいとうゆうじ",
             "齋藤勇士"
-          ],
-          [
-            "business",
-            "さかたたつや",
-            "坂田達也"
           ],
           [
             "business",
@@ -74803,11 +74769,6 @@
             "松山仁彦"
           ],
           [
-            "actor",
-            "みぞばたあおい",
-            "溝端葵"
-          ],
-          [
             "musician",
             "やまねわたる",
             "山根航海"
@@ -74818,7 +74779,7 @@
             "遊佐宏介"
           ]
         ],
-        "categoryRecords": 37
+        "categoryRecords": 34
       }
     ],
     "personDictionaryExclusions": {
@@ -75988,12 +75949,12 @@
   "schemaVersion": 4,
   "sourceRows": {
     "neologd": 404817,
-    "person": 77450,
+    "person": 77447,
     "place": 170145,
     "term_additions": 1,
     "web": 308185,
     "wiki": 150132
   },
   "unclassifiedPairs": 0,
-  "uniqueAdmittedPairs": 750636
+  "uniqueAdmittedPairs": 750595
 }

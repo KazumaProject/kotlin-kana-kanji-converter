@@ -2,7 +2,7 @@
 
 通常版GitHub Releaseの辞書ZIPに含まれる全143カテゴリを掲載します。通常配布カテゴリから汎用 `person` を除き、標準配布対象の人物細分類29カテゴリに置き換えています。この一覧と件数はフィルター適用前の分類元データです。実際の配布では非公開フィルターに一致する項目を除外します。
 
-カテゴリ別レコード数の合計は **868,219**、読み・表記の組数の合計は **860,086**です。同じ組が別カテゴリにもある場合、合計では重複して数えます。各リンクからカテゴリの全収録語を確認できます。
+カテゴリ別レコード数の合計は **868,162**、読み・表記の組数の合計は **860,029**です。同じ組が別カテゴリにもある場合、合計では重複して数えます。各リンクからカテゴリの全収録語を確認できます。
 
 [生成・配布手順](../classified-dictionary-distribution.md#人物細分類への置換配布) · [人物分類定義](../../src/main/classification/person-taxonomy.json)
 
@@ -14,12 +14,12 @@
 
 | 対象層 | 読み・表記の組 | レコード数 | 全収録語 |
 |---|---:|---:|---|
-| [少年向け](media_demographic/audience/shonen/index.md) | 4,140 | 4,151 | [全件](media_demographic/audience/shonen/index.md) |
-| [青年向け](media_demographic/audience/seinen/index.md) | 1,759 | 1,760 | [全件](media_demographic/audience/seinen/index.md) |
-| [少女向け](media_demographic/audience/shojo/index.md) | 829 | 833 | [全件](media_demographic/audience/shojo/index.md) |
-| [女性向け（Josei）](media_demographic/audience/josei/index.md) | 354 | 360 | [全件](media_demographic/audience/josei/index.md) |
+| [少年向け](media_demographic/audience/shonen/index.md) | 4,138 | 4,149 | [全件](media_demographic/audience/shonen/index.md) |
+| [青年向け](media_demographic/audience/seinen/index.md) | 1,751 | 1,752 | [全件](media_demographic/audience/seinen/index.md) |
+| [少女向け](media_demographic/audience/shojo/index.md) | 827 | 831 | [全件](media_demographic/audience/shojo/index.md) |
+| [女性向け（Josei）](media_demographic/audience/josei/index.md) | 353 | 359 | [全件](media_demographic/audience/josei/index.md) |
 | [子ども向け（Kids）](media_demographic/audience/kids/index.md) | 549 | 552 | [全件](media_demographic/audience/kids/index.md) |
-| [対象層の指定なし・一般向け](media_demographic/audience/unspecified/index.md) | 5,079 | 5,127 | [全件](media_demographic/audience/unspecified/index.md) |
+| [対象層の指定なし・一般向け](media_demographic/audience/unspecified/index.md) | 5,076 | 5,124 | [全件](media_demographic/audience/unspecified/index.md) |
 
 成人向けと判定した候補は配布カテゴリに含めず、[成人向け除外語と判断理由](excluded/media-demographics-2026-10-23.md)に掲載しています。複数対象層は 0組、出典未確認・対象層未確定は 0組で、どちらも配布カタログに残していません。
 
@@ -30,7 +30,7 @@
 | 作品種別 | 読み・表記の組 | レコード数 | 全収録語 |
 |---|---:|---:|---|
 | [アニメ作品](work_anime/index.md) | 1,100 | 1,100 | [全件](work_anime/index.md) |
-| [漫画作品](work_manga/index.md) | 5,162 | 5,163 | [全件](work_manga/index.md) |
+| [漫画作品](work_manga/index.md) | 5,146 | 5,147 | [全件](work_manga/index.md) |
 | [架空キャラクター](character/index.md) | 6,790 | 6,862 | [全件](character/index.md) |
 
 | カテゴリ | ID | 読み・表記の組 | レコード数 | 全件一覧 |
@@ -38,8 +38,8 @@
 | [架空キャラクター](character/index.md) | `character` | 6,790 | 6,862 | [全件](character/index.md) |
 | [神話・伝承の存在](mythological_figure/index.md) | `mythological_figure` | 3,435 | 3,436 | [全件](mythological_figure/index.md) |
 | [地名](place/index.md) | `place` | 43,383 | 45,095 | [全件](place/index.md) |
-| [住所](address/index.md) | `address` | 148,620 | 152,888 | [全件](address/index.md) |
-| [駅・停留所](station/index.md) | `station` | 12,762 | 12,764 | [全件](station/index.md) |
+| [住所](address/index.md) | `address` | 148,615 | 152,883 | [全件](address/index.md) |
+| [駅・停留所](station/index.md) | `station` | 12,761 | 12,763 | [全件](station/index.md) |
 | [神社・神宮](facility/religious/shrine/index.md) | `facility/religious/shrine` | 3,824 | 3,824 | [全件](facility/religious/shrine/index.md) |
 | [寺院](facility/religious/temple/index.md) | `facility/religious/temple` | 4,004 | 4,004 | [全件](facility/religious/temple/index.md) |
 | [教会・礼拝堂](facility/religious/church/index.md) | `facility/religious/church` | 368 | 368 | [全件](facility/religious/church/index.md) |
@@ -50,13 +50,13 @@
 | [研究施設](facility/education/research/index.md) | `facility/education/research` | 80 | 80 | [全件](facility/education/research/index.md) |
 | [病院](facility/healthcare/hospital/index.md) | `facility/healthcare/hospital` | 1,013 | 1,013 | [全件](facility/healthcare/hospital/index.md) |
 | [診療所・専門医療施設](facility/healthcare/clinic/index.md) | `facility/healthcare/clinic` | 59 | 59 | [全件](facility/healthcare/clinic/index.md) |
-| [介護・福祉施設](facility/healthcare/care/index.md) | `facility/healthcare/care` | 96 | 96 | [全件](facility/healthcare/care/index.md) |
+| [介護・福祉施設](facility/healthcare/care/index.md) | `facility/healthcare/care` | 95 | 95 | [全件](facility/healthcare/care/index.md) |
 | [官公庁・行政窓口](facility/public/government/index.md) | `facility/public/government` | 542 | 542 | [全件](facility/public/government/index.md) |
 | [警察・消防・防災](facility/public/police_fire/index.md) | `facility/public/police_fire` | 1,299 | 1,299 | [全件](facility/public/police_fire/index.md) |
 | [司法・矯正施設](facility/public/judicial/index.md) | `facility/public/judicial` | 137 | 137 | [全件](facility/public/judicial/index.md) |
 | [郵便施設](facility/public/postal/index.md) | `facility/public/postal` | 1,626 | 1,626 | [全件](facility/public/postal/index.md) |
-| [博物館・資料館](facility/cultural/museum/index.md) | `facility/cultural/museum` | 1,196 | 1,196 | [全件](facility/cultural/museum/index.md) |
-| [美術館・ギャラリー](facility/cultural/art_museum/index.md) | `facility/cultural/art_museum` | 383 | 383 | [全件](facility/cultural/art_museum/index.md) |
+| [博物館・資料館](facility/cultural/museum/index.md) | `facility/cultural/museum` | 1,195 | 1,195 | [全件](facility/cultural/museum/index.md) |
+| [美術館・ギャラリー](facility/cultural/art_museum/index.md) | `facility/cultural/art_museum` | 382 | 382 | [全件](facility/cultural/art_museum/index.md) |
 | [図書館・文書館](facility/cultural/library/index.md) | `facility/cultural/library` | 753 | 753 | [全件](facility/cultural/library/index.md) |
 | [記念館・文化会館](facility/cultural/memorial/index.md) | `facility/cultural/memorial` | 1,184 | 1,184 | [全件](facility/cultural/memorial/index.md) |
 | [劇場・演芸場](facility/entertainment/theater/index.md) | `facility/entertainment/theater` | 417 | 417 | [全件](facility/entertainment/theater/index.md) |
@@ -67,8 +67,8 @@
 | [体育館・運動施設](facility/sports/gymnasium/index.md) | `facility/sports/gymnasium` | 455 | 455 | [全件](facility/sports/gymnasium/index.md) |
 | [ゴルフ場](facility/sports/golf/index.md) | `facility/sports/golf` | 47 | 47 | [全件](facility/sports/golf/index.md) |
 | [スキー場・雪上競技施設](facility/sports/ski/index.md) | `facility/sports/ski` | 192 | 192 | [全件](facility/sports/ski/index.md) |
-| [プール・水上スポーツ施設](facility/sports/aquatic/index.md) | `facility/sports/aquatic` | 12 | 12 | [全件](facility/sports/aquatic/index.md) |
-| [商業施設・百貨店](facility/commercial/shopping/index.md) | `facility/commercial/shopping` | 1,309 | 1,309 | [全件](facility/commercial/shopping/index.md) |
+| [プール・水上スポーツ施設](facility/sports/aquatic/index.md) | `facility/sports/aquatic` | 11 | 11 | [全件](facility/sports/aquatic/index.md) |
+| [商業施設・百貨店](facility/commercial/shopping/index.md) | `facility/commercial/shopping` | 1,306 | 1,306 | [全件](facility/commercial/shopping/index.md) |
 | [飲食店](facility/commercial/restaurant/index.md) | `facility/commercial/restaurant` | 542 | 542 | [全件](facility/commercial/restaurant/index.md) |
 | [市場・商店](facility/commercial/market/index.md) | `facility/commercial/market` | 158 | 158 | [全件](facility/commercial/market/index.md) |
 | [ホテル・宿泊施設](facility/hospitality/hotel/index.md) | `facility/hospitality/hotel` | 803 | 803 | [全件](facility/hospitality/hotel/index.md) |
@@ -114,30 +114,30 @@
 | [条約・協定](agreement/index.md) | `agreement` | 426 | 426 | [全件](agreement/index.md) |
 | [事業・キャンペーン](initiative/index.md) | `initiative` | 1,063 | 1,063 | [全件](initiative/index.md) |
 | [商品・日用品（一般名称）](term/general/products_daily_goods/index.md) | `term/general/products_daily_goods` | 1,158 | 1,158 | [全件](term/general/products_daily_goods/index.md) |
-| [食品・飲料・料理](term/general/food_drink_cooking/index.md) | `term/general/food_drink_cooking` | 4,085 | 4,086 | [全件](term/general/food_drink_cooking/index.md) |
+| [食品・飲料・料理](term/general/food_drink_cooking/index.md) | `term/general/food_drink_cooking` | 4,082 | 4,083 | [全件](term/general/food_drink_cooking/index.md) |
 | [ネットスラング・ネット文化](term/general/internet_slang_culture/index.md) | `term/general/internet_slang_culture` | 580 | 582 | [全件](term/general/internet_slang_culture/index.md) |
-| [新語・流行語・若者言葉](term/general/neologisms_trends_youth_language/index.md) | `term/general/neologisms_trends_youth_language` | 503 | 503 | [全件](term/general/neologisms_trends_youth_language/index.md) |
+| [新語・流行語・若者言葉](term/general/neologisms_trends_youth_language/index.md) | `term/general/neologisms_trends_youth_language` | 501 | 501 | [全件](term/general/neologisms_trends_youth_language/index.md) |
 | [その他の一般語](term/general/other_general/index.md) | `term/general/other_general` | 20,488 | 20,499 | [全件](term/general/other_general/index.md) |
 | [情報・通信](term/specialist/information_communications/index.md) | `term/specialist/information_communications` | 6,099 | 6,100 | [全件](term/specialist/information_communications/index.md) |
 | [数学・物理](term/specialist/mathematics_physics/index.md) | `term/specialist/mathematics_physics` | 4,178 | 4,178 | [全件](term/specialist/mathematics_physics/index.md) |
-| [化学・生命科学](term/specialist/chemistry_life_sciences/index.md) | `term/specialist/chemistry_life_sciences` | 27,582 | 27,585 | [全件](term/specialist/chemistry_life_sciences/index.md) |
+| [化学・生命科学](term/specialist/chemistry_life_sciences/index.md) | `term/specialist/chemistry_life_sciences` | 27,581 | 27,584 | [全件](term/specialist/chemistry_life_sciences/index.md) |
 | [工学・技術](term/specialist/engineering_technology/index.md) | `term/specialist/engineering_technology` | 3,524 | 3,525 | [全件](term/specialist/engineering_technology/index.md) |
 | [地球・環境・資源](term/specialist/earth_environment_resources/index.md) | `term/specialist/earth_environment_resources` | 2,121 | 2,121 | [全件](term/specialist/earth_environment_resources/index.md) |
-| [経済・経営](term/specialist/economics_management/index.md) | `term/specialist/economics_management` | 5,919 | 5,919 | [全件](term/specialist/economics_management/index.md) |
-| [法律・政治](term/specialist/law_politics/index.md) | `term/specialist/law_politics` | 5,736 | 5,737 | [全件](term/specialist/law_politics/index.md) |
+| [経済・経営](term/specialist/economics_management/index.md) | `term/specialist/economics_management` | 5,918 | 5,918 | [全件](term/specialist/economics_management/index.md) |
+| [法律・政治](term/specialist/law_politics/index.md) | `term/specialist/law_politics` | 5,734 | 5,735 | [全件](term/specialist/law_politics/index.md) |
 | [人文・社会科学](term/specialist/humanities_social_sciences/index.md) | `term/specialist/humanities_social_sciences` | 17,909 | 17,914 | [全件](term/specialist/humanities_social_sciences/index.md) |
 | [文化・芸術・スポーツ](term/specialist/culture_arts_sports/index.md) | `term/specialist/culture_arts_sports` | 5,416 | 5,416 | [全件](term/specialist/culture_arts_sports/index.md) |
 | [交通・安全・防衛](term/specialist/transport_safety_defense/index.md) | `term/specialist/transport_safety_defense` | 4,062 | 4,064 | [全件](term/specialist/transport_safety_defense/index.md) |
 | [作品シリーズ](work_franchise/index.md) | `work_franchise` | 851 | 851 | [全件](work_franchise/index.md) |
-| [漫画作品](work_manga/index.md) | `work_manga` | 5,162 | 5,163 | [全件](work_manga/index.md) |
+| [漫画作品](work_manga/index.md) | `work_manga` | 5,146 | 5,147 | [全件](work_manga/index.md) |
 | [アニメ作品](work_anime/index.md) | `work_anime` | 1,100 | 1,100 | [全件](work_anime/index.md) |
-| [少年向け](media_demographic/audience/shonen/index.md) | `media_demographic/audience/shonen` | 4,140 | 4,151 | [全件](media_demographic/audience/shonen/index.md) |
-| [青年向け](media_demographic/audience/seinen/index.md) | `media_demographic/audience/seinen` | 1,759 | 1,760 | [全件](media_demographic/audience/seinen/index.md) |
-| [少女向け](media_demographic/audience/shojo/index.md) | `media_demographic/audience/shojo` | 829 | 833 | [全件](media_demographic/audience/shojo/index.md) |
-| [女性向け（Josei）](media_demographic/audience/josei/index.md) | `media_demographic/audience/josei` | 354 | 360 | [全件](media_demographic/audience/josei/index.md) |
+| [少年向け](media_demographic/audience/shonen/index.md) | `media_demographic/audience/shonen` | 4,138 | 4,149 | [全件](media_demographic/audience/shonen/index.md) |
+| [青年向け](media_demographic/audience/seinen/index.md) | `media_demographic/audience/seinen` | 1,751 | 1,752 | [全件](media_demographic/audience/seinen/index.md) |
+| [少女向け](media_demographic/audience/shojo/index.md) | `media_demographic/audience/shojo` | 827 | 831 | [全件](media_demographic/audience/shojo/index.md) |
+| [女性向け（Josei）](media_demographic/audience/josei/index.md) | `media_demographic/audience/josei` | 353 | 359 | [全件](media_demographic/audience/josei/index.md) |
 | [子ども向け（Kids）](media_demographic/audience/kids/index.md) | `media_demographic/audience/kids` | 549 | 552 | [全件](media_demographic/audience/kids/index.md) |
 | [複数対象層](media_demographic/audience/mixed/index.md) | `media_demographic/audience/mixed` | 0 | 0 | [全件](media_demographic/audience/mixed/index.md) |
-| [対象層の指定なし・一般向け](media_demographic/audience/unspecified/index.md) | `media_demographic/audience/unspecified` | 5,079 | 5,127 | [全件](media_demographic/audience/unspecified/index.md) |
+| [対象層の指定なし・一般向け](media_demographic/audience/unspecified/index.md) | `media_demographic/audience/unspecified` | 5,076 | 5,124 | [全件](media_demographic/audience/unspecified/index.md) |
 | [出典未確認・対象層未確定](media_demographic/resolution/source_unverified/index.md) | `media_demographic/resolution/source_unverified` | 0 | 0 | [全件](media_demographic/resolution/source_unverified/index.md) |
 | [映画作品](work_film/index.md) | `work_film` | 6,508 | 6,509 | [全件](work_film/index.md) |
 | [番組](work_program/index.md) | `work_program` | 9,319 | 9,320 | [全件](work_program/index.md) |
@@ -152,7 +152,7 @@
 | [姓・名字（由来未確認）](person/surname_origin_unconfirmed/index.md) | `surname_origin_unconfirmed` | 24,033 | 24,176 | [全件](person/surname_origin_unconfirmed/index.md) |
 | [名・下の名前（由来未確認）](person/given_name_origin_unconfirmed/index.md) | `given_name_origin_unconfirmed` | 4,288 | 4,330 | [全件](person/given_name_origin_unconfirmed/index.md) |
 | [人名・姓名（由来未確認）](person/personal_name_origin_unconfirmed/index.md) | `personal_name_origin_unconfirmed` | 92,887 | 93,661 | [全件](person/personal_name_origin_unconfirmed/index.md) |
-| [俳優](person/actor/index.md) | `actor` | 6,547 | 6,602 | [全件](person/actor/index.md) |
+| [俳優](person/actor/index.md) | `actor` | 6,546 | 6,601 | [全件](person/actor/index.md) |
 | [声優](person/voice_actor/index.md) | `voice_actor` | 658 | 665 | [全件](person/voice_actor/index.md) |
 | [歌手・音楽家](person/musician/index.md) | `musician` | 1,259 | 1,261 | [全件](person/musician/index.md) |
 | [アイドル](person/idol/index.md) | `idol` | 155 | 156 | [全件](person/idol/index.md) |
@@ -167,8 +167,8 @@
 | [美術・写真・建築・デザイン](person/art_design/index.md) | `art_design` | 937 | 937 | [全件](person/art_design/index.md) |
 | [舞台・伝統芸能](person/performing_arts/index.md) | `performing_arts` | 300 | 301 | [全件](person/performing_arts/index.md) |
 | [研究・技術・教育](person/science_education/index.md) | `science_education` | 7,774 | 7,804 | [全件](person/science_education/index.md) |
-| [政治・行政・外交・社会運動](person/politics_public/index.md) | `politics_public` | 1,602 | 1,602 | [全件](person/politics_public/index.md) |
-| [実業・経営](person/business/index.md) | `business` | 4,028 | 4,047 | [全件](person/business/index.md) |
+| [政治・行政・外交・社会運動](person/politics_public/index.md) | `politics_public` | 1,601 | 1,601 | [全件](person/politics_public/index.md) |
+| [実業・経営](person/business/index.md) | `business` | 4,027 | 4,046 | [全件](person/business/index.md) |
 | [皇室・王室・貴族](person/royalty_nobility/index.md) | `royalty_nobility` | 288 | 288 | [全件](person/royalty_nobility/index.md) |
 | [その他の特定人物](person/other_identified/index.md) | `other_identified` | 5,006 | 5,013 | [全件](person/other_identified/index.md) |
 | [哲学者・思想家](person/thought/index.md) | `thought` | 365 | 365 | [全件](person/thought/index.md) |
