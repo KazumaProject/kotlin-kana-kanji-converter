@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "inputSha256": "bd9f1dc91f828038d6b042c5cede88a5d558ae6ef790ce65200d96919fb1d6de",
-  "uniquePairs": 838863,
-  "records": 868043,
+  "inputSha256": "dea0f9794623c226ae03abd117e0af9591a9bb0deb7f0d7ff3bf58bc8a5a7b07",
+  "uniquePairs": 838952,
+  "records": 868162,
   "categories": [
     {
       "id": "character",
@@ -46,13 +46,13 @@
     {
       "id": "address",
       "name": "住所",
-      "pairs": 148612,
-      "readings": 148133,
-      "records": 152880,
+      "pairs": 148615,
+      "readings": 148136,
+      "records": 152883,
       "pages": 116,
       "recordsByOrigin": {
         "gemini": 5478,
-        "verified": 112820,
+        "verified": 112823,
         "manual": 34582
       }
     },
@@ -224,14 +224,14 @@
     {
       "id": "facility/public/government",
       "name": "官公庁・行政窓口",
-      "pairs": 541,
-      "readings": 541,
-      "records": 541,
+      "pairs": 542,
+      "readings": 542,
+      "records": 542,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 150,
         "gemini": 386,
-        "verified": 5
+        "verified": 6
       },
       "definition": "庁舎、市区町村役場、行政機関の出先機関、公共サービス窓口。行政組織自体は含めない。"
     },
@@ -280,14 +280,14 @@
     {
       "id": "facility/cultural/museum",
       "name": "博物館・資料館",
-      "pairs": 1194,
-      "readings": 1194,
-      "records": 1194,
+      "pairs": 1195,
+      "readings": 1195,
+      "records": 1195,
       "pages": 1,
       "recordsByOrigin": {
         "gemini": 701,
         "manual": 470,
-        "verified": 23
+        "verified": 24
       },
       "definition": "博物館、郷土資料館、科学館、展示資料を収集・保存・公開する施設。"
     },
@@ -377,41 +377,41 @@
     {
       "id": "facility/entertainment/amusement",
       "name": "遊園地・娯楽施設",
-      "pairs": 142,
-      "readings": 140,
-      "records": 142,
+      "pairs": 143,
+      "readings": 141,
+      "records": 143,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 53,
         "gemini": 87,
-        "verified": 2
+        "verified": 3
       },
       "definition": "遊園地、テーマパーク、ゲームセンターなど娯楽・遊戯を主目的とする施設。"
     },
     {
       "id": "facility/sports/stadium",
       "name": "球場・競技場",
-      "pairs": 626,
-      "readings": 621,
-      "records": 626,
+      "pairs": 627,
+      "readings": 622,
+      "records": 627,
       "pages": 1,
       "recordsByOrigin": {
         "gemini": 509,
         "manual": 115,
-        "verified": 2
+        "verified": 3
       },
       "definition": "野球場、陸上競技場、サッカー場、競技アリーナなど競技・観戦施設。"
     },
     {
       "id": "facility/sports/gymnasium",
       "name": "体育館・運動施設",
-      "pairs": 452,
-      "readings": 450,
-      "records": 452,
+      "pairs": 455,
+      "readings": 453,
+      "records": 455,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 220,
-        "verified": 13,
+        "verified": 16,
         "gemini": 219
       },
       "definition": "体育館、武道場、運動場、トレーニング施設など屋内外の運動施設。"
@@ -513,27 +513,28 @@
     {
       "id": "facility/hospitality/inn",
       "name": "旅館・民宿",
-      "pairs": 118,
-      "readings": 118,
-      "records": 118,
+      "pairs": 120,
+      "readings": 120,
+      "records": 120,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 54,
-        "gemini": 64
+        "gemini": 64,
+        "verified": 2
       },
       "definition": "旅館、温泉旅館、民宿など和式・小規模宿泊施設。"
     },
     {
       "id": "facility/hospitality/hot_spring",
       "name": "温泉・入浴施設",
-      "pairs": 638,
-      "readings": 634,
-      "records": 638,
+      "pairs": 640,
+      "readings": 636,
+      "records": 640,
       "pages": 1,
       "recordsByOrigin": {
         "gemini": 555,
         "manual": 81,
-        "verified": 2
+        "verified": 4
       },
       "definition": "温泉施設、日帰り温浴施設、銭湯、スパなど入浴・温浴を主目的とする施設。"
     },
@@ -1078,40 +1079,40 @@
     {
       "id": "term/general/food_drink_cooking",
       "name": "食品・飲料・料理",
-      "pairs": 4079,
-      "readings": 3756,
-      "records": 4080,
+      "pairs": 4082,
+      "readings": 3759,
+      "records": 4083,
       "pages": 3,
       "recordsByOrigin": {
         "gemini": 2323,
-        "verified": 623,
+        "verified": 626,
         "manual": 1134
       }
     },
     {
       "id": "term/general/internet_slang_culture",
       "name": "ネットスラング・ネット文化",
-      "pairs": 579,
-      "readings": 558,
-      "records": 581,
+      "pairs": 580,
+      "readings": 559,
+      "records": 582,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 218,
         "gemini": 318,
-        "verified": 45
+        "verified": 46
       }
     },
     {
       "id": "term/general/neologisms_trends_youth_language",
       "name": "新語・流行語・若者言葉",
-      "pairs": 497,
-      "readings": 486,
-      "records": 497,
+      "pairs": 501,
+      "readings": 490,
+      "records": 501,
       "pages": 1,
       "recordsByOrigin": {
         "gemini": 266,
         "manual": 168,
-        "verified": 63
+        "verified": 67
       }
     },
     {
@@ -1143,14 +1144,14 @@
     {
       "id": "term/specialist/mathematics_physics",
       "name": "数学・物理",
-      "pairs": 4177,
-      "readings": 4139,
-      "records": 4177,
+      "pairs": 4178,
+      "readings": 4140,
+      "records": 4178,
       "pages": 3,
       "recordsByOrigin": {
         "manual": 856,
         "gemini": 2706,
-        "verified": 615
+        "verified": 616
       }
     },
     {
@@ -1208,14 +1209,14 @@
     {
       "id": "term/specialist/law_politics",
       "name": "法律・政治",
-      "pairs": 5732,
-      "readings": 5657,
-      "records": 5733,
+      "pairs": 5734,
+      "readings": 5659,
+      "records": 5735,
       "pages": 4,
       "recordsByOrigin": {
         "manual": 1399,
         "gemini": 3011,
-        "verified": 1323
+        "verified": 1325
       }
     },
     {
@@ -1273,92 +1274,92 @@
     {
       "id": "work_manga",
       "name": "漫画作品",
-      "pairs": 5118,
-      "readings": 5080,
-      "records": 5119,
+      "pairs": 5146,
+      "readings": 5108,
+      "records": 5147,
       "pages": 5,
       "recordsByOrigin": {
         "manual": 2609,
         "gemini": 2410,
-        "verified": 100
+        "verified": 128
       }
     },
     {
       "id": "work_anime",
       "name": "アニメ作品",
-      "pairs": 1098,
-      "readings": 1082,
-      "records": 1098,
-      "pages": 1,
+      "pairs": 1100,
+      "readings": 1084,
+      "records": 1100,
+      "pages": 2,
       "recordsByOrigin": {
         "manual": 587,
         "gemini": 495,
-        "verified": 16
+        "verified": 18
       }
     },
     {
       "id": "media_demographic/audience/shonen",
       "name": "少年向け",
-      "pairs": 4127,
-      "readings": 4098,
-      "records": 4138,
+      "pairs": 4138,
+      "readings": 4109,
+      "records": 4149,
       "pages": 3,
       "recordsByOrigin": {
         "gemini": 3368,
         "manual": 738,
-        "verified": 32
+        "verified": 43
       }
     },
     {
       "id": "media_demographic/audience/seinen",
       "name": "青年向け",
-      "pairs": 1746,
-      "readings": 1734,
-      "records": 1747,
+      "pairs": 1751,
+      "readings": 1739,
+      "records": 1752,
       "pages": 2,
       "recordsByOrigin": {
         "gemini": 892,
         "manual": 813,
-        "verified": 42
+        "verified": 47
       }
     },
     {
       "id": "media_demographic/audience/shojo",
       "name": "少女向け",
-      "pairs": 825,
-      "readings": 820,
-      "records": 829,
+      "pairs": 827,
+      "readings": 822,
+      "records": 831,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 491,
         "gemini": 321,
-        "verified": 17
+        "verified": 19
       }
     },
     {
       "id": "media_demographic/audience/josei",
       "name": "女性向け（Josei）",
-      "pairs": 352,
-      "readings": 351,
-      "records": 358,
+      "pairs": 353,
+      "readings": 352,
+      "records": 359,
       "pages": 1,
       "recordsByOrigin": {
         "manual": 197,
         "gemini": 158,
-        "verified": 3
+        "verified": 4
       }
     },
     {
       "id": "media_demographic/audience/kids",
       "name": "子ども向け（Kids）",
-      "pairs": 548,
-      "readings": 538,
-      "records": 551,
+      "pairs": 549,
+      "readings": 539,
+      "records": 552,
       "pages": 1,
       "recordsByOrigin": {
         "gemini": 453,
         "manual": 94,
-        "verified": 4
+        "verified": 5
       }
     },
     {
@@ -1373,14 +1374,14 @@
     {
       "id": "media_demographic/audience/unspecified",
       "name": "対象層の指定なし・一般向け",
-      "pairs": 5066,
-      "readings": 5015,
-      "records": 5114,
+      "pairs": 5076,
+      "readings": 5025,
+      "records": 5124,
       "pages": 4,
       "recordsByOrigin": {
         "gemini": 3827,
         "manual": 1261,
-        "verified": 26
+        "verified": 36
       }
     },
     {
@@ -1545,22 +1546,22 @@
     {
       "id": "actor",
       "name": "俳優",
-      "records": 6598,
-      "pairs": 6543,
+      "records": 6601,
+      "pairs": 6546,
       "pages": 5
     },
     {
       "id": "voice_actor",
       "name": "声優",
-      "records": 664,
-      "pairs": 657,
+      "records": 665,
+      "pairs": 658,
       "pages": 1
     },
     {
       "id": "musician",
       "name": "歌手・音楽家",
-      "records": 1259,
-      "pairs": 1257,
+      "records": 1261,
+      "pairs": 1259,
       "pages": 1
     },
     {
@@ -1594,8 +1595,8 @@
     {
       "id": "sports",
       "name": "スポーツ関係者",
-      "records": 7804,
-      "pairs": 7791,
+      "records": 7805,
+      "pairs": 7792,
       "pages": 6
     },
     {
@@ -1608,15 +1609,15 @@
     {
       "id": "writer",
       "name": "作家・文筆家",
-      "records": 1162,
-      "pairs": 1161,
+      "records": 1165,
+      "pairs": 1164,
       "pages": 1
     },
     {
       "id": "manga_illustration",
       "name": "漫画家・イラストレーター",
-      "records": 215,
-      "pairs": 214,
+      "records": 216,
+      "pairs": 215,
       "pages": 1
     },
     {
@@ -1643,22 +1644,22 @@
     {
       "id": "science_education",
       "name": "研究・技術・教育",
-      "records": 7791,
-      "pairs": 7761,
+      "records": 7804,
+      "pairs": 7774,
       "pages": 6
     },
     {
       "id": "politics_public",
       "name": "政治・行政・外交・社会運動",
-      "records": 1598,
-      "pairs": 1598,
+      "records": 1601,
+      "pairs": 1601,
       "pages": 2
     },
     {
       "id": "business",
       "name": "実業・経営",
-      "records": 4039,
-      "pairs": 4020,
+      "records": 4046,
+      "pairs": 4027,
       "pages": 3
     },
     {
@@ -1726,8 +1727,8 @@
     }
   ],
   "excluded": {
-    "pairs": 322969,
-    "pages": 594
+    "pairs": 322967,
+    "pages": 601
   },
   "specialistInputSha256": "8734dda7bd19c3a1401600a751289a3062c9a2f15c7ea64a409faf40c656e5ec"
 }

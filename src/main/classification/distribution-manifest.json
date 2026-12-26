@@ -2,7 +2,7 @@
   "admittedPairsByOrigin": {
     "manual": 378775,
     "gemini": 188636,
-    "verified": 183095
+    "verified": 183184
   },
   "categoryGroups": [
     {
@@ -274,11 +274,11 @@
     }
   ],
   "categoryRows": {
-    "person": 274398,
+    "person": 274432,
     "character": 6862,
     "mythological_figure": 3436,
     "place": 45095,
-    "address": 152880,
+    "address": 152883,
     "station": 12763,
     "facility/religious/shrine": 3824,
     "facility/religious/temple": 4004,
@@ -291,20 +291,20 @@
     "facility/healthcare/hospital": 1013,
     "facility/healthcare/clinic": 59,
     "facility/healthcare/care": 95,
-    "facility/public/government": 541,
+    "facility/public/government": 542,
     "facility/public/police_fire": 1299,
     "facility/public/judicial": 137,
     "facility/public/postal": 1626,
-    "facility/cultural/museum": 1194,
+    "facility/cultural/museum": 1195,
     "facility/cultural/art_museum": 382,
     "facility/cultural/library": 753,
     "facility/cultural/memorial": 1184,
     "facility/entertainment/theater": 417,
     "facility/entertainment/cinema": 149,
     "facility/entertainment/live_venue": 149,
-    "facility/entertainment/amusement": 142,
-    "facility/sports/stadium": 626,
-    "facility/sports/gymnasium": 452,
+    "facility/entertainment/amusement": 143,
+    "facility/sports/stadium": 627,
+    "facility/sports/gymnasium": 455,
     "facility/sports/golf": 47,
     "facility/sports/ski": 192,
     "facility/sports/aquatic": 11,
@@ -312,8 +312,8 @@
     "facility/commercial/restaurant": 542,
     "facility/commercial/market": 158,
     "facility/hospitality/hotel": 803,
-    "facility/hospitality/inn": 118,
-    "facility/hospitality/hot_spring": 638,
+    "facility/hospitality/inn": 120,
+    "facility/hospitality/hot_spring": 640,
     "facility/transport/airport": 463,
     "facility/transport/harbor": 704,
     "facility/transport/railway_facility": 550,
@@ -354,30 +354,30 @@
     "agreement": 426,
     "initiative": 1063,
     "term/general/products_daily_goods": 1158,
-    "term/general/food_drink_cooking": 4080,
-    "term/general/internet_slang_culture": 581,
-    "term/general/neologisms_trends_youth_language": 497,
+    "term/general/food_drink_cooking": 4083,
+    "term/general/internet_slang_culture": 582,
+    "term/general/neologisms_trends_youth_language": 501,
     "term/general/other_general": 20499,
     "term/specialist/information_communications": 6100,
-    "term/specialist/mathematics_physics": 4177,
+    "term/specialist/mathematics_physics": 4178,
     "term/specialist/chemistry_life_sciences": 27584,
     "term/specialist/engineering_technology": 3525,
     "term/specialist/earth_environment_resources": 2121,
     "term/specialist/economics_management": 5918,
-    "term/specialist/law_politics": 5733,
+    "term/specialist/law_politics": 5735,
     "term/specialist/humanities_social_sciences": 17914,
     "term/specialist/culture_arts_sports": 5416,
     "term/specialist/transport_safety_defense": 4064,
     "work_franchise": 851,
-    "work_manga": 5119,
-    "work_anime": 1098,
-    "media_demographic/audience/shonen": 4138,
-    "media_demographic/audience/seinen": 1747,
-    "media_demographic/audience/shojo": 829,
-    "media_demographic/audience/josei": 358,
-    "media_demographic/audience/kids": 551,
+    "work_manga": 5147,
+    "work_anime": 1100,
+    "media_demographic/audience/shonen": 4149,
+    "media_demographic/audience/seinen": 1752,
+    "media_demographic/audience/shojo": 831,
+    "media_demographic/audience/josei": 359,
+    "media_demographic/audience/kids": 552,
     "media_demographic/audience/mixed": 0,
-    "media_demographic/audience/unspecified": 5114,
+    "media_demographic/audience/unspecified": 5124,
     "media_demographic/resolution/source_unverified": 0,
     "work_film": 6509,
     "work_program": 9320,
@@ -393,17 +393,17 @@
     "verified_over_gemini": 30,
     "verified_over_manual": 8
   },
-  "dictionaryRows": 779763,
-  "excludedCandidatePairs": 328694,
-  "excludedClassifiedPairs": 322969,
+  "dictionaryRows": 779882,
+  "excludedCandidatePairs": 328692,
+  "excludedClassifiedPairs": 322967,
   "files": {
     "categories.json": "92001c9850b589869528ccb97994ef4ec907f312a5b17f6710d4655b576c466c",
-    "distribution-candidates.tsv.gz": "bd9f1dc91f828038d6b042c5cede88a5d558ae6ef790ce65200d96919fb1d6de",
-    "distribution-decisions.tsv.gz": "d4165c0821d87ec34efa8a3d02e88937a24c9a6db117d914eb97fa28951f14ca"
+    "distribution-candidates.tsv.gz": "dea0f9794623c226ae03abd117e0af9591a9bb0deb7f0d7ff3bf58bc8a5a7b07",
+    "distribution-decisions.tsv.gz": "434a65f9b90d2837f8e8f204f14cff0ef58354b509aabeff733e704307822909"
   },
   "idDefSha256": "07a05a268c3783b7e02b36e4aa591555a2dd19a1f3c93891576740761c154f2d",
   "inputs": {
-    "src/main/bin/names.txt": "1148670c030b5b8b07bedde51a458e6ebbb1c054aff21da1f44a6411cc8f2229",
+    "src/main/bin/names.txt": "158045709eed7eb6d55013ef0df224b6f88af6aac51bdc9317f5b743cfe0f4b8",
     "src/main/bin/only_neologd.txt.zip": "64222fa806e424556b662619fb7cba9ac9683f89959afee909dadb112027458e",
     "src/main/bin/only_wiki.txt.zip": "2c3ca451484900edee55ae4ebe79284e1301b077572f64e9100889a5755bed10",
     "src/main/bin/place.txt.zip": "bae15eb6755a2e6aa30d1d9ece7970c7d97d761b6e430c59bc11222f8e2e6f01",
@@ -568,7 +568,10 @@
     "src/main/classification/reviews/2026-12-06-open-candidate-issues.jsonl": "14a149d6909093b94b1bff850fa0bf10d1362c0c4cbe01ecbe0f4841910ed5a3",
     "src/main/classification/reviews/2026-12-06-open-candidate-issues_demographics.jsonl": "b7ed3c8ed628bd0de9a3d8053c89cf8bb44bd2864ef5963a9435ed3f507906a0",
     "src/main/classification/reviews/2026-12-13-japanese-neologisms.jsonl": "8838d0619b553a526e765eee6bec9c2c10f4ed47c8048ba83db8bbeb2a8e97fc",
-    "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl": "0b871422af9c55e7d172b5b0bd9efcfcbae45bdcdebce43bfece67875732addb"
+    "src/main/classification/reviews/2026-12-26-open-candidate-issues.jsonl": "cb780b8bff314a47cb0ad2d968b2a57e5ec4b7b3b1fd91cf9f36c1dcc926414f",
+    "src/main/classification/reviews/2026-12-26-open-candidate-issues_demographics.jsonl": "755a49d943e4f255e29b8d0ee071579a09e243496132dc3986052dd74ca92dea",
+    "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl": "0b871422af9c55e7d172b5b0bd9efcfcbae45bdcdebce43bfece67875732addb",
+    "src/main/classification/person-additions/2026-12-26-open-candidate-issues.jsonl": "d459cbb125671d32c09ba1b627fcd9f6e7aeee0a293b92dc603c5671a1386fea"
   },
   "limitations": [
     "Gemini and manual classifications include provisional categories and unverified readings. IME runtime behavior is not verified.",
@@ -74337,6 +74340,446 @@
           ]
         ],
         "categoryRecords": 23
+      },
+      {
+        "path": "src/main/classification/person-additions/2026-12-26-open-candidate-issues.jsonl",
+        "sha256": "d459cbb125671d32c09ba1b627fcd9f6e7aeee0a293b92dc603c5671a1386fea",
+        "reviewedPairs": 34,
+        "addedPairs": [
+          [
+            "あまぎしゅん",
+            "天城舜"
+          ],
+          [
+            "ありがみく",
+            "有賀未来"
+          ],
+          [
+            "いちかわこうへい",
+            "市川幸平"
+          ],
+          [
+            "いのうえよりこ",
+            "井上頼子"
+          ],
+          [
+            "いのうえりょうま",
+            "井上竜馬"
+          ],
+          [
+            "うえのひろみち",
+            "上野洋路"
+          ],
+          [
+            "おざわともき",
+            "小澤知己"
+          ],
+          [
+            "かげやまひろし",
+            "陰山洋"
+          ],
+          [
+            "かわのようぶんどう",
+            "川野ようぶんどう"
+          ],
+          [
+            "きうちけんた",
+            "木内建太"
+          ],
+          [
+            "きただひろひこ",
+            "北田宏彦"
+          ],
+          [
+            "きのしたゆうき",
+            "木下雄貴"
+          ],
+          [
+            "くさかべゆうた",
+            "日下部佑太"
+          ],
+          [
+            "さいとうゆうじ",
+            "齋藤勇士"
+          ],
+          [
+            "さのまさき",
+            "佐野真樹"
+          ],
+          [
+            "しかままひと",
+            "四竈真人"
+          ],
+          [
+            "そうまよしかず",
+            "相馬粛一"
+          ],
+          [
+            "たかたあきと",
+            "髙田旭人"
+          ],
+          [
+            "たかのかずき",
+            "高野一樹"
+          ],
+          [
+            "たかのたけし",
+            "髙野毅"
+          ],
+          [
+            "たなかもとやす",
+            "田中基康"
+          ],
+          [
+            "たにもとまゆみ",
+            "谷本真由美"
+          ],
+          [
+            "とだやすか",
+            "戸田安香"
+          ],
+          [
+            "ふかみかい",
+            "深見開"
+          ],
+          [
+            "ふるさわのぶお",
+            "古澤暢央"
+          ],
+          [
+            "ほそえようへい",
+            "細江陽平"
+          ],
+          [
+            "まきのあきひろ",
+            "牧野昭広"
+          ],
+          [
+            "まつむらゆめ",
+            "松村柚芽"
+          ],
+          [
+            "まつもときょうこ",
+            "松本享子"
+          ],
+          [
+            "まつやままさひこ",
+            "松山仁彦"
+          ],
+          [
+            "やまねわたる",
+            "山根航海"
+          ],
+          [
+            "ゆさこうすけ",
+            "遊佐宏介"
+          ]
+        ],
+        "addedRecords": 32,
+        "addedSourceRows": 32,
+        "appendedPairs": [
+          [
+            "あまぎしゅん",
+            "天城舜"
+          ],
+          [
+            "ありがみく",
+            "有賀未来"
+          ],
+          [
+            "いちかわこうへい",
+            "市川幸平"
+          ],
+          [
+            "いのうえよりこ",
+            "井上頼子"
+          ],
+          [
+            "いのうえりょうま",
+            "井上竜馬"
+          ],
+          [
+            "うえのひろみち",
+            "上野洋路"
+          ],
+          [
+            "おざわともき",
+            "小澤知己"
+          ],
+          [
+            "かげやまひろし",
+            "陰山洋"
+          ],
+          [
+            "かわのようぶんどう",
+            "川野ようぶんどう"
+          ],
+          [
+            "きうちけんた",
+            "木内建太"
+          ],
+          [
+            "きただひろひこ",
+            "北田宏彦"
+          ],
+          [
+            "きのしたゆうき",
+            "木下雄貴"
+          ],
+          [
+            "くさかべゆうた",
+            "日下部佑太"
+          ],
+          [
+            "さいとうゆうじ",
+            "齋藤勇士"
+          ],
+          [
+            "さのまさき",
+            "佐野真樹"
+          ],
+          [
+            "しかままひと",
+            "四竈真人"
+          ],
+          [
+            "そうまよしかず",
+            "相馬粛一"
+          ],
+          [
+            "たかたあきと",
+            "髙田旭人"
+          ],
+          [
+            "たかのかずき",
+            "高野一樹"
+          ],
+          [
+            "たかのたけし",
+            "髙野毅"
+          ],
+          [
+            "たなかもとやす",
+            "田中基康"
+          ],
+          [
+            "たにもとまゆみ",
+            "谷本真由美"
+          ],
+          [
+            "とだやすか",
+            "戸田安香"
+          ],
+          [
+            "ふかみかい",
+            "深見開"
+          ],
+          [
+            "ふるさわのぶお",
+            "古澤暢央"
+          ],
+          [
+            "ほそえようへい",
+            "細江陽平"
+          ],
+          [
+            "まきのあきひろ",
+            "牧野昭広"
+          ],
+          [
+            "まつむらゆめ",
+            "松村柚芽"
+          ],
+          [
+            "まつもときょうこ",
+            "松本享子"
+          ],
+          [
+            "まつやままさひこ",
+            "松山仁彦"
+          ],
+          [
+            "やまねわたる",
+            "山根航海"
+          ],
+          [
+            "ゆさこうすけ",
+            "遊佐宏介"
+          ]
+        ],
+        "categoryPairs": [
+          [
+            "writer",
+            "あまぎしゅん",
+            "天城舜"
+          ],
+          [
+            "writer",
+            "ありがみく",
+            "有賀未来"
+          ],
+          [
+            "science_education",
+            "いちかわこうへい",
+            "市川幸平"
+          ],
+          [
+            "politics_public",
+            "いのうえよりこ",
+            "井上頼子"
+          ],
+          [
+            "musician",
+            "いのうえりょうま",
+            "井上竜馬"
+          ],
+          [
+            "science_education",
+            "うえのひろみち",
+            "上野洋路"
+          ],
+          [
+            "science_education",
+            "おざわともき",
+            "小澤知己"
+          ],
+          [
+            "science_education",
+            "かげやまひろし",
+            "陰山洋"
+          ],
+          [
+            "manga_illustration",
+            "かわのようぶんどう",
+            "川野ようぶんどう"
+          ],
+          [
+            "actor",
+            "かわむらくんぺい",
+            "河村薫平"
+          ],
+          [
+            "science_education",
+            "きうちけんた",
+            "木内建太"
+          ],
+          [
+            "politics_public",
+            "きただひろひこ",
+            "北田宏彦"
+          ],
+          [
+            "science_education",
+            "きのしたゆうき",
+            "木下雄貴"
+          ],
+          [
+            "actor",
+            "きむらかいき",
+            "木村魁希"
+          ],
+          [
+            "science_education",
+            "くさかべゆうた",
+            "日下部佑太"
+          ],
+          [
+            "science_education",
+            "さいとうゆうじ",
+            "齋藤勇士"
+          ],
+          [
+            "business",
+            "さのまさき",
+            "佐野真樹"
+          ],
+          [
+            "business",
+            "しかままひと",
+            "四竈真人"
+          ],
+          [
+            "business",
+            "そうまよしかず",
+            "相馬粛一"
+          ],
+          [
+            "business",
+            "たかたあきと",
+            "髙田旭人"
+          ],
+          [
+            "business",
+            "たかのかずき",
+            "高野一樹"
+          ],
+          [
+            "politics_public",
+            "たかのたけし",
+            "髙野毅"
+          ],
+          [
+            "science_education",
+            "たなかもとやす",
+            "田中基康"
+          ],
+          [
+            "writer",
+            "たにもとまゆみ",
+            "谷本真由美"
+          ],
+          [
+            "science_education",
+            "とだやすか",
+            "戸田安香"
+          ],
+          [
+            "science_education",
+            "ふかみかい",
+            "深見開"
+          ],
+          [
+            "business",
+            "ふるさわのぶお",
+            "古澤暢央"
+          ],
+          [
+            "science_education",
+            "ほそえようへい",
+            "細江陽平"
+          ],
+          [
+            "business",
+            "まきのあきひろ",
+            "牧野昭広"
+          ],
+          [
+            "voice_actor",
+            "まつむらゆめ",
+            "松村柚芽"
+          ],
+          [
+            "actor",
+            "まつもときょうこ",
+            "松本享子"
+          ],
+          [
+            "sports",
+            "まつやままさひこ",
+            "松山仁彦"
+          ],
+          [
+            "musician",
+            "やまねわたる",
+            "山根航海"
+          ],
+          [
+            "science_education",
+            "ゆさこうすけ",
+            "遊佐宏介"
+          ]
+        ],
+        "categoryRecords": 34
       }
     ],
     "personDictionaryExclusions": {
@@ -75254,6 +75697,8 @@
       "src/main/classification/reviews/2026-12-06-open-candidate-issues.jsonl",
       "src/main/classification/reviews/2026-12-06-open-candidate-issues_demographics.jsonl",
       "src/main/classification/reviews/2026-12-13-japanese-neologisms.jsonl",
+      "src/main/classification/reviews/2026-12-26-open-candidate-issues.jsonl",
+      "src/main/classification/reviews/2026-12-26-open-candidate-issues_demographics.jsonl",
       "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl"
     ],
     "termAdditions": [
@@ -75504,12 +75949,12 @@
   "schemaVersion": 4,
   "sourceRows": {
     "neologd": 404817,
-    "person": 77415,
+    "person": 77447,
     "place": 170145,
     "term_additions": 1,
     "web": 308185,
     "wiki": 150132
   },
   "unclassifiedPairs": 0,
-  "uniqueAdmittedPairs": 750506
+  "uniqueAdmittedPairs": 750595
 }
