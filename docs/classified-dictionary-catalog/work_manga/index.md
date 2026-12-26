@@ -2,7 +2,7 @@
 
 [全カテゴリ](../index.md) · [品詞名](../pos.md)
 
-読み・表記の組: **5,118**、読み: **5,080**、レコード: **5,119**。
+読み・表記の組: **5,162**、読み: **5,124**、レコード: **5,163**。
 
 ## 対象層別の収録語
 
@@ -10,12 +10,12 @@
 
 | 対象層 | 読み・表記の組 | レコード数 | 分類別の単語一覧 |
 |---|---:|---:|---|
-| [少年向け](audience/shonen/index.md) | 1,679 | 1,680 | [単語一覧](audience/shonen/index.md) |
-| [青年向け](audience/seinen/index.md) | 1,379 | 1,379 | [単語一覧](audience/seinen/index.md) |
-| [少女向け](audience/shojo/index.md) | 627 | 627 | [単語一覧](audience/shojo/index.md) |
-| [女性向け（Josei）](audience/josei/index.md) | 263 | 263 | [単語一覧](audience/josei/index.md) |
-| [子ども向け（Kids）](audience/kids/index.md) | 61 | 61 | [単語一覧](audience/kids/index.md) |
-| [対象層の指定なし・一般向け](audience/unspecified/index.md) | 1,109 | 1,109 | [単語一覧](audience/unspecified/index.md) |
+| [少年向け](audience/shonen/index.md) | 1,691 | 1,692 | [単語一覧](audience/shonen/index.md) |
+| [青年向け](audience/seinen/index.md) | 1,392 | 1,392 | [単語一覧](audience/seinen/index.md) |
+| [少女向け](audience/shojo/index.md) | 631 | 631 | [単語一覧](audience/shojo/index.md) |
+| [女性向け（Josei）](audience/josei/index.md) | 265 | 265 | [単語一覧](audience/josei/index.md) |
+| [子ども向け（Kids）](audience/kids/index.md) | 62 | 62 | [単語一覧](audience/kids/index.md) |
+| [対象層の指定なし・一般向け](audience/unspecified/index.md) | 1,121 | 1,121 | [単語一覧](audience/unspecified/index.md) |
 
 ## 全レコード一覧
 
