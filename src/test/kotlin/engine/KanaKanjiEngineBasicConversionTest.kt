@@ -139,6 +139,19 @@ class KanaKanjiEngineBasicConversionTest {
     }
 
     @Test
+    fun himonoPrefersTheCommonNounOverHimoAndNo() {
+        val word = engine.convert("ひもの").bestPath.single()
+        assertEquals("干物", word.value)
+        assertEquals(1851, word.lid)
+        assertEquals(1851, word.rid)
+        assertEquals(5400, word.wcost)
+
+        val candidates = engine.nBestPath("ひもの", 10)
+        assertEquals("干物", candidates.first())
+        assertTrue("紐の" in candidates)
+    }
+
+    @Test
     fun nazunaConvertsAsACommonNoun() {
         val word = engine.convert("なずな").bestPath.single()
         assertEquals("なずな", word.key)

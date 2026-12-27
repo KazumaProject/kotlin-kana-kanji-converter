@@ -3368,6 +3368,14 @@ object Constants {
     )
 
     val RESCORE_WORDS = listOf(
+        // Keep 干物 ahead of 紐 + の after JapaneseKeyboard's bunsetsu suffix penalty.
+        Dictionary(
+            yomi = "ひもの",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 5400,
+            tango = "干物"
+        ),
         Dictionary(
             yomi = "せいてき",
             leftId = `名詞,形容動詞語幹,*,*,*,*,*`,
