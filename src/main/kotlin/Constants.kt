@@ -3384,6 +3384,14 @@ object Constants {
             cost = 8247,
             tango = "日物川"
         ),
+        // Preserve 裾野平 over 裾野 + 帯 with bunsetsu separation enabled.
+        Dictionary(
+            yomi = "すそのたい",
+            leftId = `名詞,固有名詞,一般,*,*,*,*`,
+            rightId = `名詞,固有名詞,一般,*,*,*,*`,
+            cost = 8618,
+            tango = "裾野平"
+        ),
         // Give each noun a one-point lead over its split reading after suffix penalties.
         Dictionary(
             yomi = "いもの",

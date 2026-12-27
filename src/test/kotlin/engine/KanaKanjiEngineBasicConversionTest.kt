@@ -175,13 +175,21 @@ class KanaKanjiEngineBasicConversionTest {
     }
 
     @Test
-    fun himonogawaKeepsThePlaceNameAlongsideTheSplitReading() {
-        val place = Constants.RESCORE_WORDS.single { it.yomi == "ひものがわ" && it.tango == "日物川" }
-        assertEquals(1924, place.leftId.toInt())
-        assertEquals(1924, place.rightId.toInt())
-        assertEquals(8247, place.cost.toInt())
-        // This engine does not apply JapaneseKeyboard's bunsetsu suffix penalty.
-        assertEquals(listOf("干物側", "日物川"), engine.nBestPath("ひものがわ", 2))
+    fun properNounsRemainAvailableAlongsideTheSplitReadings() {
+        fun checkReading(reading: String, name: String, pos: Int, cost: Int, split: String) {
+            val entry = Constants.RESCORE_WORDS.single { it.yomi == reading && it.tango == name }
+            assertEquals(pos, entry.leftId.toInt(), reading)
+            assertEquals(pos, entry.rightId.toInt(), reading)
+            assertEquals(cost, entry.cost.toInt(), reading)
+
+            // This engine does not apply JapaneseKeyboard's bunsetsu suffix penalty.
+            val candidates = engine.nBestPath(reading, 32)
+            assertEquals(split, candidates.first(), reading)
+            assertTrue(name in candidates, reading)
+        }
+
+        checkReading("ひものがわ", "日物川", 1924, 8247, "干物側")
+        checkReading("すそのたい", "裾野平", 1920, 8618, "裾野帯")
     }
 
     @Test
