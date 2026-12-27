@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "inputSha256": "dea0f9794623c226ae03abd117e0af9591a9bb0deb7f0d7ff3bf58bc8a5a7b07",
-  "uniquePairs": 838952,
-  "records": 868162,
+  "inputSha256": "02f7e0c9ec1f8800c721bdb068e9b423edb3e17af9fc2f077139f9b2f8e62f9a",
+  "uniquePairs": 838955,
+  "records": 868167,
   "categories": [
     {
       "id": "character",
@@ -1274,14 +1274,14 @@
     {
       "id": "work_manga",
       "name": "漫画作品",
-      "pairs": 5146,
-      "readings": 5108,
-      "records": 5147,
+      "pairs": 5148,
+      "readings": 5110,
+      "records": 5149,
       "pages": 5,
       "recordsByOrigin": {
         "manual": 2609,
         "gemini": 2410,
-        "verified": 128
+        "verified": 130
       }
     },
     {
@@ -1313,14 +1313,14 @@
     {
       "id": "media_demographic/audience/seinen",
       "name": "青年向け",
-      "pairs": 1751,
-      "readings": 1739,
-      "records": 1752,
+      "pairs": 1752,
+      "readings": 1740,
+      "records": 1753,
       "pages": 2,
       "recordsByOrigin": {
         "gemini": 892,
         "manual": 813,
-        "verified": 47
+        "verified": 48
       }
     },
     {
@@ -1374,14 +1374,14 @@
     {
       "id": "media_demographic/audience/unspecified",
       "name": "対象層の指定なし・一般向け",
-      "pairs": 5076,
-      "readings": 5025,
-      "records": 5124,
+      "pairs": 5077,
+      "readings": 5026,
+      "records": 5125,
       "pages": 4,
       "recordsByOrigin": {
         "gemini": 3827,
         "manual": 1261,
-        "verified": 36
+        "verified": 37
       }
     },
     {
@@ -1644,8 +1644,8 @@
     {
       "id": "science_education",
       "name": "研究・技術・教育",
-      "records": 7804,
-      "pairs": 7774,
+      "records": 7805,
+      "pairs": 7775,
       "pages": 6
     },
     {
@@ -1728,7 +1728,7 @@
   ],
   "excluded": {
     "pairs": 322967,
-    "pages": 601
+    "pages": 594
   },
   "specialistInputSha256": "8734dda7bd19c3a1401600a751289a3062c9a2f15c7ea64a409faf40c656e5ec"
 }
