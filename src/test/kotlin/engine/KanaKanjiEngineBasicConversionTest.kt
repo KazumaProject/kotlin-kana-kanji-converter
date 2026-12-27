@@ -1,7 +1,13 @@
 package engine
 
+import com.kazumaproject.Louds.LOUDS
+import com.kazumaproject.Louds.with_term_id.LOUDSWithTermId
+import com.kazumaproject.dictionary.TokenArray
 import com.kazumaproject.engine.ConversionPathNode
 import com.kazumaproject.engine.KanaKanjiEngine
+import com.kazumaproject.graph.GraphBuilder
+import java.io.File
+import java.io.ObjectInputStream
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -135,6 +141,92 @@ class KanaKanjiEngineBasicConversionTest {
         for (ending in listOf("た", "て")) {
             val candidates = engine.nBestPath("おこっ$ending", 2)
             assertEquals(setOf("起こっ$ending", "怒っ$ending"), candidates.toSet())
+        }
+    }
+
+    @Test
+    fun himonoPrefersTheCommonNounOverHimoAndNo() {
+        val word = engine.convert("ひもの").bestPath.single()
+        assertEquals("干物", word.value)
+        assertEquals(1851, word.lid)
+        assertEquals(1851, word.rid)
+        assertEquals(5400, word.wcost)
+
+        val candidates = engine.nBestPath("ひもの", 10)
+        assertEquals("干物", candidates.first())
+        assertTrue("紐の" in candidates)
+    }
+
+    @Test
+    fun commonNounsKeepTheirAdjustedCostsAndSingleWordPaths() {
+        fun checkReading(reading: String, surface: String, cost: Int, split: String) {
+            val word = engine.convert(reading).bestPath.single()
+            assertEquals(surface, word.value, reading)
+            assertEquals(1851, word.lid, reading)
+            assertEquals(1851, word.rid, reading)
+            assertEquals(cost, word.wcost, reading)
+            val candidates = engine.nBestPath(reading, 4)
+            assertEquals(surface, candidates.first(), reading)
+            assertTrue(split in candidates, reading)
+        }
+
+        checkReading("いもの", "鋳物", 5738, "芋の")
+        checkReading("すその", "裾野", 5587, "裾の")
+        checkReading("あんきも", "あん肝", 6998, "暗記も")
+        checkReading("いたで", "痛手", 5795, "板で")
+        checkReading("いちや", "一夜", 5433, "位置や")
+        checkReading("いもに", "芋煮", 6039, "芋に")
+        checkReading("くつや", "靴屋", 6253, "靴や")
+        checkReading("しょうげきは", "衝撃波", 5658, "衝撃は")
+        checkReading("へきが", "壁画", 5304, "壁が")
+    }
+
+    @Test
+    fun properNounsRemainAvailableAlongsideTheSplitReadings() {
+        val resources = File("src/main/resources")
+        fun open(file: String) = ObjectInputStream(resources.resolve(file).inputStream().buffered())
+        val yomi = open("yomi.dat").use { LOUDSWithTermId().readExternalNotCompress(it) }
+        val tango = open("tango.dat").use { LOUDS().readExternalNotCompress(it) }
+        val tokens = TokenArray().apply {
+            open("token.dat").use { readExternalNotCompressStrict(it) }
+            readPOSTable(mode = 1, inputPath = resources.resolve("pos_table.dat").path)
+        }
+
+        fun checkReading(reading: String, name: String, pos: Int, cost: Int, split: String) {
+            val graph = GraphBuilder().constructGraph(reading, yomi, tango, tokens)
+            val entry = graph[reading.length].flatten().single { it.key == reading && it.tango == name }
+            assertEquals(pos, entry.l.toInt(), reading)
+            assertEquals(pos, entry.r.toInt(), reading)
+            assertEquals(cost, entry.wcost, reading)
+
+            // This engine does not apply JapaneseKeyboard's bunsetsu suffix penalty.
+            val candidates = engine.nBestPath(reading, 32)
+            assertEquals(split, candidates.first(), reading)
+            assertTrue(name in candidates, reading)
+        }
+
+        checkReading("ひものがわ", "日物川", 1924, 8247, "干物側")
+        checkReading("すそのたい", "裾野平", 1920, 8618, "裾野帯")
+    }
+
+    @Test
+    fun idiomsAndWaitingExpressionsKeepTheirFullReading() {
+        mapOf(
+            "いじをとおす" to "意地を通す",
+            "いじをとおし" to "意地を通し",
+            "はなをあかす" to "鼻を明かす",
+            "ようりょうをえる" to "要領を得る",
+            "きけんをおかす" to "危険を冒す",
+            "きげんをなおす" to "機嫌を直す",
+            "しゅうはをおくれ" to "秋波を送れ",
+            "ちんもくをやぶれ" to "沈黙を破れ",
+            "かいとうまち" to "回答待ち",
+            "れんらくまち" to "連絡待ち",
+            "かくにんまち" to "確認待ち",
+            "よやくまち" to "予約待ち",
+            "れんさいもの" to "連載もの",
+        ).forEach { (reading, expected) ->
+            assertEquals(expected, engine.convert(reading).bestPath.single().value, reading)
         }
     }
 

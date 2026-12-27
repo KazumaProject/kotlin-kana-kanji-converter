@@ -1,5 +1,5 @@
 # ATOK Passport 変換改善履歴から抽出した unigram。
-# 471 unique (読み, 表記) pairs from the saved ATOK archives.
+# 467 unique (読み, 表記) pairs from the saved ATOK archives.
 # Each comment preserves the source pair; the following literal is the
 # one-node output used by the separate version-4 priority binary.
 
@@ -39,8 +39,6 @@
 "インカメ"
 # いんせる -> インセル
 "インセル"
-# いんらい -> インライ
-"インライ"
 # うるうび -> 閏日
 "閏日"
 # おしっぱ -> 押しっぱ
@@ -95,8 +93,6 @@
 "権禰宜"
 # さいかう -> 催花雨
 "催花雨"
-# さぶくえ -> サブクエ
-"サブクエ"
 # さりめん -> サリ麺
 "サリ麺"
 # ざくろす -> ザクロ酢
@@ -417,8 +413,6 @@
 "初見時"
 # じはつかん -> 児発管
 "児発管"
-# じみぶかい -> 滋味深い
-"滋味深い"
 # じゅんうち -> 順打ち
 "順打ち"
 # すたっしゅ -> スタッシュ
@@ -441,8 +435,6 @@
 "卒部式"
 # たいかいび -> 退会日
 "退会日"
-# たいきんじ -> 退勤時
-"退勤時"
 # だいむしゃ -> 代務者
 "代務者"
 # ださてぃー -> ダサT

@@ -50,6 +50,34 @@ class SystemNgramRuntimeTest {
     }
 
     @Test
+    fun collocationsResolveHomophonesInsideLongerInputs() {
+        val root = File(System.getProperty("user.dir"))
+        val directory = createTempDirectory("collocations").toFile()
+        try {
+            val output = directory.resolve("system_ngram.dat")
+            SystemNgramBinaryBuilder.build(
+                rules = NgramSourceParser.parseDirectory(root.resolve("src/main/ngram")),
+                idDef = root.resolve("src/main/resources/id.def"),
+                output = output,
+            )
+            val engine = KanaKanjiEngine(
+                systemNgramDictionary = PackedSystemNgramDictionary.fromFile(output),
+            ).apply { buildEngine() }
+            mapOf(
+                "かんじへんかんのせいどをかくにんします" to "漢字変換の精度を確認します",
+                "ぶんしょうをすいこうしてほぞんします" to "文章を推敲して保存します",
+                "あめがふってきたのでかさをさす" to "雨が降ってきたので傘を差す",
+                "わたしはきのうともだちとえきまえであいました" to "私は昨日友達と駅前で会いました",
+                "いっけんらくちゃく" to "一件落着",
+            ).forEach { (input, expected) ->
+                assertEquals(expected, engine.nBestPath(input, 4).first(), input)
+            }
+        } finally {
+            directory.deleteRecursively()
+        }
+    }
+
+    @Test
     fun exactPhraseCandidateRemainsFirstWhenSystemNgramRerankingIsEnabled() {
         val root = File(System.getProperty("user.dir"))
         val output = createTempDirectory("system-ngram-exact-phrase").resolve("system_ngram.dat").toFile()
@@ -94,11 +122,20 @@ class SystemNgramRuntimeTest {
         )
         val dictionary = PackedSystemUnigramDictionary.fromFile(output)
 
-        assertEquals(471, dictionary.ruleCount)
+        assertEquals(467, dictionary.ruleCount)
         assertFalse(dictionary.matches(node("なのか")))
         assertTrue(dictionary.matches(node("カワボ")))
         assertFalse(dictionary.matches(node("存在しない候補")))
         val engine = KanaKanjiEngine(systemUnigramDictionary = dictionary).apply { buildEngine() }
+        mapOf(
+            "じみぶかい" to "滋味深い", "なじみぶかい" to "馴染み深い",
+            "いんらい" to "インライ", "いんらいん" to "インライン",
+            "さぶくえ" to "サブクエ", "さぶくえすと" to "サブクエスト",
+            "たいきんじ" to "退勤時", "たいきんじかん" to "退勤時間",
+        ).forEach { (reading, expected) ->
+            assertFalse(dictionary.matches(node(expected)), expected)
+            assertEquals(expected, engine.nBestPath(reading, 4).first(), reading)
+        }
         assertEquals("馬鹿なのかな", engine.nBestPath("ばかなのかな", 1).single())
         assertEquals("カワボ", engine.nBestPath("かわぼ", 1).single())
         mapOf("なのか" to "七日").forEach { (input, alternative) ->
