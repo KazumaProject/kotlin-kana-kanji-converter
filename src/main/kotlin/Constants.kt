@@ -3376,6 +3376,78 @@ object Constants {
             cost = 5400,
             tango = "干物"
         ),
+        // Preserve 日物川 over 干物 + 側 with bunsetsu separation enabled.
+        Dictionary(
+            yomi = "ひものがわ",
+            leftId = `名詞,固有名詞,地域,一般,*,*,*`,
+            rightId = `名詞,固有名詞,地域,一般,*,*,*`,
+            cost = 8247,
+            tango = "日物川"
+        ),
+        // Give each noun a one-point lead over its split reading after suffix penalties.
+        Dictionary(
+            yomi = "いもの",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 5738,
+            tango = "鋳物"
+        ),
+        Dictionary(
+            yomi = "すその",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 5587,
+            tango = "裾野"
+        ),
+        Dictionary(
+            yomi = "あんきも",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 6998,
+            tango = "あん肝"
+        ),
+        Dictionary(
+            yomi = "いたで",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 5795,
+            tango = "痛手"
+        ),
+        Dictionary(
+            yomi = "いちや",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 5433,
+            tango = "一夜"
+        ),
+        Dictionary(
+            yomi = "いもに",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 6039,
+            tango = "芋煮"
+        ),
+        Dictionary(
+            yomi = "くつや",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 6253,
+            tango = "靴屋"
+        ),
+        Dictionary(
+            yomi = "しょうげきは",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 5658,
+            tango = "衝撃波"
+        ),
+        Dictionary(
+            yomi = "へきが",
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 5304,
+            tango = "壁画"
+        ),
         Dictionary(
             yomi = "せいてき",
             leftId = `名詞,形容動詞語幹,*,*,*,*,*`,

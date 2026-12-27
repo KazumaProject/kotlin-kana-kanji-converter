@@ -1,5 +1,6 @@
 package engine
 
+import com.kazumaproject.Constants
 import com.kazumaproject.engine.ConversionPathNode
 import com.kazumaproject.engine.KanaKanjiEngine
 import kotlin.test.Test
@@ -149,6 +150,38 @@ class KanaKanjiEngineBasicConversionTest {
         val candidates = engine.nBestPath("ひもの", 10)
         assertEquals("干物", candidates.first())
         assertTrue("紐の" in candidates)
+    }
+
+    @Test
+    fun commonNounsKeepTheirAdjustedCostsAndSingleWordPaths() {
+        listOf(
+            Triple("いもの", "鋳物", 5738),
+            Triple("すその", "裾野", 5587),
+            Triple("あんきも", "あん肝", 6998),
+            Triple("いたで", "痛手", 5795),
+            Triple("いちや", "一夜", 5433),
+            Triple("いもに", "芋煮", 6039),
+            Triple("くつや", "靴屋", 6253),
+            Triple("しょうげきは", "衝撃波", 5658),
+            Triple("へきが", "壁画", 5304),
+        ).forEach { (reading, surface, cost) ->
+            val word = engine.convert(reading).bestPath.single()
+            assertEquals(surface, word.value, reading)
+            assertEquals(1851, word.lid, reading)
+            assertEquals(1851, word.rid, reading)
+            assertEquals(cost, word.wcost, reading)
+            assertEquals(surface, engine.nBestPath(reading, 4).first(), reading)
+        }
+    }
+
+    @Test
+    fun himonogawaKeepsThePlaceNameAlongsideTheSplitReading() {
+        val place = Constants.RESCORE_WORDS.single { it.yomi == "ひものがわ" && it.tango == "日物川" }
+        assertEquals(1924, place.leftId.toInt())
+        assertEquals(1924, place.rightId.toInt())
+        assertEquals(8247, place.cost.toInt())
+        // This engine does not apply JapaneseKeyboard's bunsetsu suffix penalty.
+        assertEquals(listOf("干物側", "日物川"), engine.nBestPath("ひものがわ", 2))
     }
 
     @Test
