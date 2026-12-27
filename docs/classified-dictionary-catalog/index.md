@@ -2,7 +2,7 @@
 
 通常版GitHub Releaseの辞書ZIPに含まれる全143カテゴリを掲載します。通常配布カテゴリから汎用 `person` を除き、標準配布対象の人物細分類29カテゴリに置き換えています。この一覧と件数はフィルター適用前の分類元データです。実際の配布では非公開フィルターに一致する項目を除外します。
 
-カテゴリ別レコード数の合計は **868,162**、読み・表記の組数の合計は **860,029**です。同じ組が別カテゴリにもある場合、合計では重複して数えます。各リンクからカテゴリの全収録語を確認できます。
+カテゴリ別レコード数の合計は **868,167**、読み・表記の組数の合計は **860,034**です。同じ組が別カテゴリにもある場合、合計では重複して数えます。各リンクからカテゴリの全収録語を確認できます。
 
 [生成・配布手順](../classified-dictionary-distribution.md#人物細分類への置換配布) · [人物分類定義](../../src/main/classification/person-taxonomy.json)
 
@@ -15,11 +15,11 @@
 | 対象層 | 読み・表記の組 | レコード数 | 全収録語 |
 |---|---:|---:|---|
 | [少年向け](media_demographic/audience/shonen/index.md) | 4,138 | 4,149 | [全件](media_demographic/audience/shonen/index.md) |
-| [青年向け](media_demographic/audience/seinen/index.md) | 1,751 | 1,752 | [全件](media_demographic/audience/seinen/index.md) |
+| [青年向け](media_demographic/audience/seinen/index.md) | 1,752 | 1,753 | [全件](media_demographic/audience/seinen/index.md) |
 | [少女向け](media_demographic/audience/shojo/index.md) | 827 | 831 | [全件](media_demographic/audience/shojo/index.md) |
 | [女性向け（Josei）](media_demographic/audience/josei/index.md) | 353 | 359 | [全件](media_demographic/audience/josei/index.md) |
 | [子ども向け（Kids）](media_demographic/audience/kids/index.md) | 549 | 552 | [全件](media_demographic/audience/kids/index.md) |
-| [対象層の指定なし・一般向け](media_demographic/audience/unspecified/index.md) | 5,076 | 5,124 | [全件](media_demographic/audience/unspecified/index.md) |
+| [対象層の指定なし・一般向け](media_demographic/audience/unspecified/index.md) | 5,077 | 5,125 | [全件](media_demographic/audience/unspecified/index.md) |
 
 成人向けと判定した候補は配布カテゴリに含めず、[成人向け除外語と判断理由](excluded/media-demographics-2026-10-23.md)に掲載しています。複数対象層は 0組、出典未確認・対象層未確定は 0組で、どちらも配布カタログに残していません。
 
@@ -30,7 +30,7 @@
 | 作品種別 | 読み・表記の組 | レコード数 | 全収録語 |
 |---|---:|---:|---|
 | [アニメ作品](work_anime/index.md) | 1,100 | 1,100 | [全件](work_anime/index.md) |
-| [漫画作品](work_manga/index.md) | 5,146 | 5,147 | [全件](work_manga/index.md) |
+| [漫画作品](work_manga/index.md) | 5,148 | 5,149 | [全件](work_manga/index.md) |
 | [架空キャラクター](character/index.md) | 6,790 | 6,862 | [全件](character/index.md) |
 
 | カテゴリ | ID | 読み・表記の組 | レコード数 | 全件一覧 |
@@ -129,15 +129,15 @@
 | [文化・芸術・スポーツ](term/specialist/culture_arts_sports/index.md) | `term/specialist/culture_arts_sports` | 5,416 | 5,416 | [全件](term/specialist/culture_arts_sports/index.md) |
 | [交通・安全・防衛](term/specialist/transport_safety_defense/index.md) | `term/specialist/transport_safety_defense` | 4,062 | 4,064 | [全件](term/specialist/transport_safety_defense/index.md) |
 | [作品シリーズ](work_franchise/index.md) | `work_franchise` | 851 | 851 | [全件](work_franchise/index.md) |
-| [漫画作品](work_manga/index.md) | `work_manga` | 5,146 | 5,147 | [全件](work_manga/index.md) |
+| [漫画作品](work_manga/index.md) | `work_manga` | 5,148 | 5,149 | [全件](work_manga/index.md) |
 | [アニメ作品](work_anime/index.md) | `work_anime` | 1,100 | 1,100 | [全件](work_anime/index.md) |
 | [少年向け](media_demographic/audience/shonen/index.md) | `media_demographic/audience/shonen` | 4,138 | 4,149 | [全件](media_demographic/audience/shonen/index.md) |
-| [青年向け](media_demographic/audience/seinen/index.md) | `media_demographic/audience/seinen` | 1,751 | 1,752 | [全件](media_demographic/audience/seinen/index.md) |
+| [青年向け](media_demographic/audience/seinen/index.md) | `media_demographic/audience/seinen` | 1,752 | 1,753 | [全件](media_demographic/audience/seinen/index.md) |
 | [少女向け](media_demographic/audience/shojo/index.md) | `media_demographic/audience/shojo` | 827 | 831 | [全件](media_demographic/audience/shojo/index.md) |
 | [女性向け（Josei）](media_demographic/audience/josei/index.md) | `media_demographic/audience/josei` | 353 | 359 | [全件](media_demographic/audience/josei/index.md) |
 | [子ども向け（Kids）](media_demographic/audience/kids/index.md) | `media_demographic/audience/kids` | 549 | 552 | [全件](media_demographic/audience/kids/index.md) |
 | [複数対象層](media_demographic/audience/mixed/index.md) | `media_demographic/audience/mixed` | 0 | 0 | [全件](media_demographic/audience/mixed/index.md) |
-| [対象層の指定なし・一般向け](media_demographic/audience/unspecified/index.md) | `media_demographic/audience/unspecified` | 5,076 | 5,124 | [全件](media_demographic/audience/unspecified/index.md) |
+| [対象層の指定なし・一般向け](media_demographic/audience/unspecified/index.md) | `media_demographic/audience/unspecified` | 5,077 | 5,125 | [全件](media_demographic/audience/unspecified/index.md) |
 | [出典未確認・対象層未確定](media_demographic/resolution/source_unverified/index.md) | `media_demographic/resolution/source_unverified` | 0 | 0 | [全件](media_demographic/resolution/source_unverified/index.md) |
 | [映画作品](work_film/index.md) | `work_film` | 6,508 | 6,509 | [全件](work_film/index.md) |
 | [番組](work_program/index.md) | `work_program` | 9,319 | 9,320 | [全件](work_program/index.md) |
@@ -166,7 +166,7 @@
 | [映画・映像・ゲーム制作者](person/film_game_creator/index.md) | `film_game_creator` | 230 | 231 | [全件](person/film_game_creator/index.md) |
 | [美術・写真・建築・デザイン](person/art_design/index.md) | `art_design` | 937 | 937 | [全件](person/art_design/index.md) |
 | [舞台・伝統芸能](person/performing_arts/index.md) | `performing_arts` | 300 | 301 | [全件](person/performing_arts/index.md) |
-| [研究・技術・教育](person/science_education/index.md) | `science_education` | 7,774 | 7,804 | [全件](person/science_education/index.md) |
+| [研究・技術・教育](person/science_education/index.md) | `science_education` | 7,775 | 7,805 | [全件](person/science_education/index.md) |
 | [政治・行政・外交・社会運動](person/politics_public/index.md) | `politics_public` | 1,601 | 1,601 | [全件](person/politics_public/index.md) |
 | [実業・経営](person/business/index.md) | `business` | 4,027 | 4,046 | [全件](person/business/index.md) |
 | [皇室・王室・貴族](person/royalty_nobility/index.md) | `royalty_nobility` | 288 | 288 | [全件](person/royalty_nobility/index.md) |

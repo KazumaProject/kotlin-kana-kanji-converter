@@ -2,7 +2,7 @@
   "admittedPairsByOrigin": {
     "manual": 378775,
     "gemini": 188636,
-    "verified": 183184
+    "verified": 183187
   },
   "categoryGroups": [
     {
@@ -274,7 +274,7 @@
     }
   ],
   "categoryRows": {
-    "person": 274432,
+    "person": 274433,
     "character": 6862,
     "mythological_figure": 3436,
     "place": 45095,
@@ -369,15 +369,15 @@
     "term/specialist/culture_arts_sports": 5416,
     "term/specialist/transport_safety_defense": 4064,
     "work_franchise": 851,
-    "work_manga": 5147,
+    "work_manga": 5149,
     "work_anime": 1100,
     "media_demographic/audience/shonen": 4149,
-    "media_demographic/audience/seinen": 1752,
+    "media_demographic/audience/seinen": 1753,
     "media_demographic/audience/shojo": 831,
     "media_demographic/audience/josei": 359,
     "media_demographic/audience/kids": 552,
     "media_demographic/audience/mixed": 0,
-    "media_demographic/audience/unspecified": 5124,
+    "media_demographic/audience/unspecified": 5125,
     "media_demographic/resolution/source_unverified": 0,
     "work_film": 6509,
     "work_program": 9320,
@@ -393,17 +393,17 @@
     "verified_over_gemini": 30,
     "verified_over_manual": 8
   },
-  "dictionaryRows": 779882,
+  "dictionaryRows": 779887,
   "excludedCandidatePairs": 328692,
   "excludedClassifiedPairs": 322967,
   "files": {
     "categories.json": "92001c9850b589869528ccb97994ef4ec907f312a5b17f6710d4655b576c466c",
-    "distribution-candidates.tsv.gz": "dea0f9794623c226ae03abd117e0af9591a9bb0deb7f0d7ff3bf58bc8a5a7b07",
-    "distribution-decisions.tsv.gz": "434a65f9b90d2837f8e8f204f14cff0ef58354b509aabeff733e704307822909"
+    "distribution-candidates.tsv.gz": "02f7e0c9ec1f8800c721bdb068e9b423edb3e17af9fc2f077139f9b2f8e62f9a",
+    "distribution-decisions.tsv.gz": "033dc919abae6c11c7d91f734a2913b4e1f91e7ea7c0a36650339f78b0c2a83a"
   },
   "idDefSha256": "07a05a268c3783b7e02b36e4aa591555a2dd19a1f3c93891576740761c154f2d",
   "inputs": {
-    "src/main/bin/names.txt": "158045709eed7eb6d55013ef0df224b6f88af6aac51bdc9317f5b743cfe0f4b8",
+    "src/main/bin/names.txt": "aa67c49bbe3f172eaf874b34fd0d26c0f3fb91982033b624da99c8fd12197dad",
     "src/main/bin/only_neologd.txt.zip": "64222fa806e424556b662619fb7cba9ac9683f89959afee909dadb112027458e",
     "src/main/bin/only_wiki.txt.zip": "2c3ca451484900edee55ae4ebe79284e1301b077572f64e9100889a5755bed10",
     "src/main/bin/place.txt.zip": "bae15eb6755a2e6aa30d1d9ece7970c7d97d761b6e430c59bc11222f8e2e6f01",
@@ -457,6 +457,8 @@
     "src/main/classification/person-additions/2026-10-30-reviewed-protected-name-restorations.jsonl": "6b4cdec098ec4f67a510fd843b1bcb6713818e0f8c08e761643e7995d34a74f1",
     "src/main/classification/person-additions/2026-10-30-reviewed-public-careers.jsonl": "74370827be1d04449ac1a0c2e049c887baaa670bd9defc0c5e69671668ec8a9b",
     "src/main/classification/person-additions/2026-12-06-open-candidate-issues.jsonl": "29ff0e24dad2e795a6ec64cf033455c2210244e14b74bfd7e4093218074edb25",
+    "src/main/classification/person-additions/2026-12-26-open-candidate-issues.jsonl": "d459cbb125671d32c09ba1b627fcd9f6e7aeee0a293b92dc603c5671a1386fea",
+    "src/main/classification/person-additions/2026-12-27-open-candidate-issues.jsonl": "40e6ac5612d5468e4c2ff5af6fe4d56956634c1bace71dd24e42ea660ab3aad6",
     "src/main/classification/reviews/2026-10-14-001-uzumaki.jsonl": "574794d0df19f8afd09d06b66897d7b7fce97dd3652bc005674a3ecae28bb30a",
     "src/main/classification/reviews/2026-10-14-003-uzumaki-exclusions.jsonl": "5a373897bbade57c507d08e4813baa7d5975bc752a568cdaee8aaebd9d18f155",
     "src/main/classification/reviews/2026-10-16-pr128-luna-0000.jsonl": "3ab59c82e6e0645da8f513606038212b601c0c4c46273db4faf8122d6812cf1d",
@@ -570,8 +572,9 @@
     "src/main/classification/reviews/2026-12-13-japanese-neologisms.jsonl": "8838d0619b553a526e765eee6bec9c2c10f4ed47c8048ba83db8bbeb2a8e97fc",
     "src/main/classification/reviews/2026-12-26-open-candidate-issues.jsonl": "cb780b8bff314a47cb0ad2d968b2a57e5ec4b7b3b1fd91cf9f36c1dcc926414f",
     "src/main/classification/reviews/2026-12-26-open-candidate-issues_demographics.jsonl": "755a49d943e4f255e29b8d0ee071579a09e243496132dc3986052dd74ca92dea",
-    "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl": "0b871422af9c55e7d172b5b0bd9efcfcbae45bdcdebce43bfece67875732addb",
-    "src/main/classification/person-additions/2026-12-26-open-candidate-issues.jsonl": "d459cbb125671d32c09ba1b627fcd9f6e7aeee0a293b92dc603c5671a1386fea"
+    "src/main/classification/reviews/2026-12-27-open-candidate-issues.jsonl": "403bcc28001cf422963dc3a6fe65f8a8e9a80b7fb3ef52007d6cec9cdacad9af",
+    "src/main/classification/reviews/2026-12-27-open-candidate-issues_demographics.jsonl": "4dadeda71437bee19fd360afb87cfdb05fb702673364ad22fa9c6398a6d37351",
+    "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl": "0b871422af9c55e7d172b5b0bd9efcfcbae45bdcdebce43bfece67875732addb"
   },
   "limitations": [
     "Gemini and manual classifications include provisional categories and unverified readings. IME runtime behavior is not verified.",
@@ -74780,6 +74783,33 @@
           ]
         ],
         "categoryRecords": 34
+      },
+      {
+        "path": "src/main/classification/person-additions/2026-12-27-open-candidate-issues.jsonl",
+        "sha256": "40e6ac5612d5468e4c2ff5af6fe4d56956634c1bace71dd24e42ea660ab3aad6",
+        "reviewedPairs": 1,
+        "addedPairs": [
+          [
+            "けいかくにひろ",
+            "桂華邦裕"
+          ]
+        ],
+        "addedRecords": 1,
+        "addedSourceRows": 1,
+        "appendedPairs": [
+          [
+            "けいかくにひろ",
+            "桂華邦裕"
+          ]
+        ],
+        "categoryPairs": [
+          [
+            "science_education",
+            "けいかくにひろ",
+            "桂華邦裕"
+          ]
+        ],
+        "categoryRecords": 1
       }
     ],
     "personDictionaryExclusions": {
@@ -75699,6 +75729,8 @@
       "src/main/classification/reviews/2026-12-13-japanese-neologisms.jsonl",
       "src/main/classification/reviews/2026-12-26-open-candidate-issues.jsonl",
       "src/main/classification/reviews/2026-12-26-open-candidate-issues_demographics.jsonl",
+      "src/main/classification/reviews/2026-12-27-open-candidate-issues.jsonl",
+      "src/main/classification/reviews/2026-12-27-open-candidate-issues_demographics.jsonl",
       "src/main/classification/reviews/collection-cf7e87c20f1b1c28.jsonl"
     ],
     "termAdditions": [
@@ -75949,12 +75981,12 @@
   "schemaVersion": 4,
   "sourceRows": {
     "neologd": 404817,
-    "person": 77447,
+    "person": 77448,
     "place": 170145,
     "term_additions": 1,
     "web": 308185,
     "wiki": 150132
   },
   "unclassifiedPairs": 0,
-  "uniqueAdmittedPairs": 750595
+  "uniqueAdmittedPairs": 750598
 }
