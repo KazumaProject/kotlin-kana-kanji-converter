@@ -204,7 +204,7 @@ class SystemNgramBinaryTest {
     fun checkedInUnigramSourceIsAvailable() {
         val root = File(System.getProperty("user.dir"))
         val rules = NgramSourceParser.parseUnigramDirectory(root.resolve("src/main/ngram-unigram"))
-        assertEquals(471, rules.size)
+        assertEquals(467, rules.size)
         assertFalse(rules.any { it.features == listOf(NgramFeature.Word("ごと")) })
         assertFalse(rules.any { it.features == listOf(NgramFeature.Word("なのか")) })
         assertFalse(rules.any { it.features == listOf(NgramFeature.Word("しろ")) })
@@ -240,9 +240,9 @@ class SystemNgramBinaryTest {
                 comment.substring(0, separator) to comment.substring(separator + 4)
             }
 
-        assertEquals(471, dictionaryPairs.size)
-        assertEquals(471, dictionaryPairs.toSet().size)
-        assertEquals(471, commentedPairs.size)
+        assertEquals(467, dictionaryPairs.size)
+        assertEquals(467, dictionaryPairs.toSet().size)
+        assertEquals(467, commentedPairs.size)
         assertEquals(commentedPairs.toSet(), dictionaryPairs.toSet())
         assertEquals(sourceSurfaces, dictionaryPairs.map { it.second }.toSet())
     }

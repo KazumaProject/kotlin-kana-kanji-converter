@@ -40,6 +40,16 @@ import com.kazumaproject.IdDefConstants.`記号,句点,*,*,*,*,～`
 import com.kazumaproject.IdDefConstants.`記号,括弧閉,*,*,*,*,*`
 import com.kazumaproject.IdDefConstants.`記号,括弧開,*,*,*,*,*`
 import com.kazumaproject.IdDefConstants.`連体詞,*,*,*,*,*,*`
+import com.kazumaproject.IdDefConstants.`助動詞,*,*,*,不変化型,基本形,う`
+import com.kazumaproject.IdDefConstants.`助詞,格助詞,一般,*,*,*,で`
+import com.kazumaproject.IdDefConstants.`動詞,自立,*,*,カ変・来ル,基本形,来る`
+import com.kazumaproject.IdDefConstants.`動詞,自立,*,*,一段,基本形,*`
+import com.kazumaproject.IdDefConstants.`動詞,自立,*,*,五段・カ行イ音便,未然ウ接続,*`
+import com.kazumaproject.IdDefConstants.`動詞,自立,*,*,五段動詞,仮定形,*`
+import com.kazumaproject.IdDefConstants.`動詞,自立,*,*,五段動詞,未然形,*`
+import com.kazumaproject.IdDefConstants.`名詞,副詞可能,*,*,*,*,*`
+import com.kazumaproject.IdDefConstants.`動詞,自立,*,*,五段動詞,命令ｅ,*`
+import com.kazumaproject.IdDefConstants.`形容詞,自立,*,*,形容詞・イ段,基本形,*`
 import com.kazumaproject.dictionary.models.Dictionary
 
 object Constants {
@@ -2056,7 +2066,7 @@ object Constants {
             yomi = "きりがない",
             leftId = `形容詞,非自立,*,*,形容詞・アウオ段,基本形,がたい`,
             rightId = `形容詞,非自立,*,*,形容詞・アウオ段,基本形,がたい`,
-            cost = 3000,
+            cost = 2650,
             tango = "きりがない"
         ),
         Dictionary(
@@ -3368,6 +3378,36 @@ object Constants {
     )
 
     val RESCORE_WORDS = listOf(
+        // Prefer the attested phrase over a homophone without promoting either word in isolation.
+        Dictionary("いじをとおし", `動詞,自立,*,*,五段動詞,連用形,*`, `動詞,自立,*,*,五段動詞,連用形,*`, 7300, "意地を通し"),
+        Dictionary("いじをとおす", `動詞,自立,*,*,五段動詞,基本形,*`, `動詞,自立,*,*,五段動詞,基本形,*`, 8000, "意地を通す"),
+        Dictionary("えてかって", `名詞,一般,*,*,*,*,*`, `名詞,一般,*,*,*,*,*`, 8400, "得手勝手"),
+        Dictionary("かちにくる", `動詞,自立,*,*,五段動詞,連用形,*`, `動詞,自立,*,*,カ変・来ル,基本形,来る`, 7200, "勝ちに来る"),
+        Dictionary("かんしんをかう", `動詞,自立,*,*,五段・ワ行促音便,基本形,*`, `動詞,自立,*,*,五段・ワ行促音便,基本形,*`, 6950, "歓心を買う"),
+        Dictionary("きけんをおかす", `動詞,自立,*,*,五段動詞,基本形,*`, `動詞,自立,*,*,五段動詞,基本形,*`, 9600, "危険を冒す"),
+        Dictionary("きげんをとる", `動詞,自立,*,*,五段動詞,基本形,*`, `動詞,自立,*,*,五段動詞,基本形,*`, 7200, "機嫌を取る"),
+        Dictionary("きげんをなおす", `動詞,自立,*,*,五段動詞,基本形,*`, `動詞,自立,*,*,五段動詞,基本形,*`, 8300, "機嫌を直す"),
+        Dictionary("こいのいちや", `名詞,一般,*,*,*,*,*`, `名詞,副詞可能,*,*,*,*,*`, 9450, "恋の一夜"),
+        Dictionary("こころをうち", `動詞,自立,*,*,五段動詞,連用形,*`, `動詞,自立,*,*,五段動詞,連用形,*`, 7500, "心を打ち"),
+        Dictionary("しゅうはをおくれ", `動詞,自立,*,*,五段動詞,仮定形,*`, `動詞,自立,*,*,五段動詞,仮定形,*`, 7400, "秋波を送れ"),
+        Dictionary("しゅうはをおくれ", `動詞,自立,*,*,五段動詞,命令ｅ,*`, `動詞,自立,*,*,五段動詞,命令ｅ,*`, 7800, "秋波を送れ"),
+        Dictionary("ちんもくをやぶれ", `動詞,自立,*,*,五段動詞,仮定形,*`, `動詞,自立,*,*,五段動詞,仮定形,*`, 7300, "沈黙を破れ"),
+        Dictionary("ちんもくをやぶれ", `動詞,自立,*,*,五段動詞,命令ｅ,*`, `動詞,自立,*,*,五段動詞,命令ｅ,*`, 7800, "沈黙を破れ"),
+        Dictionary("にんをはたす", `動詞,自立,*,*,五段動詞,基本形,*`, `動詞,自立,*,*,五段動詞,基本形,*`, 6700, "任を果たす"),
+        Dictionary("はなをあかさ", `動詞,自立,*,*,五段動詞,未然形,*`, `動詞,自立,*,*,五段動詞,未然形,*`, 7900, "鼻を明かさ"),
+        Dictionary("はなをあかし", `動詞,自立,*,*,五段動詞,連用形,*`, `動詞,自立,*,*,五段動詞,連用形,*`, 7750, "鼻を明かし"),
+        Dictionary("はなをあかす", `動詞,自立,*,*,五段動詞,基本形,*`, `動詞,自立,*,*,五段動詞,基本形,*`, 6800, "鼻を明かす"),
+        Dictionary("ほしいもの", `形容詞,自立,*,*,形容詞・イ段,基本形,*`, `名詞,一般,*,*,*,*,*`, 4620, "欲しい物"),
+        Dictionary("むねをうつ", `動詞,自立,*,*,五段動詞,基本形,*`, `動詞,自立,*,*,五段動詞,基本形,*`, 7400, "胸を打つ"),
+        Dictionary("むねをひやす", `動詞,自立,*,*,五段動詞,基本形,*`, `動詞,自立,*,*,五段動詞,基本形,*`, 8000, "胸を冷やす"),
+        Dictionary("めをひこう", `動詞,自立,*,*,五段・カ行イ音便,未然ウ接続,*`, `助動詞,*,*,*,不変化型,基本形,う`, 4850, "目を引こう"),
+        Dictionary("ようりょうをえる", `動詞,自立,*,*,一段,基本形,*`, `動詞,自立,*,*,一段,基本形,*`, 7150, "要領を得る"),
+        // Use the existing suffix analysis for 待ち, leaving 街 and 町 available elsewhere.
+        Dictionary("かいとうまち", `名詞,サ変接続,*,*,*,*,*`, `名詞,接尾,一般,*,*,*,*`, 7900, "回答待ち"),
+        Dictionary("かくにんまち", `名詞,サ変接続,*,*,*,*,*`, `名詞,接尾,一般,*,*,*,*`, 7100, "確認待ち"),
+        Dictionary("れんらくまち", `名詞,サ変接続,*,*,*,*,*`, `名詞,接尾,一般,*,*,*,*`, 7650, "連絡待ち"),
+        Dictionary("よやくまち", `名詞,サ変接続,*,*,*,*,*`, `名詞,接尾,一般,*,*,*,*`, 7650, "予約待ち"),
+        Dictionary("かんそうまち", `名詞,サ変接続,*,*,*,*,*`, `名詞,接尾,一般,*,*,*,*`, 8050, "乾燥待ち"),
         // Keep 干物 ahead of 紐 + の after JapaneseKeyboard's bunsetsu suffix penalty.
         Dictionary(
             yomi = "ひもの",
@@ -3673,6 +3713,9 @@ object Constants {
     )
 
     val ADDS_NEW_WORDS = listOf(
+        // Preserve the case particle before 会う instead of merging it into 出会う.
+        Dictionary("えきまえで", `名詞,一般,*,*,*,*,*`, `助詞,格助詞,一般,*,*,*,で`, 4550, "駅前で"),
+        Dictionary("おひるごはん", `名詞,副詞可能,*,*,*,*,*`, `名詞,サ変接続,*,*,*,*,*`, 6300, "お昼ご飯"),
         // Prefer the plant noun over split homophones in phrases such as なずなの花.
         Dictionary(
             yomi = "なずな",
@@ -9916,9 +9959,9 @@ object Constants {
         ),
         Dictionary(
             yomi = "れんさいもの",
-            leftId = `名詞,固有名詞,人名,名,*,*,*`,
-            rightId = `名詞,固有名詞,人名,名,*,*,*`,
-            cost = 4000,
+            leftId = `名詞,一般,*,*,*,*,*`,
+            rightId = `名詞,一般,*,*,*,*,*`,
+            cost = 5650,
             tango = "連載もの"
         ),
         Dictionary(

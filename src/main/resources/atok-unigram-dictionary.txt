@@ -1,5 +1,5 @@
 # ATOK Passport 変換改善履歴から抽出した unigram 専用辞書。
-# 471 unique (読み, 表記) pairs from the saved ATOK archives.
+# 467 unique (読み, 表記) pairs from the saved ATOK archives.
 # Format: 読み\tleftId\trightId\tcost\t表記
 # Existing exact pairs are loaded for audit but Main.kt de-duplicates them before building.
 # ATOK HTML has no Mozc POS/cost metadata. New entries use matching metadata when available;
@@ -41,8 +41,6 @@
 いんかめ	1851	1851	9000	インカメ
 # いんせる -> インセル (noun fallback)
 いんせる	1851	1851	9000	インセル
-# いんらい -> インライ (existing metadata)
-いんらい	1851	1851	6819	インライ
 # うるうび -> 閏日 (noun fallback)
 うるうび	1851	1851	9000	閏日
 # おしっぱ -> 押しっぱ (noun fallback)
@@ -97,8 +95,6 @@
 ごんねぎ	1851	1851	9000	権禰宜
 # さいかう -> 催花雨 (noun fallback)
 さいかう	1851	1851	9000	催花雨
-# さぶくえ -> サブクエ (existing metadata)
-さぶくえ	1920	1920	5839	サブクエ
 # さりめん -> サリ麺 (noun fallback)
 さりめん	1851	1851	9000	サリ麺
 # ざくろす -> ザクロ酢 (existing metadata)
@@ -419,8 +415,6 @@
 しょけんじ	1841	2007	7748	初見時
 # じはつかん -> 児発管 (noun fallback)
 じはつかん	1851	1851	9000	児発管
-# じみぶかい -> 滋味深い (existing metadata)
-じみぶかい	1851	2425	7350	滋味深い
 # じゅんうち -> 順打ち (existing metadata)
 じゅんうち	1851	1851	8041	順打ち
 # すたっしゅ -> スタッシュ (existing metadata)
@@ -443,8 +437,6 @@
 そつぶしき	1851	1851	9000	卒部式
 # たいかいび -> 退会日 (existing metadata)
 たいかいび	1841	1949	7910	退会日
-# たいきんじ -> 退勤時 (existing metadata)
-たいきんじ	1841	2007	7462	退勤時
 # だいむしゃ -> 代務者 (noun fallback)
 だいむしゃ	1851	1851	9000	代務者
 # ださてぃー -> ダサT (existing metadata)

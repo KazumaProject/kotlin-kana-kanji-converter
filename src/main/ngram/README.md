@@ -7,8 +7,11 @@ Unigram rules are maintained separately under `src/main/ngram-unigram`. The
 version-4 asset `app/src/main/assets/ngram/system_ngram_unigram.dat`. Keeping
 this file separate leaves the existing version-3 n-gram asset unchanged.
 
-The ATOK archives analyzed for this branch contain 471 unique unigram pairs.
-They are kept as one-word rules in `../ngram-unigram/atok-unigram.ngram` and as
+We retain 467 unique unigram pairs from the ATOK archives.
+The base dictionary already provides インライ, サブクエ, 滋味深い and 退勤時.
+Giving these four words priority inside longer paths broke インライン,
+サブクエスト, 馴染み深い and 退勤時間.
+The remaining pairs are kept as one-word rules in `../ngram-unigram/atok-unigram.ngram` and as
 dictionary records in `src/main/resources/atok-unigram-dictionary.txt`. The
 converter loads the dedicated dictionary, removes exact `(読み, 表記)` pairs
 already present in the base/custom dictionaries, and adds only the 273 missing
@@ -55,7 +58,7 @@ rejected for this source. The existing `src/main/ngram` files remain limited
 to 2- to 5-gram rules.
 
 `atok-unigram-dictionary.txt` uses the standard five-column Mozc dictionary
-format. Its 471 records are deliberately separate from `dictionary00.txt`-
+format. Its 467 records are deliberately separate from `dictionary00.txt`-
 `dictionary09.txt`; `Main.kt` performs exact-pair de-duplication before
 building the normal dictionary. ATOK's HTML does not publish POS IDs or costs,
 so newly added records use the same-reading/same-surface metadata when
